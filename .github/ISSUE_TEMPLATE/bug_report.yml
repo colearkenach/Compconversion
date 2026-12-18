@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug in COMP/CON
+description: Report a bug in the app
 labels: ['bug', 'triage']
 body:
   - type: textarea
@@ -25,20 +25,19 @@ body:
     attributes:
       label: Affected Area
       options:
-        - Pilot Management
+        - Character Builder
+        - Character Sheet
         - Compendium
-        - Encounter Builder
-        - NPC Builder
-        - Active Mode
-        - Content Packs
-        - Cloud Sync
+        - Dice Roller
+        - Import / Export
+        - UI / UX
         - Other
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: COMP/CON Version
+      label: App Version
       placeholder: e.g. 3.0.0
     validations:
       required: true

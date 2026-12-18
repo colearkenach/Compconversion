@@ -1,0 +1,962 @@
+[
+  {
+    "id": "aladaclese_arm_guard",
+    "name": "Aladaclese Arm Guard",
+    "slot": "Shield",
+    "attune": null,
+    "flavor": "A gladiator beloved by the emperor and hated by the crowd. His fighting style was obscene but effective.",
+    "description": "- This can come in the form of any Shield.\n- When you get 1 or fewer successes with a melee attack this shield launches a poison dagger from the Fey dealing 1D6 + half your current Armor as Poison damage to the target."
+  },
+  {
+    "id": "angates_greaves",
+    "name": "Angate’s Greaves",
+    "slot": "Boots",
+    "attune": 2,
+    "flavor": "Angate was a legendary pit fighter who found a way to fuse Elemental rites into his combat technique.",
+    "description": "- When you make 2 attacks with Unarmed type weapons in a turn, or when you make a Swift Attack with an Unarmed type weapon, after the attack you kick the target twice. First kick deals 1D12 Stone, and the second kick pushes the target back 2 spaces. Each kick is treated as a 1 success attack for Dodge."
+  },
+  {
+    "id": "annas_horn",
+    "name": "Anna’s Horn",
+    "slot": "Trinket/Instrument",
+    "attune": 3,
+    "flavor": "Anna was a bard that abandoned the civilized world to form a deeper connection to nature’s beauty.",
+    "description": "- This horn counts as a musical instrument.\n- Once per level you can blow this horn to summon 3D6 Gorillas.\n- Gorillas are beast size Medium.\nSpeed 5. Dodge 0. Armor 0. Stamina 10.\n- Gorillas have a collective pool of +1 Actions per gorilla that any of them can use, and the following attack: 1 Action. Melee. +3 to hit. Target takes 2D8 Crushing damage.\n- Gorillas act on your turn, will follow your orders, and you control them in combat. They lasts until the end of the scene."
+  },
+  {
+    "id": "archons_ring",
+    "name": "Archon’s Ring",
+    "slot": "Ring",
+    "attune": 3,
+    "flavor": "A ring made of thick silver with a gem that holds magic blue sparks within.",
+    "description": "- Your rolls that would give negative successes instead give 2. Your rolls that would give 3 successes instead give 4."
+  },
+  {
+    "id": "astruss_amulet",
+    "name": "Astruss Amulet",
+    "slot": "Amulet",
+    "attune": 1,
+    "flavor": "Astruss was a ruler who believed that no one they ruled over should be asked to do something they themselves were not willing to do.",
+    "description": "- When you roll a 12 on any dice the next ally to act in the scene adds +1D6 to their next roll.\nIf they perform the same skill check or action as you when you rolled the 12, they instead add +1D12 to their roll."
+  },
+  {
+    "id": "bacchus_robe",
+    "name": "Bacchus’ Robe",
+    "slot": "Armor",
+    "attune": 3,
+    "flavor": "Bacchus was one of the first first legendary heroes who earned the title by challenging the gods to a trial of endurance and winning.",
+    "description": "- This can come in the form of any cloth Armor.\n- When you drink any form of ale, beer, mead, liquor, or wine restore 1D4 Armor. If the drink is expensive or high quality fully restore your Armor"
+  },
+  {
+    "id": "basilisk_eye",
+    "name": "Basilisk Eye",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "It’s not the poison fangs or the massive size you need to worry about. It’s the endless gaze of the beast that has been the ruin of countless soldiers.",
+    "description": "- This can come in the form of any weapon.\n- While you have this on hand -1 Speed, and take 1D4 Stone at the start of your turn. At the end of your turn you may add +1D4 Stone to this start of turn damage until the end of the scene.\n- This weapon deals +1D12 Stone.\n- When an attack is made with this weapon, for every 1 rolled on a damage dice, the target loses 1 Speed until the end of the scene. Increase both of these effects by +1 each time you increase the start of turn damage (1 to 2 or less, 2 or less to 3 or less, -1 Speed to -2 Speed, etc).\n- If this weapon hits a target with 0 Speed, instead of the above effect add this weapons start of turn damage to the damage of the attack."
+  },
+  {
+    "id": "basilisk_fang",
+    "name": "Basilisk Fang",
+    "slot": "Wand",
+    "attune": 2,
+    "flavor": "Even long dead the beast’s fangs still bleed toxins.",
+    "description": "- Take 1D4 Poison at the start of your turn while this is on hand. At the end of your turn you may add +1D4 Poison to this start of turn damage until the end of the scene.\n- While on hand, you are immune to Immobile, and you take no damage from any ability that would give you that status.\n- Once per turn. 1 Action. Range 6. This ability ignores Dodge and Armor. Deal Poison damage to the target equal to X times this wand’s start of turn damage where X is successes rolled."
+  },
+  {
+    "id": "beckets_flail",
+    "name": "Becket’s Flail",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Becket was a legendary paladin known for his unquenchable blood lust. Even losing a limb did not stop him from striking down enemies of his faith.",
+    "description": "- This melee weapon has the following stats:\nType: Improvised Damage: +2D6 Crushing Holy Crit: +1D12 Properties: Reach, Throw 10\n- When the Throw property is used the attack gains +1D12 damage, and all damage of the attack turns into either Crushing or Holy (your choice).\n- You may spend 1 Action to have this weapon return to your hands after you throw it.\nD20\nITEM\nAbacus and a pound of sand in a bag.\n3 square yards of silk worth 100s per yard.\nA Starlight Potion that causes your next attack to count as a Critical Hit with a roll of 12.\nManacles and a random torch already lit.\nOrnate 100 page blank book worth 50s.\n10 small gems each worth 100s\nLyre and a mouse that understands common trained and able to follow simple commands.\nSteel hand mirror and laser pointer.\n30 ft tall wooden ladder.\n10 Disguise kit and 600 fake silver coins."
+  },
+  {
+    "id": "belt_of_endless_items",
+    "name": "Belt of Endless Items",
+    "slot": "Belt",
+    "attune": null,
+    "flavor": "First owned by a legendary rogue, then a forgetful wizard, and finally a shape shifting healer.",
+    "description": "- This belt is covered in different sized pouches.\nTwice per rest you can reach into a pouch and roll on the table below for what’s inside. D20\nITEM\nA horse (mount) with saddle bags (+10 carry).\nDice set, playing cards, and a Revolver with a single Masterwork round loaded.\n13 1 day extravagant rations for 8 people. 14 4 Nature’s Bounty potions.\nMagnifying glass and enough wood and screws to assemble a simple table.\n16 Rowboat (12ft long) and 2 paddles. 17 Portable Ram.\nBomb worth 600s that deals 3D6 Fire damage in a 5 x 5 space area. Bomb ignores Dodge.\n19 Single use key that gives +2 to lockpick checks. 20 Reroll twice and take both results."
+  },
+  {
+    "id": "birthright",
+    "name": "Birthright",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Created for the eldest child of the richest noble of the old world.",
+    "description": "- This can come in the form of any Gun.\n- +2D4 Stone\n- When you attack this weapon turns 2D12 silver on your person into sand. Projectiles fired from this weapon are coated in a thin layer of silver, and the attack ignores Resistance and Immunity.\n- Rolling a 1 is treated as rolling a 12.\n- If you roll less than 1 success on the roll to hit, instead of missing an additional 2D12 silver turns to sand, the attack is treated as a 2 success attack, and it gains a bonus +2D4 Stone."
+  },
+  {
+    "id": "blessed_parrows_blade",
+    "name": "Blessed Parrow’s Blade",
+    "slot": "Weapon",
+    "attune": 2,
+    "flavor": "Parrow was a priest and master smith. A pillar of their community until their secret was discovered.",
+    "description": "- This can come in the form of any melee weapon.\n- Once per rest as a free action the handle digs into your hand with vampire fangs. Choose one of the following effects for your next attack:\n### Heal Stamina equal to damage done.\n### Apply Bleed to the target until the end of the scene. Bleed deals 1D6 Piercing at the start of their turn."
+  },
+  {
+    "id": "blind_gods_third_eye",
+    "name": "Blind God’s Third Eye",
+    "slot": "Trinket",
+    "attune": 3,
+    "flavor": "They say the god of fate was killed by heroes long ago. They say its body was cut up, and spread across every star in the sky. All to guarantee fate would never again hold power over mortal lives.",
+    "description": "- At the start of a day roll 6D12 and keep 3 of the results. You may spend each one once to replace any D12s you roll that day with a D12 you kept.\n- Up to 3 times a day, when you roll a 3 or lower on a dice, you will see a vision of yourself dying in various ways and take 1D12 Chaos damage."
+  },
+  {
+    "id": "bracers_of_might",
+    "name": "Bracers of Might",
+    "slot": "Bracer",
+    "attune": 1,
+    "flavor": "A weapon is only as powerful as the person using it.",
+    "description": "- You have the strength of twenty men, two ogres, or a young dragon. +3 to Brawn checks.\n- Add your Brawn rank to all damage you deal.\n- When you push a target you move them +1 space per rank you have in Brawn."
+  },
+  {
+    "id": "brakons_resolve",
+    "name": "Brakon’s Resolve",
+    "slot": "Belt",
+    "attune": 2,
+    "flavor": "A legendary knight who could have lived a carefree noble’s life but chose to fight on the front lines.",
+    "description": "- The first two times you Brace Armor in a scene you gain +1 Armor after paying the Armor cost.\n- You may Brace Armor to reroll any roll you just made instead of the normal Brace Armor effect."
+  },
+  {
+    "id": "brendas_beaker",
+    "name": "Brenda’s Beaker",
+    "slot": "Wand",
+    "attune": 1,
+    "flavor": "Lead to gold is a fool’s game. There are better ways to make all the gold you’ll ever need.",
+    "description": "- +10 maximum MP.\n- When you or an ally in the scene use a Potion you may spend 20 MP to refill it."
+  },
+  {
+    "id": "brothers_bindings",
+    "name": "Brother’s Bindings",
+    "slot": "Ring",
+    "attune": 4,
+    "flavor": "A pair of swirling gold and silver rings worn by twin brothers Samuel and Dekanos; Expert scholar and master hunter respectively.",
+    "description": "- This is a pair of rings and the Attune cost can be split between the two people using them. Only 2 people can Attune to these items at a time.\n- The two people wearing these rings use the highest bonuses and ranks either one has for all skills and skill checks. They gain the abilities those skill ranks give as well."
+  },
+  {
+    "id": "caltrigons_bullet_of_holding",
+    "name": "Caltrigon’s Bullet of Holding",
+    "slot": "Ammunition",
+    "attune": 3,
+    "flavor": "It’s much easier to shoot a bullet at someone than throw a boulder at them, but it’s far less satisfying.",
+    "description": "- This can come in the form of any ammo.\n- This ammo regenerates and reappears in your bags at the end of each scene you use it.\n- During any rest this ammo can be opened like a backpack. Each piece of this ammo is linked to an extra dimensional space that can hold up to 5 item space of items.\n- For every 1 filled item space this ammo gains +1 to hit and damage.\n- On a Critical Hit everything inside this ammo is destroyed, and the attack gains +1D10 Crushing for every filled item space it had."
+  },
+  {
+    "id": "clarity_shield",
+    "name": "Clarity Shield",
+    "slot": "Shield",
+    "attune": 1,
+    "flavor": "A shield made of unknowable material that when held to the light appears to be made of clear glass.",
+    "description": "- This can come in the form of any shield.\n- Once per rest you can clear all status effects from yourself. Refresh this ability use when you are hit by a Critical Hit."
+  },
+  {
+    "id": "colossus_hero_armor",
+    "name": "Colossus Hero Armor",
+    "slot": "Armor",
+    "attune": 3,
+    "flavor": "Armor of the first legendary Colossus. Every story describes them as larger than life with endless mercy",
+    "description": "- This can come in the form of any armor.\n- While wearing this become size Large (2 by 2).\n- When you drop to 10 or less Stamina become size Giant (3 by 3) until the end of the scene.\n- While Giant gain the effects of Large, -1 Dodge,\n+20 max Stamina, heal 1D4 Stamina at the start and end of your turns, and attacks you make deal half damage to everyone in the 3 by 3 area around your target on a hit or miss."
+  },
+  {
+    "id": "daros_cloak",
+    "name": "Daro’s Cloak",
+    "slot": "Cloak",
+    "attune": 1,
+    "flavor": "Daro would stop at nothing to see what was just beyond the next horizon.",
+    "description": "- When you spend Dodge you may take a free\nMove action that does not trigger Swift Attacks."
+  },
+  {
+    "id": "deaths_wedding_ring",
+    "name": "Death’s Wedding Ring",
+    "slot": "Ring",
+    "attune": 3,
+    "flavor": "A gift from Death herself to the first and only mortal she ever fell in love with.",
+    "description": "- While wearing this ring you do not age, and are Immune to Poison and Necrotic damage.\n- Once Attuned, this ring glows with a rose red light. If you would die with the ring on, the glow fades, and your death will be delayed 1 day. You have until the end of that extra day to spend 9 Skill Points to pull yourself back to life, or resurrect yourself by other means.\n- If you fail to resurrect, your max Stamina is set to 1 and you die the moment you take the ring off. If you pay the cost, or resurrect by other means, your max Stamina is increased by 12."
+  },
+  {
+    "id": "divine_flask",
+    "name": "Divine Flask",
+    "slot": "Trinket",
+    "attune": 1,
+    "flavor": "The ultimate power of the gods.",
+    "description": "- When capped and shaken 3 times, any liquid or sand poured into this is turned into strong elven wine. If the wind is poured into another container it turns into pure clean drinking water."
+  },
+  {
+    "id": "drawn_steel",
+    "name": "Drawn Steel",
+    "slot": "Trinket",
+    "attune": 2,
+    "flavor": "Whether cooking, writing, or painting the best are always Practical, Brave, Vivid, and Fantastic.",
+    "description": "- You can use Perform for all rolls to hit, and in place of any combat skill check you have to make."
+  },
+  {
+    "id": "dwarven_assassin_dagger",
+    "name": "Dwarven Assassin Dagger",
+    "slot": "Dagger",
+    "attune": 3,
+    "flavor": "A dagger made to transfer the raw power of a Dwarf forge directly into the back of an enemy.",
+    "description": "- This can come in the form of any dagger.\n- +1D6 Fire damage. Sneak attacks with this weapon deal an additional +3D6 Fire damage.\n- Critical Hits with this weapon set the target on fire until the end of the scene. They take 1D6 Fire damage at the start of their turn. Stacks."
+  },
+  {
+    "id": "elemental_rebel_armor",
+    "name": "Elemental Rebel Armor",
+    "slot": "Armor",
+    "attune": 3,
+    "flavor": "Crafted to protect all those brave enough to fight against their elemental overlords.",
+    "description": "- This can come in the form of any armor.\n- Gain Vulnerable to Crushing, Piercing, and Slashing type damage.\n- Gain Resist to Cold, Electric, Fire, Sonic, and Stone type damage.\n- When you take damage from a damage source you resist, you may set your Armor to 1."
+  },
+  {
+    "id": "eons_flask_of_knowledge",
+    "name": "Eon’s Flask of Knowledge",
+    "slot": "Trinket",
+    "attune": 2,
+    "flavor": "Eon was considered the most brilliant mind in the Elven court by everyone whose opinion mattered.",
+    "description": "- This flask is filled with a strong liquor that magically refills with 4 chugs each morning.\n- A chug can be consumed to grant yourself +1 success to the next knowledge skill check you make, or grant yourself +3 successes to the next Bluff check you make."
+  },
+  {
+    "id": "eternal_tree_sword",
+    "name": "Eternal Tree Sword",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Black blade created from a tree that stood for over 300 years and took 7 generations to cut down.",
+    "description": "- This can come in the form of any sword.\n- +1D8 Stone damage.\n- When anyone uses a per rest ability during combat, this sword gains +1 Reach, and +1 to hit until the end of the scene."
+  },
+  {
+    "id": "explorers_cloak",
+    "name": "Explorer’s Cloak",
+    "slot": "Cloak",
+    "attune": 2,
+    "flavor": "Made for those who bravely travel strange worlds.",
+    "description": "- +1 Armor.\n- While wearing this cloak your Fatigue cannot stack higher than 2."
+  },
+  {
+    "id": "extending_staff",
+    "name": "Extending Staff",
+    "slot": "Staff",
+    "attune": 1,
+    "flavor": "Crafted by the rhino king as a gift to the forest lord.",
+    "description": "- This can come in the form of any staff.\n- Three times per rest you can extend this staff up to 20ft longer. This weapon gains +4 space of Reach for its next attack. If aimed at the ground, it instead launches the user 40ft into the air."
+  },
+  {
+    "id": "fang_of_the_viper",
+    "name": "Fang of the Viper",
+    "slot": "Gloves",
+    "attune": 3,
+    "flavor": "A cursed pair of gloves made from poison monsters, designed by a traitor, and crafted by dying men.",
+    "description": "- All your attacks and abilities deal no damage and instead apply X Viper’s Lament where X is the amount of damage it would have done.\n- Viper’s Lament deals damage equal to its value at the start of their turn and then reduces by 1."
+  },
+  {
+    "id": "fanofonafs_fiddle",
+    "name": "Fanofonaf’s Fiddle",
+    "slot": "Trinket/Instrument",
+    "attune": 2,
+    "flavor": "Fanofonaf the Frantic Fiddler famed for fabulous footwork and foolish feats of festive fancy died suddenly mid performance. It’s funny though, no one noticed until the drinking ended. They say he was still playing for hours after he hit the ground.",
+    "description": "- This fiddle counts as a musical instrument.\n- While you’re at 0 Stamina in a scene, instead of skipping your turn, the actions you took on your last turn are repeated without having to meet any requirements or costs for them."
+  },
+  {
+    "id": "fire_axe",
+    "name": "Fire Axe",
+    "slot": "Weapon",
+    "attune": 2,
+    "flavor": "Used by every fire fighter during the Elemental War.",
+    "description": "- This can come in the form of any axe.\n- +1D4 Fire damage.\n- This weapon ignores Resistance and Immunity to Fire, and deals double damage to anything with Resist to, Immune to, or made of, Fire.\n- On Critical Hit target is ignited taking 1D6 Fire at the start of their turn until the end of the scene"
+  },
+  {
+    "id": "fire_elemental_imbued",
+    "name": "Fire Elemental Imbued",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Gifts from the elemental wars before the old world",
+    "description": "- This can come in the form of any melee weapon.\n- +1D4 Fire damage. When this weapon Critical Hits, instead of giving the attack bonus damage trigger the following effect:\n- Fireball: Deal 8D6 Fire to the target and everyone within 5 spaces of them (including you)."
+  },
+  {
+    "id": "floating_archon",
+    "name": "Floating Archon",
+    "slot": "Helm",
+    "attune": 2,
+    "flavor": "A living light from a world where thoughts are real, concepts are solid, and solid objects are mist and fog.",
+    "description": "- This sassy ball of light orbits around your head giving out 30ft of bright light, +2 Armor, deals 1D4 Chaos damage to everyone who Dodges your attacks, and tells you to do what it thinks is the most kind or selfless thing in all situations."
+  },
+  {
+    "id": "flying_blades",
+    "name": "Flying Blades",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Forged from the abandoned wings of two Fey spirits who lost them when they merged into one.",
+    "description": "- This can come in the form of any dagger\n- The weapon gains the Throw 20 property.\nAfter using the property the dagger flies back to you ready to be used again.\n- These weapons now fly around you and take 0 hands to use."
+  },
+  {
+    "id": "fractal_potion_belt",
+    "name": "Fractal Potion Belt",
+    "slot": "Belt",
+    "attune": 1,
+    "flavor": "These belt pockets seem to keep going forever.",
+    "description": "- This has 4 pockets for Potions, and can only hold Potions. Each pocket can hold an infinite amount of 1 kind of Potion.\n- Once per rest as a free action you can pull out and use a free copy of a potion on this belt. This copy does not consume a Potion you’ve stored."
+  },
+  {
+    "id": "frozen_petal_blade",
+    "name": "Frozen Petal Blade",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Created from an eternally frozen rose plucked from the mountains at the edge of the world.",
+    "description": "- This can come in the form of any Sword.\n- +1D8 Cold damage.\n- When this weapon Critical Hits it plants a Blue Rose on the target. Blue Rose deals 2D8 Cold damage at the start of their turn until the end of the scene. Roses stack."
+  },
+  {
+    "id": "gemstone_armor",
+    "name": "Gemstone Armor",
+    "slot": "Armor",
+    "attune": 3,
+    "flavor": "This was created by the master smiths of the eight Dwarven families to represent their eternal unity.",
+    "description": "- This can come in the form of any armor.\n- This armor has a slot in it for each type of gem.\nIt gains a bonus effect for each gem installed into this armor. Inserting or removing a gem from this armor takes a short or long rest. Cut all effects in half if the gem is not large or high clarity.\n### White: +2 Initiative.\n### Green: +2 Speed.\n### Yellow: Once per rest grant anyone in the scene 2 stacks of Stun on their next turn.\n### Blue: +2 rerolls at the start of every day.\n### Red: At the start of your turn either heal 2D4 Stamina to yourself or an adjacent ally, or deal 2D4 Fire damage to an adjacent enemy.\n### Purple: Gain 2 more uses of all of your ancestry abilities.\n### Black: +20 maximum Stamina.\n### Diamonds: +2 Critical Hit Threshold. Choose 2 Skills, +1 success to all checks with them."
+  },
+  {
+    "id": "gronkos_gloves",
+    "name": "Gronko’s Gloves",
+    "slot": "Gloves",
+    "attune": 3,
+    "flavor": "Gronko was a goblin king who cheated his way to the top by fighting as dirty as possible. His reign was short, and his closest friends cut his arms off.",
+    "description": "- After you make an attack with an improvised weapon these gloves create and throw sand on everyone hit. Targets gain Blind on their next roll.\n- When you Critical Hit with an attack, the target also gains Stun on their next turn."
+  },
+  {
+    "id": "guardian_wand",
+    "name": "Guardian Wand",
+    "slot": "Wand",
+    "attune": 1,
+    "flavor": "In the days before the old world magic was more free and more true. These wands were made from the trees that took root in natural pools of liquid magic.",
+    "description": "- +10 maximum MP.\n- When an ally in the scene Braces Armor you can spend 10 MP to make it cost no Armor."
+  },
+  {
+    "id": "gunslinger_cloak",
+    "name": "Gunslinger Cloak",
+    "slot": "Cloak",
+    "attune": 3,
+    "flavor": "Favored traveling cloak of the frontier agents who bring peace of mind to those under their protection.",
+    "description": "- This can hold 5 item space of guns.\n- At the start of a combat scene the cloak is filled with duplicates of every gun stored in this cloak. At the end of the scene all guns stored in this cloak have their loaded ammo emptied.\n### Duplicates can be pulled from the cloak and equipped as a free action.\n### Duplicates can’t be loaded, and use a copy of whatever ammo is loaded into the stored gun.\n### Pulling a duplicate creates another duplicate in its place.\n### Each duplicate can only shoot once before disappearing.\n### The duplicates last until the end of the scene."
+  },
+  {
+    "id": "harriets_mirror",
+    "name": "Harriet’s Mirror",
+    "slot": "Trinket",
+    "attune": null,
+    "flavor": "A non reflective hand mirror with a swirling vortex.",
+    "description": "- When broken this mirror self repairs after a short or long rest.\n- Once per rest this mirror can be broken to cause a rainstorm in a 12 mile radius for an hour, or until the mirror is repaired.\n- Everyone in the rainstorm treats all dice that roll their highest side as rolling a 1 instead."
+  },
+  {
+    "id": "havdris_amulet",
+    "name": "Havdri’s Amulet",
+    "slot": "Amulet",
+    "attune": null,
+    "flavor": "Havdri was the miner who dug into the first fallen star. He listened to the star’s instructions, made amulets out of it, and gave them away for free.",
+    "description": "- While wearing this amulet you see the world the way a Cypher sees it (Enhanced Vision).\n- Once per rest as a free action you can squeeze the amulet to gain one of the following effects:\n### Grant Enhanced Vision to up to 4 others until the end of the scene.\n### Release a light giving Blind to everyone within 2 spaces of you on their next turn.\n### Reroll all dice from any roll you just made.\n### Force someone else to reroll up to 2 dice.\n### You may pay 10 Stamina, choose another effect, and refresh this ability use."
+  },
+  {
+    "id": "heart_dagger",
+    "name": "Heart Dagger",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Favored weapon of the bards with a thousand voices who share a deep love of games and play.",
+    "description": "- This can come in the form of any dagger.\n- +1D4 Sonic damage.\n- When you Critical Hit with this weapon you permanently gain the ability to speak in an exact copy of the voice of the person you Critical Hit.\n- When rolling to hit with this weapon, instead of rolling 1D12 dice, roll 2D6 dice. Mark one dice as Dagger, and the other as Heart.\n- If the Dagger dice is higher, gain +1 Dagger until the end of the scene. If the Heart dice is higher, gain +1 Heart until the end of the scene.\n- Your attacks gain +1 damage for each Dagger, and heals you 1 Stamina on attack per Heart."
+  },
+  {
+    "id": "heart_of_ice",
+    "name": "Heart of Ice",
+    "slot": "Trinket",
+    "attune": 2,
+    "flavor": "It hums with the rhythm of the Elemental Chaos. With each beat it reshapes the world.",
+    "description": "- While this is on hand ice quickly grows out of it and encases your hand up to your wrist. -1 Dodge and +3 Armor.\n- When hit by an attack you also take 8 Cold and everyone within 3 spaces of you takes 3D6 Cold.\n- You can spend 1 Action to strike the heart yourself to trigger the above effect.\n- At the end of your turn, if you did not move, the heart pulses and deals 2D8 Cold to you and everyone within 3 spaces."
+  },
+  {
+    "id": "high_paladins_hammer",
+    "name": "High Paladin’s Hammer",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Passed down from high paladin to the next in a ritual that involves the next high paladin striking the current one to guarantee they’re dead.",
+    "description": "- This can come in the form of any hammer.\n- +1D8 Holy damage.\n- After rolling to hit you may grant the attack\n+1 success, and have it heal the target for half the damage it would have dealt."
+  },
+  {
+    "id": "hildas_iron_bracers",
+    "name": "Hilda’s Iron Bracers",
+    "slot": "Bracer",
+    "attune": 1,
+    "flavor": "A legendary Dwarf commander known for her strategic mind and impossible flanks.",
+    "description": "- When you push or pull a target, you may push or pull all enemies or allies in the scene an equal number of spaces.\n- When you’re hit by a ranged attack you may let it ignore your Armor to then reflect an equal amount of damage back to the attacker."
+  },
+  {
+    "id": "horus_extendable_ladder",
+    "name": "Horus’ Extendable Ladder",
+    "slot": "Trinket",
+    "attune": 2,
+    "flavor": "Horus was an Elven craftsman of the old world. They specialized in taking stars from the sky and forging them into bespoke jewelry.",
+    "description": "- This is a 5ft ladder that takes up 2 item space.\nIt can be activated by spending 10 MP, and it remains active for up to 1 day (spender’s choice).\n- Once activated it binds itself in place, becomes immovable, and extends until it hits the ceiling of whatever room it’s in. If it has a clear line of sight to the sky, it extends until it reaches the Abyss."
+  },
+  {
+    "id": "hungering_hilt",
+    "name": "Hungering Hilt",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "A jewel encrusted hilt that glows a faint blue.",
+    "description": "- This is a Sword type weapon that deals -6 damage and can’t Critical Hit.\n- This hilt can consume other melee weapons. Once it consumes at least 1 weapon it can Crit.\n- For each unique melee weapon this consumes it gains 1 property from the weapon, its weapon type, and +2D6 damage on a Critical Hit."
+  },
+  {
+    "id": "icarus_boots",
+    "name": "Icarus Boots",
+    "slot": "Boots",
+    "attune": 2,
+    "flavor": "Icarus was the first man to fight the sky gods and strike at them in the name of revenge.",
+    "description": "- You have a Fly Speed equal to your Speed.\nAttacks you make against flying targets deal Holy damage and ignore Resistance and Immunity."
+  },
+  {
+    "id": "ifrivars_alignment",
+    "name": "Ifrivar’s Alignment",
+    "slot": "Trinket",
+    "attune": null,
+    "flavor": "A glass sphere filled with ever shifting concentric rings. When activated they form a magical lens.",
+    "description": "- Once per day this orb can be activated to let you see what happened in the area you’re in up to 1 week ago. What you see through the lens is a perfect recreation of the most interesting or chaotic things that happened in that week.\n- You may specify a name when activating this to have the lens show you exactly what the person did when they were in the area."
+  },
+  {
+    "id": "infinite_edge",
+    "name": "Infinite Edge",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Forged from a black flower found at the center of an endless battlefield in the Abyss.",
+    "description": "- This can come in the form of any weapon that deals Slashing type damage.\n- Bracing Armor against this weapon cost four times as much as normal.\n- When you Critical Hit with this weapon reduce the target’s Max Stamina, Dodge, and Armor to whatever they are after taking damage until the end of the scene."
+  },
+  {
+    "id": "inmars_shield",
+    "name": "Inmar’s Shield",
+    "slot": "Shield",
+    "attune": 3,
+    "flavor": "You can’t see faith. You can’t hold it or point to it… and yet if you have it you know it. You can feel it.",
+    "description": "- This can come in the form of any shield.\n- Once on hand this shield turns completely invisible, weightless, and no longer takes any hands to use. You still receive all effects of the shield being on hand, and if its destroyed it reforms at the end of the scene.\n- If you are hit twice in 1 turn the shield becomes visible for a moment and lets out a burst of light dealing 2D10 Holy to everyone adjacent to you."
+  },
+  {
+    "id": "invisibility_cloak",
+    "name": "Invisibility Cloak",
+    "slot": "Cloak",
+    "attune": 3,
+    "flavor": "You can’t fight it, outlast it, or make a deal with it… but perhaps you can hide from it.",
+    "description": "- While the hood of this cloak is down it looks like a brown cheap cloak. When the hood is pulled over your head you and everything you’re wearing turn completely invisible.\n- +3 Successes to Stealth checks while invisible.\n- While invisible you can brush past and bump into people without revealing yourself. Once you attempt a skill check, damage, or interact with someone they can see through your invisibility."
+  },
+  {
+    "id": "invisible_dagger",
+    "name": "Invisible Dagger",
+    "slot": "Weapon",
+    "attune": 2,
+    "flavor": "Gift from two drifters meant to be the emperors new blade. He refused it thinking it an obvious scam.",
+    "description": "- This can come in the form of any Dagger.\n- +2 to hit\n- This dagger is invisible to everyone except those attuned to it. After it’s thrown, or left alone for 5 minutes, it will return to its owner. It avoids hitting anything on its way back."
+  },
+  {
+    "id": "jester_kings_hat",
+    "name": "Jester King’s Hat",
+    "slot": "Helm",
+    "attune": 3,
+    "flavor": "The Jester King unending laugh can be heard by all his subjects as he juggles with the fates of nobles.",
+    "description": "- -30 max MP.\n- While wearing this you can have Negative MP. Take a -1 to all rolls per 10 negative MP you have.\n- This hat has 2 long tassels that act as a fully functional second pair of arms allowing you to have 4 hands. Any melee weapons held by these tassels gain +1 reach.\n- +1 success to all perform checks."
+  },
+  {
+    "id": "jewel_thiefs_vest",
+    "name": "Jewel Thief’s Vest",
+    "slot": "Armor",
+    "attune": 4,
+    "flavor": "Some things can’t be stolen without two people.",
+    "description": "- This can come in the form of any armor.\n- -1 Speed\n- You have 2 additional magic arms coming out of the armor just below your arms. You have full control over the 2 additional arms. This allows you to have +2 hands worth of things on hand."
+  },
+  {
+    "id": "justice",
+    "name": "Justice",
+    "slot": "Helm",
+    "attune": 3,
+    "flavor": "A radiant iron helmet designed by demons. They have a very effective definition of what justice is.",
+    "description": "- While wearing this half of all damage you take is reflected back at the person who dealt it to you as Holy damage.\n- If you are hit by a Critical Hit then the full damage is reflected instead."
+  },
+  {
+    "id": "karmas_investment",
+    "name": "Karma’s Investment",
+    "slot": "Ring",
+    "attune": 3,
+    "flavor": "Everything is a resource to be exploited. Everything.",
+    "description": "- When you are damaged by an enemy you gain silver coins equal to the damage you take."
+  },
+  {
+    "id": "kings_former_life",
+    "name": "King’s Former Life",
+    "slot": "Bracer",
+    "attune": 2,
+    "flavor": "A pair of heavy rings made of unrefined gold. Used by countless thieves and brutes across the ages.",
+    "description": "- -1 Speed. +1D8 damage with all scene attacks.\n- During any short or long rest the penalty can be increased to up to your Speed to increase the damage bonus by +1D8 per Speed sacrificed."
+  },
+  {
+    "id": "koar",
+    "name": "Koar",
+    "slot": "Weapon",
+    "attune": 2,
+    "flavor": "Specialized esoteric weapon used by Vendris mages during their rebellion.",
+    "description": "- This can come in the form of any Dagger.\n- +1D4 damage, +3D4 Critical Hit damage, and the weapon gains +3 Reach."
+  },
+  {
+    "id": "last_words",
+    "name": "Last Words",
+    "slot": "Gloves",
+    "attune": 3,
+    "flavor": "Created by a mage who wanted nothing more than to hear their lover’s voice one last time.",
+    "description": "- While wearing these gloves you can commune with the dead. Anyone dead that you’re holding can talk, but they can’t move or act otherwise.\n- They will be able to answer 3 questions, or talk for up to 5 minutes in place of a question (15 min total). After this they fade back to death, and the gloves will not work on them again."
+  },
+  {
+    "id": "lightbound_bow",
+    "name": "Lightbound Bow",
+    "slot": "Weapon",
+    "attune": 2,
+    "flavor": "Harness the light of stars to strike down those who dare stand against you.",
+    "description": "- This can come in the form of any bow.\n- If you pull the bowstring back without using ammo an arrow made of starlight will appear ready to fire. Arrow deals +2D6 Arcane Fire.\n- If you pull the bowstring back while using ammo the attack gains +1D4 Arcane Fire.\n- 3 times per day this weapon can be struck against a hard surface to have it emit 60ft of sunlight for an hour. Can be turned off early."
+  },
+  {
+    "id": "lolas_locket",
+    "name": "Lola’s Locket",
+    "slot": "Amulet",
+    "attune": null,
+    "flavor": "A gift given to the most exceptional artist of his time and father to the greatest mage in history.",
+    "description": "- +1 success to Perform checks related to drawing, painting, sculpting, writing, or any other form of physical art.\n- You can paint and write in the air in all colors and textures. If left alone for an hour the drawing will fade to dust or fall to the ground as a solid object, whichever you prefer."
+  },
+  {
+    "id": "lowels_lucky_lockpicks",
+    "name": "Lowel’s Lucky Lockpicks",
+    "slot": "Trinket",
+    "attune": 1,
+    "flavor": "The worst thief in history who only managed to steal anything because of a spell he stole from a drunk.",
+    "description": "- +2 Speed.\n- Your bonus to Streetwise, Finesse, and Stealth checks is equal to your highest bonus among those three skills.\n- When you fail a skill check double this item’s Speed bonus for 1 minute (10 rounds)."
+  },
+  {
+    "id": "luck_siphon",
+    "name": "Luck Siphon",
+    "slot": "Amulet",
+    "attune": null,
+    "flavor": "It’s not the blade on your hip I’m worried about. It’s that smile on your face.",
+    "description": "- This amulet has 0 charges and resets to 0 at the start of each day. It gains one charge when any dice rolls a 1, a skill check is failed, or an ally takes 10 or more damage in one attack.\n- For every 5 charges you have +1 to all rolls.\n- You can expend 2 charges to reroll any 1 dice.\n- You can spend 2 Skill Points at any time to gain 10 charges instantly, and give this amulet +1 charges at the start of the day permanently."
+  },
+  {
+    "id": "merchants_ring",
+    "name": "Merchant’s Ring",
+    "slot": "Ring",
+    "attune": null,
+    "flavor": "It’s important to know everything you can about the people you do business with.",
+    "description": "- When holding a coin or any currency between your fingers you get visions of the last time it was exchanged, and learn with who and for what."
+  },
+  {
+    "id": "mimic_mirror",
+    "name": "Mimic Mirror",
+    "slot": "Trinket",
+    "attune": null,
+    "flavor": "A simple silver mirror that seems to reflect the face of someone else back at you.",
+    "description": "- This is a small handheld mirror with a silver ornate handle. The mirror is always polished.\n- On command you can have the mirror imprint the face of the person looking into it. The mirror only remembers one face at a time.\n- On command you can have the mirror show you the imprinted face and swap your current face with the imprinted one. Your face is stored in the mirror and can be overwritten."
+  },
+  {
+    "id": "miser_spellbook",
+    "name": "Miser Spellbook",
+    "slot": "Trinket/Spellbook",
+    "attune": 3,
+    "flavor": "Magic doesn’t grow on trees! You should only use it as a last resort and only the amount necessary.",
+    "description": "- +10 max MP. This counts as a Mystic Spellbook\n- If at the end of a scene you have more than half your max MP, then restore Stamina equal to 10% of your max MP.\n- If you are within 10 MP of your max at the end of a combat scene where you spent MP , increase this item’s MP bonus permanently by +1"
+  },
+  {
+    "id": "mizims_nail",
+    "name": "Mizim’s Nail",
+    "slot": "Trinket",
+    "attune": null,
+    "flavor": "A black nail about a foot long pulled from the Fey. Made of unknowable metal from beyond reality.",
+    "description": "- This is as thick as a fist and flat on all sides.\nWhen driven into the ground over a shadow it makes the person/object casting the shadow Immobile. They are bound to that spot until the nail or the shadow is removed.\n- If the nail is pushed all the way into the earth the nailed shadow is eaten by the nail forever. The person/object will never cast a shadow again.\n- Anyone or anything that lost its shadow to the nail can never go above half their max MP, deals double damage with any ability that costs MP, and has -15 maximum Stamina.\n- They also gain the ability Pulled to the Fey. Pulled to the Fey Free Action • Once per Rest\nUntil the end of your next turn you turn into a completely flat shadow of yourself on the ground. While you’re a shadow your attacks and abilities ignore Armor. You can slip through any opening, doorway, wall, or solid object that’s not air tight. Outside of combat this ability lasts 1 minute."
+  },
+  {
+    "id": "murkos_mirror_shield",
+    "name": "Murko’s Mirror Shield",
+    "slot": "Shield",
+    "attune": 2,
+    "flavor": "Is dragon’s fire hot enough to burn a dragon?",
+    "description": "- This can come in the form of any shield. If this shield is destroyed it reforms after the scene.\n- Once per rest after damage is rolled for an attack hitting you, you may take no damage and reflect all damage that would have taken back to the attacker instead."
+  },
+  {
+    "id": "nilmers_spectacles",
+    "name": "Nilmer’s Spectacles",
+    "slot": "Helm",
+    "attune": null,
+    "flavor": "Nilmer is not the name of the legendary hero who found eternal youth. It’s the name of his blind horse.",
+    "description": "- While wearing these glasses you are immune to the Blind status, and can see up to 10ft through solid objects and walls."
+  },
+  {
+    "id": "orb_of_violent_reach",
+    "name": "Orb of Violent Reach",
+    "slot": "Trinket/Orb",
+    "attune": 3,
+    "flavor": "Nothing is impossible with the right application of tremendous amounts of arcana.",
+    "description": "- This counts as a Mystic Orb.\n- Once per rest as a free action you can empower yourself or an ally in the scene with: The next melee attack or ability hits everyone in a Cone 6 instead of its normal range.\nSource\nArea Hit (21 total spaces)"
+  },
+  {
+    "id": "pact_blade",
+    "name": "Pact Blade",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "I will never let go. I will always protect you.",
+    "description": "- This can come in the form of any melee weapon. This weapon can only be attuned to one person at a time. You do not need to attune to this weapon to use it.\n- +1D6 Necrotic damage.\n- Once attuned the handle of this weapon is replaced with a copy of the hand of whoever is attuned to it.\n- The hand grabs hold of the user and doesn’t let go preventing them from being disarmed unless they choose to be.\n- Whoever is currently using the weapon may use the combat skills of the attuned person in place of their own for what weapons, armor, and shields they can use.\n- Whoever is currently using the weapon may use the attuned person’s combat skills for rolls to hit and weapon damage."
+  },
+  {
+    "id": "pankanons_compass",
+    "name": "Pankanon’s Compass",
+    "slot": "Trinket",
+    "attune": 3,
+    "flavor": "Dread pirate Pankanon looted every coin in the Golden City of Sin after it was lost below the waves. They even tried to rob death at gunpoint.",
+    "description": "- This compass always point to what you desire most in the world.\n- You can treat all allies and enemies within 2 spaces as providing you Cover. When you benefit from Cover, everyone within 2 spaces of you takes the same reduced ranged damage you do."
+  },
+  {
+    "id": "pendrakas_liquid_weapon",
+    "name": "Pendraka’s Liquid Weapon",
+    "slot": "Weapon",
+    "attune": null,
+    "flavor": "A blue liquid that swirls inside its bottle. When poured out it instantly forms a weapon.",
+    "description": "- This can come in the form of any weapon, or as a white colored blank potion. The color changes to blue once a weapon is bound to it.\n- +1D8 Arcane damage.\n- When uncorked the liquid inside forms the weapon its bound to. If blank it can be poured over a weapon which it will consume, bind, and the liquid will then jump back into the bottle.\n- If consumed the drinker will have their hands transformed into the bound weapon. Lasts until the end of the scene or until a short or long rest. Potion will then be vomited out of the drinker and travel back into its bottle."
+  },
+  {
+    "id": "phoenix_bow",
+    "name": "Phoenix Bow",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Hand woven from the feathers of the oldest Phoenix who made its home in the deepest volcano.",
+    "description": "- This can come in the form of any bow.\n- +1D6 Fire damage.\n- You may spend 1 Action engulf yourself in\nPhoenix Fire. Phoenix fire only ends at the end of the scene, or once you hit 0 Stamina.\n- While engulfed you take 1D6 Fire damage at the start of your turn, and everyone who enters a space next to you, or starts their turn next to you, takes 3D6 Fire damage.\n- When you Critical Hit your arrows explode dealing 2D6 Fire to the target and everyone in 2 spaces of the target. While engulfed range of the explosion is increased to 4 spaces, and only damages enemies."
+  },
+  {
+    "id": "pouch_of_numerous_kernels",
+    "name": "Pouch of Numerous Kernels",
+    "slot": "Trinket",
+    "attune": 1,
+    "flavor": "Invented by a cursed wizard who had accidentally made his stomach bottomless.",
+    "description": "- This a handheld bottomless sack filled with a seemingly endless amount of snack nuts. They are not filling enough to count as a meal.\n- This counts as 1 free Filling Ration every rest.\nEating nuts from this pouch reduces your Fatigue to 1 if your Fatigue is higher than 1."
+  },
+  {
+    "id": "prometheus_gloves",
+    "name": "Prometheus Gloves",
+    "slot": "Gloves",
+    "attune": 2,
+    "flavor": "Prometheus was the first Dwarf forge master. He betrayed the families by giving the gift of metallurgy to humans, and they punished him for all eternity.",
+    "description": "- All melee attacks you make deal Fire damage instead of any other damage type.\n- Twice per rest as a free action you can fire off a Prometheus Flame from the glove. Range 10. Ignores Dodge. Deal 2D6 Fire to the target and everyone within 2 spaces of them."
+  },
+  {
+    "id": "prosperitys_spear",
+    "name": "Prosperity’s Spear",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "A weapon designed to torment a noble with a simple question: Your money or your life?",
+    "description": "- This can come in the form of any spear.\n- +2D12 Holy damage.\n- When you attack with this weapon either take 10 Chaos damage, or have 100 silver on your person turn to sand. If the spear is thrown, then after the attack it reappears in your hand."
+  },
+  {
+    "id": "queens_cloak",
+    "name": "Queen’s Cloak",
+    "slot": "Cloak",
+    "attune": 2,
+    "flavor": "The first queen of the ancient empire was chosen by the whispers. A peasant with no bloodline worth speaking of, her loyalties were never in question.",
+    "description": "- +1 success to all social skill checks. Double this bonus when dealing with royalty or nobility.\n- Once per rest when an attack or ability hits you, you may say “No” to have the attack completely negated, and have the attacker pushed up to 6 spaces away."
+  },
+  {
+    "id": "rikas_shield",
+    "name": "Rika’s Shield",
+    "slot": "Shield",
+    "attune": 3,
+    "flavor": "Rika started her career as a soldier on the front lines with no training in how to control magic. Even so, her natural gifts began to show themselves.",
+    "description": "- This can come in the form of any shield. If this shield is destroyed it reforms after the scene.\n- +1 Armor. This shield has the Versatile property. When used with 2 hands it grants an additional +2 Armor.\n- When an ally in the scene is attacked, you can\nBrace Armor to teleport yourself to the space your ally is in, moving them to nearest safe space, and have the attack redirected to you instead."
+  },
+  {
+    "id": "ring_of_fey_defiance",
+    "name": "Ring of Fey Defiance",
+    "slot": "Ring",
+    "attune": 4,
+    "flavor": "The Fey like to play tricks on everyone, even reality.",
+    "description": "- While wearing this ring swap your Dodge and Armor values."
+  },
+  {
+    "id": "ring_of_midnight",
+    "name": "Ring of Midnight",
+    "slot": "Ring",
+    "attune": null,
+    "flavor": "A black iron band with an even darker inlaid gem.",
+    "description": "- At midnight for 1 minute all skill checks you make are treated as having rolled a 12."
+  },
+  {
+    "id": "ring_of_ogres",
+    "name": "Ring of Ogres",
+    "slot": "Ring",
+    "attune": 3,
+    "flavor": "You could call an Ogre a lot of things. Filthy, stupid, ugly, fat, useless… I could call them that too but I like my head still being attached to the rest of me.",
+    "description": "- +20 maximum Stamina.\n- The first time you drop to half max Stamina in a scene gain +1D12 damage to all attacks for the rest of the scene."
+  },
+  {
+    "id": "ring_of_stored_power",
+    "name": "Ring of Stored Power",
+    "slot": "Ring",
+    "attune": 2,
+    "flavor": "A swirling vortex of stars trapped in a round ruby.",
+    "description": "- You can store any fighting style resource in this ring up to half your max (MP, AP, Dice Pool dice, Deft Ire, and Brutal Ire are fighting style resources).\n- The resource stays stored until used. It can be used to pay for anything that require that resource. Stored dice pool dice are always D6 dice. Refills when you take a long rest."
+  },
+  {
+    "id": "ring_of_trapped_time",
+    "name": "Ring of Trapped Time",
+    "slot": "Ring",
+    "attune": 3,
+    "flavor": "Xon was an old world Cypher engineer. He spent 200 years perfecting a way to stop the flow of time, and another hundred building a device to store it.",
+    "description": "- Every time you get 1 or fewer success on a skill check, every time you are hit by an attack, and every time you take a long rest the ring stores 1 second of time.\n- Every time you complete an adventure and level up the ring stores 10 seconds of time.\n- The ring can hold a maximum of 20 minutes.\n- Once per adventure as a free action the ring can be activated to release its stored seconds and freeze time for everyone except you.\n- Time freeze lasts up to the total amount of time stored in the ring, and can only be stopped early at 10 second intervals. In combat every 10 seconds used grants you an extra turn."
+  },
+  {
+    "id": "river_fangs",
+    "name": "River Fangs",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Made from the two headed lake sized snake that ruled all waters before the time of gods.",
+    "description": "- This can come in the form of any whip.\n- +1D6 Cold damage and +2 Reach.\n- When you Critical Hit with this weapon turn a line of spaces into a river until the end of the scene. The line is as long as this weapon’s reach.\n- While moving you and allies treat river spaces as costing 0 spaces, and enemies treat them as Difficult Terrain."
+  },
+  {
+    "id": "rune_caster_gun",
+    "name": "Rune Caster Gun",
+    "slot": "Gun",
+    "attune": 3,
+    "flavor": "A weapon favored by outlaws on every star. Its spinning barrel engraves bullets with rune magic.",
+    "description": "- This can come in the form of any Gun.\n- +30 maximum MP.\n- When you attack with this weapon, you may spend 10 MP and have the gun etch a rune onto the attack. Roll on the table below. You may instead spend 30 to etch 2 runes and roll twice. D8\nRUNE White Lightning. Lightning bolts release from the target damaging up to 5 enemies nearest to them in the scene. Each bolt deal 2D8 Electric damage. Gold Flow. Attack deals an additional +2D12 damage. All damage of the attack is changed to Arcane. If they Resists Arcane damage, treat it as Immune to Arcane damage. Red Sky. Attack gains Area 3 property. If the weapon already has the Area property, it gains +3 to that property for this attack. Black Gravity. Attack pulls up to 8 targets of your choice in the scene adjacent to the target. Green Field. Targets damaged by this attack have their space, and all spaces within 2 spaces of them, turned into deadly terrain until the end of the scene. Bolts of rock energy shoot out of the ground dealing 2D6 Stone to anyone entering or starting their turn in them. Gold Time. Target’s Dodge is set to 0 until the end of the scene, or until they are hit by a ranged attack (whichever comes first). Pink Burst. After the attack, deal 3D6 Fire damage to all enemies within 3 spaces of you, and then push them back 3 spaces. Blue Dragon. A dragon’s roar releases from the gun after shooting granting all enemies in the scene 1 stack of Stun on their next turn."
+  },
+  {
+    "id": "salordris_sword",
+    "name": "Salordri’s Sword",
+    "slot": "Wand",
+    "attune": 2,
+    "flavor": "When you think about it, the only real difference between a sword and a wand is a whetstone.",
+    "description": "- +10 max MP. Your attacks that cost MP deal Piercing damage in addition to its other types.\n- Brace Armor does not work on Piercing damage you deal."
+  },
+  {
+    "id": "seventh_bullet",
+    "name": "Seventh Bullet",
+    "slot": "Helm",
+    "attune": 1,
+    "flavor": "I’m out of bullets, but I’m not out of options.",
+    "description": "- While wearing this you can fire any weapon that uses Ammo without spending ammo by taking 1D6 Stress damage as part of the attack.\n- Treat the attack as firing Masterwork ammo."
+  },
+  {
+    "id": "shawn_kadins_blade",
+    "name": "Shawn Kadin’s Blade",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "A knight of holy order. Born into poverty they worked their way into a good life. He lived among nobles, but never turned his back on his past.",
+    "description": "- This can come in the form of any dagger.\n- +Holy damage equal to your current Armor.\n- When this weapon Critical Hits heal 1D10 Stamina to yourself.\n- Once per rest as a free action you can channel divine power into this making your next attack restore Armor equal to number of successes."
+  },
+  {
+    "id": "singing_shawl",
+    "name": "Singing Shawl",
+    "slot": "Cloak",
+    "attune": 2,
+    "flavor": "Woven with silk that absorbed the songs of bards for countless ages, and gifted to a tiny fairy knight.",
+    "description": "- +1 success to Perform checks.\n- Once per rest as a free action you can make a\nPerform check and replace your Armor with twice the successes you roll."
+  },
+  {
+    "id": "skeleton_key",
+    "name": "Skeleton Key",
+    "slot": "Trinket",
+    "attune": null,
+    "flavor": "Made from skeletons for skeletons by skeletons.",
+    "description": "- This key can unlock any lock. You take Chaos damage equal to 12 + the number of successes the lock would have taken to open."
+  },
+  {
+    "id": "skeleton_kings_arm",
+    "name": "Skeleton King’s Arm",
+    "slot": "Wand",
+    "attune": 2,
+    "flavor": "Eternally watching over a long dead court, the one armed king rules with a malice filled smile.",
+    "description": "- +10 maximum MP.\n- Once per rest. 1 Action. Range 12. Arcana skill check to hit. One target per success takes 2D4 Necrotic. This does +1D4 damage for everyone in the scene at 0 Stamina."
+  },
+  {
+    "id": "snake_charmer",
+    "name": "Snake Charmer",
+    "slot": "Bracer",
+    "attune": 2,
+    "flavor": "Simple bracers carved in the form of two snakes coiled around your arms.",
+    "description": "- When you make a melee attack 2 snakes coil out and deal 2D6 Poison to a target of your choice within 2 spaces of you (Ignores Dodge)."
+  },
+  {
+    "id": "spider_boots",
+    "name": "Spider Boots",
+    "slot": "Boots",
+    "attune": 1,
+    "flavor": "Gravity is really more of a guideline than a rule.",
+    "description": "- You can walk on walls, ceilings or any other surface at full Speed. You stay attached ignoring the effects of gravity until you step off."
+  },
+  {
+    "id": "staff_of_portent",
+    "name": "Staff of Portent",
+    "slot": "Weapon",
+    "attune": 1,
+    "flavor": "Made from the wood of fortune telling trees.",
+    "description": "- This can come in the form of any staff.\n- +20 maximum MP.\n- When you make a prediction lightning strikes in the distance. The more ominous or specific the prediction the longer and louder the strike is."
+  },
+  {
+    "id": "star_bottle",
+    "name": "Star Bottle",
+    "slot": "Trinket",
+    "attune": null,
+    "flavor": "A glass bottle with a flip lid. Used in old times to warn of the coming of an empire warship.",
+    "description": "- If held up to a star this bottle can catch it. If the lid is then closed it traps the light and rips the star from the sky making it disappear. It returns to the sky after an hour.\n- This bottle will float and follow you providing\n180ft of sunlight. The light stays inside for 1 hour."
+  },
+  {
+    "id": "steel_soul_ring",
+    "name": "Steel Soul Ring",
+    "slot": "Ring",
+    "attune": 3,
+    "flavor": "A machine’s spirit coiled, shaped, and decorated.",
+    "description": "- +1 Armor\n- Your Critical Hits restore 1 Armor to yourself and up to 2 allies in the scene."
+  },
+  {
+    "id": "stormcaller",
+    "name": "Stormcaller",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Forged when a warrior screamed at the sky in pure rage, and the sky retaliated. It tried to strike the warrior down only to be met with their blade.",
+    "description": "- This can come in the form of any weapon.\n- Critical Hit Threshold increased by 1. When you land a Critical Hit storm clouds form above you in a 12 mile radius, and rain starts for an hour. A second Crit in the area will intensify the clouds to a rainstorm that lasts 2 hours. A third turns it into a 4 hour thunderstorm. Additional Critical Hits extend the storm by 1 hour.\n- If you are outside or the sky is visible during the thunderstorm, then when you Crit a storm bolt strikes a random enemy in the scene dealing 2D12 Electric."
+  },
+  {
+    "id": "strikers_ring",
+    "name": "Striker’s Ring",
+    "slot": "Ring",
+    "attune": 3,
+    "flavor": "In the chaos of a siege, master archer Striker lost their bow in the eye of a cyclops. They had to make due with arrows alone.",
+    "description": "- At the end of your turn you can throw 1 piece of ammo up to 6 spaces. The throw acts as if it was a 1 success attack dealing 5 + ammo damage.\n- This throw does not cost you any ammo, and can use any ammo you have on you person."
+  },
+  {
+    "id": "sunderer",
+    "name": "Sunderer",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Creator’s tool used to split the earth from the sky.",
+    "description": "- This can come in the form of any hammer.\n- On 1 or fewer successes you sunder the air near the target pushing them up to 3 spaces. Every space you don’t push them they take 1D10 Stone."
+  },
+  {
+    "id": "sunray",
+    "name": "Sunray",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "1,000 silver mirrors reflected the sun at a slab of flawless metal until all that was left was a single weapon that had stolen the sun’s strength.",
+    "description": "- This can come in the form of any one handed melee weapon.\n- Every time you attack with this weapon it releases a Sun Ray that creates 10 seconds of sun light in a 30 ft radius. The sun ray deals 1D4 Fire damage per success on the attack even if the target Dodges.\n- On a Critical Hit you release a full Sun Beam. It has all the same effects as a Sun Ray, and also the attack deals its damage to all enemies in a line behind the target."
+  },
+  {
+    "id": "swirling_waters",
+    "name": "Swirling Waters",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "This is a solid sword made of water. Created to prove the theory of a Vendris smith who watched a river cut its way through a mountain.",
+    "description": "- This can come in the form of any weapon.\n- +1D6 Cold damage.\n- When you get 1 or fewer success with an attack this weapon leaves a trail of water that rushes to the nearest enemy in the scene dealing 1D8 Cold.\n- Once per day as a free action this weapon can overflow creating 30 cubic feet of fresh water.\n- Once per rest. 1 Action. You spin this weapon in the air around you granting you Cover until the end of your next turn. When this effect ends the water burst dealing 2D10 Cold to all adjacent."
+  },
+  {
+    "id": "the_first_immortal",
+    "name": "The First Immortal",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "The first immortal was a tree that stood outside the first village. It never grew, or changed, and nothing could cut it… Until the whispers came.",
+    "description": "- This can come in the form of any weapon.\n- +1D6 Stone damage.\n- When you Critical Hit with this weapon, you can give up all Crit damage, and 1 success on the attack, to recharge 1 use of a per rest ability."
+  },
+  {
+    "id": "time_crusher",
+    "name": "Time Crusher",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Made out of pure time condensed into a weapon by the Whispers. A gift for the first synthetic knight from which Cypher and Remnant were derived.",
+    "description": "- This can come in the form of any two hand melee weapon.\n- +1D6 Crushing damage.\n- You may spend +1 Actions with any attack or ability. If you do mark 3 spaces in melee range, write down the successes rolled, and the damage rolled (even if the attack is Dodged). Until the start of your next turn anyone who starts their turn in, or moves into, a marked space are struck by an exact temporal copy of the attack."
+  },
+  {
+    "id": "traders_defense",
+    "name": "Trader’s Defense",
+    "slot": "Belt",
+    "attune": null,
+    "flavor": "No amount of coin will save you from death. Well, at least that’s what I tell people.",
+    "description": "- You take 10 times normal damage from all sources. All attacks and abilities which target you ignore your Dodge and Armor.\n- When you would take damage, instead that much silver on your person turns to sand. If there is no silver on you, take damage as normal."
+  },
+  {
+    "id": "truesight_glasses",
+    "name": "Truesight Glasses",
+    "slot": "Helm",
+    "attune": 3,
+    "flavor": "The lenses are made from the dreams of ghosts.",
+    "description": "- Your attacks ignore Armor, and you ignore all forms of invisibility.\n- These glasses grant you normal sight for your ancestry even if you do not have eyes, and you see ghosts everywhere."
+  },
+  {
+    "id": "uars_limbs",
+    "name": "Uar’s Limbs",
+    "slot": "Shield",
+    "attune": 2,
+    "flavor": "Uar was a traveling healer who retired to meditate in the forest home of his ancestors. He stayed still for so long that a tree grew around him.",
+    "description": "- This can come in the form of any shield. The shield is made entirely of wood. If ever destroyed it regrows itself at the end of the scene.\n- If you don’t move during your turn then at the end of your turn gain 1 Treelife as roots start spreading from the shield. Treelife lasts until the end of the scene.\n- At the end of your turn heal X Stamina to up to X allies within X spaces of you where X is the amount of Treelife you have.\n- If Treelife is 3 or higher you are Slow. If 6 or higher you are Immobile. If at 12 you die to suffocation as your body is encased in a tree.\n- When you start your turn Slow or Immobile you gain +1 Treelife.\n- You can spend 1 Action to remove half your\nTreelife. You may remove 1 Treelife every time you take a Move action."
+  },
+  {
+    "id": "vortex_blade",
+    "name": "Vortex Blade",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Rune magic is a lost art, but the tools forged by the old rune smiths are still unmatched.",
+    "description": "- This can come in the form of any weapon.\n- +1D4 Sonic. When you deal Sonic damage a glowing rune lights up on this until the end of the scene. Has 6 rune slots.\n- For every 2 glowing runes this weapon deals\n+2D4 Sonic. If all 6 runes are glowing then the next attack made with this weapon turns off all the runes, ignores Dodge, and pushes the target 12 spaces\n- If pushed into a wall or solid object their move ends, and they take 1D10 Crushing for every space they did not move."
+  },
+  {
+    "id": "walking_stick",
+    "name": "Walking Stick",
+    "slot": "Trinket",
+    "attune": 2,
+    "flavor": "Ancient gnomish walking stick used mostly to root out a safe path through muck and swamps.",
+    "description": "- This counts as a Mystic Rod\n- This Rod also has the spell Gnomish Step. Gnomish Step\n10 MP and 1 Action Create a portal on any non-living surface at least 2 spaces (10 ft) square within 20 spaces (100 ft) of you. A max of 2 portals can be active at a time, and they last for up to 2 hours. The portals link together allowing travel between them as if their spaces were next to each other."
+  },
+  {
+    "id": "walls_blast_shield",
+    "name": "Wall’s Blast Shield",
+    "slot": "Shield",
+    "attune": 2,
+    "flavor": "Built by a Cypher found inside the walls of a bank during a heist. His primary weapon was grenades.",
+    "description": "- This can come in the form of any shield. If destroyed this shield reforms at end of scene.\n- This shield has 2 modes that can be switched between during any short or long rest.\n### Blast Mode (ignores Dodge) -1 Armor. When an attack hits you, deal 2D6 Fire to all adjacent.\n### Shield Mode (ignores Dodge) +1 Armor. Once per rest when you are hit by an attack, you may toss your shield at the attacker dealing 6D6 Fire to the target and all enemies within 3 spaces of them. The shield returns to you at the end of the current turn."
+  },
+  {
+    "id": "wand_of_rikas_teleport",
+    "name": "Wand of Rika’s Teleport",
+    "slot": "Wand",
+    "attune": 1,
+    "flavor": "Rika was world renowned for two things; her inability to hold her liquor, and her awful singing voice. She also invented teleportation magic.",
+    "description": "- +10 maximum MP. -2 success to all Perform checks related to music or singing.\n- Once per rest when you spend MP you can teleport yourself and up to 5 other allies up to X feet where X is the MP cost you paid."
+  },
+  {
+    "id": "warlords_horn",
+    "name": "Warlord’s Horn",
+    "slot": "Trinket",
+    "attune": 2,
+    "flavor": "Gifted to a warrior king by a Minotaur tribe in exchange for his protection and secrecy.",
+    "description": "- Once per day you can blow the horn and summon a massive feast that could feed an army of hungry soldiers. The feast comes with its own long tables and 40 chairs. After an hour the remaining feast, tables, and chairs disappear.\n- Counts as an extravagant meal, and grants +2 additional rerolls on top.\n- Once per day as a free action you can blow the horn and grant yourself and allies who can hear you +5 Armor until the end of your next turn. You can active this during anyone’s turn."
+  },
+  {
+    "id": "waterlords_armor",
+    "name": "Waterlord’s Armor",
+    "slot": "Armor",
+    "attune": 3,
+    "flavor": "No man has ever fought the sea and won.",
+    "description": "- This can come in the form of any armor.\n- While wearing this you become sentient living water. You can breathe underwater and walk on water without issue. In combat you occupy 0 spaces and be in the same space as others.\n- Anyone who starts their turn, or takes an action, in the space you’re in takes 1D12 Cold.\n- Your first 2 uses of Dodge in a scene are free."
+  },
+  {
+    "id": "weapons_of_malice",
+    "name": "Weapons of Malice",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Forged by the armies of the dead, the weapons form puddles of delay and corruption when left alone.",
+    "description": "- This can come in the form of any weapon.\n- +1D8 Necrotic damage\n- Attacks made with this weapon deal only\nNecrotic damage. For each damage type lost by this effect the attack gains +1D4 damage.\n- When you Critical Hit with this weapon the target gains 1 stack of Malice until the end of the scene. Each stack of Malice is a stacking version of Vulnerability to Necrotic damage."
+  },
+  {
+    "id": "weapons_of_woe",
+    "name": "Weapons of Woe",
+    "slot": "Weapon",
+    "attune": 3,
+    "flavor": "Killing a soldier only kills one enemy. Terrifying a soldier into talking can kill hundreds.",
+    "description": "- This can come in the form of any weapon.\n- When you Critical Hit with this weapon deal\n1D4 Stress per success to the target, and 1D6 Stress per success to up to 2 others in the scene. Then increase both of these effects by +1 dice of the same size until the end of the scene."
+  },
+  {
+    "id": "zenestras_alignment",
+    "name": "Zenestra’s Alignment",
+    "slot": "Trinket",
+    "attune": 3,
+    "flavor": "A glass sphere filled with ever shifting concentric rings. When activated they align to form a siphon.",
+    "description": "- Once per rest as a free action this can be activated to swap the current Stamina of any two allies in the scene.\n- Once per day this can be activated to swap the maximum Stamina of any two willing people until the end of the day.\n- Once per level this can be activated to swap any two abilities between two willing people until the next level up. When an ability is swapped in this way, change any non Action cost the ability had into costing 12 Stamina. If the ability required dice pool dice, use an appropriate number of D6 dice."
+  }
+]

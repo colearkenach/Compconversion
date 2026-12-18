@@ -1,0 +1,310 @@
+[
+  {
+    "id": "backpack",
+    "name": "Backpack",
+    "carry": 1,
+    "cost": 50,
+    "costText": "50s"
+  },
+  {
+    "id": "implement_orb_rod_spellbook",
+    "name": "Implement (Orb, Rod, Spellbook)",
+    "carry": 1,
+    "cost": 300,
+    "costText": "300s"
+  },
+  {
+    "id": "backpack_haulers",
+    "name": "Backpack, Haulers",
+    "carry": 2,
+    "cost": 250,
+    "costText": "250s"
+  },
+  {
+    "id": "implement_enchanted",
+    "name": "Implement, Enchanted",
+    "carry": 1,
+    "cost": null,
+    "costText": "Var."
+  },
+  {
+    "id": "barbed_wire_per_10_feet",
+    "name": "Barbed Wire (per 10 feet)",
+    "carry": 2,
+    "cost": 100,
+    "costText": "100s"
+  },
+  {
+    "id": "ink_per_1_bottle",
+    "name": "Ink (per 1 bottle)",
+    "carry": 1,
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "barrel_crate",
+    "name": "Barrel / Crate",
+    "carry": 3,
+    "cost": 100,
+    "costText": "100s"
+  },
+  {
+    "id": "ladder_per_10_feet",
+    "name": "Ladder (per 10 feet)",
+    "carry": 3,
+    "cost": 20,
+    "costText": "20s"
+  },
+  {
+    "id": "bedroll",
+    "name": "Bedroll",
+    "carry": 1,
+    "cost": 25,
+    "costText": "25s"
+  },
+  {
+    "id": "locks",
+    "name": "Locks",
+    "carry": 1,
+    "cost": null,
+    "costText": "Var."
+  },
+  {
+    "id": "binoculars",
+    "name": "Binoculars",
+    "carry": 1,
+    "cost": 300,
+    "costText": "300s"
+  },
+  {
+    "id": "musical_instrument_small",
+    "name": "Musical Instrument, Small",
+    "carry": 1,
+    "cost": 300,
+    "costText": "300s"
+  },
+  {
+    "id": "bolt_cutters",
+    "name": "Bolt Cutters",
+    "carry": 1,
+    "cost": 60,
+    "costText": "60s"
+  },
+  {
+    "id": "musical_instrument_large",
+    "name": "Musical Instrument, Large",
+    "carry": 2,
+    "cost": 450,
+    "costText": "450s"
+  },
+  {
+    "id": "book_blank_100_pages",
+    "name": "Book, Blank (100 pages)",
+    "carry": 1,
+    "cost": 25,
+    "costText": "25s"
+  },
+  {
+    "id": "pickaxe",
+    "name": "Pickaxe",
+    "carry": 1,
+    "cost": 75,
+    "costText": "75s"
+  },
+  {
+    "id": "book_false",
+    "name": "Book, False",
+    "carry": 1,
+    "cost": 50,
+    "costText": "50s"
+  },
+  {
+    "id": "portable_ram",
+    "name": "Portable Ram",
+    "carry": 1,
+    "cost": 250,
+    "costText": "250s"
+  },
+  {
+    "id": "candle_per_10_candles",
+    "name": "Candle (per 10 candles)",
+    "carry": 1,
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "rations_basic_per_10_rests",
+    "name": "Rations, Basic (per 10 rests)",
+    "carry": 3,
+    "cost": 40,
+    "costText": "40s"
+  },
+  {
+    "id": "chain_per_30_feet",
+    "name": "Chain (per 30 feet)",
+    "carry": 1,
+    "cost": 120,
+    "costText": "120s"
+  },
+  {
+    "id": "rations_filling_per_5_rests",
+    "name": "Rations, Filling (per 5 rests)",
+    "carry": 2,
+    "cost": 100,
+    "costText": "100s"
+  },
+  {
+    "id": "chalk_per_10_pieces",
+    "name": "Chalk (per 10 pieces)",
+    "carry": 1,
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "rations_extravagant_per_1_rest",
+    "name": "Rations, Extravagant (per 1 rest)",
+    "carry": 1,
+    "cost": 240,
+    "costText": "240s"
+  },
+  {
+    "id": "cooking_set",
+    "name": "Cooking Set",
+    "carry": 3,
+    "cost": 175,
+    "costText": "175s"
+  },
+  {
+    "id": "rope_dwarven_per_60_feet",
+    "name": "Rope, Dwarven (per 60 feet)",
+    "carry": 3,
+    "cost": 100,
+    "costText": "100s"
+  },
+  {
+    "id": "crowbar",
+    "name": "Crowbar",
+    "carry": 1,
+    "cost": 30,
+    "costText": "30s"
+  },
+  {
+    "id": "rope_elven_per_60_feet",
+    "name": "Rope, Elven (per 60 feet)",
+    "carry": 2,
+    "cost": 200,
+    "costText": "200s"
+  },
+  {
+    "id": "earplugs",
+    "name": "Earplugs",
+    "carry": 1,
+    "cost": 25,
+    "costText": "25s"
+  },
+  {
+    "id": "rope_human_per_60_feet",
+    "name": "Rope, Human (per 60 feet)",
+    "carry": 1,
+    "cost": 40,
+    "costText": "40s"
+  },
+  {
+    "id": "firewood_per_12_hours_of_fire",
+    "name": "Firewood (per 12 hours of fire)",
+    "carry": 1,
+    "cost": 15,
+    "costText": "15s"
+  },
+  {
+    "id": "shovel",
+    "name": "Shovel",
+    "carry": 1,
+    "cost": 35,
+    "costText": "35s"
+  },
+  {
+    "id": "flask_holds_2_rests_of_liquid",
+    "name": "Flask (Holds 2 rests of liquid)",
+    "carry": 1,
+    "cost": 15,
+    "costText": "15s"
+  },
+  {
+    "id": "tent",
+    "name": "Tent",
+    "carry": 3,
+    "cost": 150,
+    "costText": "150s"
+  },
+  {
+    "id": "flint_and_steel",
+    "name": "Flint and Steel",
+    "carry": 1,
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "tinderbox",
+    "name": "Tinderbox",
+    "carry": 1,
+    "cost": 15,
+    "costText": "15s"
+  },
+  {
+    "id": "glass_cutter",
+    "name": "Glass Cutter",
+    "carry": 1,
+    "cost": 200,
+    "costText": "200s"
+  },
+  {
+    "id": "torch_dwarven_per_5_torches",
+    "name": "Torch, Dwarven (per 5 torches)",
+    "carry": 1,
+    "cost": 300,
+    "costText": "300s"
+  },
+  {
+    "id": "grappling_hook_30_feet",
+    "name": "Grappling Hook (30 feet)",
+    "carry": 1,
+    "cost": 300,
+    "costText": "300s"
+  },
+  {
+    "id": "torch_elven_per_5_torches",
+    "name": "Torch, Elven (per 5 torches)",
+    "carry": 1,
+    "cost": 300,
+    "costText": "300s"
+  },
+  {
+    "id": "hook_ladder_30_feet",
+    "name": "Hook Ladder (30 feet)",
+    "carry": 1,
+    "cost": 450,
+    "costText": "450s"
+  },
+  {
+    "id": "torch_human_per_5_torches",
+    "name": "Torch, Human (per 5 torches)",
+    "carry": 1,
+    "cost": 50,
+    "costText": "50s"
+  },
+  {
+    "id": "hunting_trap",
+    "name": "Hunting Trap",
+    "carry": 1,
+    "cost": 250,
+    "costText": "250s"
+  },
+  {
+    "id": "waterskin_holds_a_day_of_liquid",
+    "name": "Waterskin (Holds a day of liquid)",
+    "carry": 1,
+    "cost": 30,
+    "costText": "30s"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ae_news_archive_tablet",
+    "name": "AE News Archive Tablet",
+    "summary": "+2 successes to History checks related to the old world",
+    "cost": 1000
+  },
+  {
+    "id": "animal_masters_supplies",
+    "name": "Animal Master’s Supplies",
+    "summary": "+2 successes to Wilderness checks when handling animals",
+    "cost": 1000
+  },
+  {
+    "id": "bandolier",
+    "name": "Bandolier",
+    "summary": "Allows the use multiple different ammo types at the same time.",
+    "cost": 1000
+  },
+  {
+    "id": "climbing_gear",
+    "name": "Climbing Gear",
+    "summary": "+2 successes to Brawn checks related to climbing",
+    "cost": 1000
+  },
+  {
+    "id": "daros_guide_to_culture",
+    "name": "Daro’s Guide to Culture",
+    "summary": "+1 success to social skill checks per 3 languages known",
+    "cost": 1000
+  },
+  {
+    "id": "detective_briefcase",
+    "name": "Detective Briefcase",
+    "summary": "+2 successes to Perception checks related to investigation",
+    "cost": 1000
+  },
+  {
+    "id": "disguise_kit",
+    "name": "Disguise Kit",
+    "summary": "+2 successes to Stealth checks related to hiding in plain sight",
+    "cost": 1000
+  },
+  {
+    "id": "enchanters_reference",
+    "name": "Enchanters Reference",
+    "summary": "+2 successes to Arcana checks related to understanding items",
+    "cost": 1000
+  },
+  {
+    "id": "forgery_kit",
+    "name": "Forgery Kit",
+    "summary": "+2 successes to Bluff checks that benefit from fake documents",
+    "cost": 1000
+  },
+  {
+    "id": "hackers_rig",
+    "name": "Hacker’s Rig",
+    "summary": "+2 successes to Technology checks related to computers",
+    "cost": 1000
+  },
+  {
+    "id": "healers_bag",
+    "name": "Healer’s Bag",
+    "summary": "+2 successes to Medicine checks related to poisons and healing",
+    "cost": 1000
+  },
+  {
+    "id": "meditation_supplies",
+    "name": "Meditation Supplies",
+    "summary": "+1 success to Volition checks and clears Fatigue stacks",
+    "cost": 1000
+  },
+  {
+    "id": "mystic_orb",
+    "name": "Mystic Orb",
+    "summary": "An Orb implement that can hold multiple spells.",
+    "cost": 2000
+  },
+  {
+    "id": "mystic_rod",
+    "name": "Mystic Rod",
+    "summary": "A Rod implement that can hold multiple spells.",
+    "cost": 2000
+  },
+  {
+    "id": "mystic_spellbook",
+    "name": "Mystic Spellbook",
+    "summary": "A Spellbook implement that can hold multiple spells.",
+    "cost": 2000
+  },
+  {
+    "id": "navigator_tools_sea",
+    "name": "Navigator Tools, Sea",
+    "summary": "+2 successes to Ride checks related to seafaring vessels",
+    "cost": 1000
+  },
+  {
+    "id": "navigator_tools_abyss",
+    "name": "Navigator Tools, Abyss",
+    "summary": "+2 successes to Ride checks related to Abyss travel",
+    "cost": 1000
+  },
+  {
+    "id": "performers_toolbox",
+    "name": "Performer’s Toolbox",
+    "summary": "+2 successes to Perform checks",
+    "cost": 1000
+  },
+  {
+    "id": "potion_belt",
+    "name": "Potion Belt",
+    "summary": "Can hold 15 potions and give you quick access to them",
+    "cost": 1000
+  },
+  {
+    "id": "repair_kit",
+    "name": "Repair Kit",
+    "summary": "+2 successes to Mechanics checks related to repairing tech",
+    "cost": 1000
+  },
+  {
+    "id": "ruins_rubble_a_reference",
+    "name": "Ruins & Rubble, A Reference",
+    "summary": "+2 successes to Streetwise checks related to navigating ruins",
+    "cost": 1000
+  },
+  {
+    "id": "swindlers_plan_b",
+    "name": "Swindler’s Plan B",
+    "summary": "+1 success to Acrobatics checks and -1 Speed",
+    "cost": 1000
+  },
+  {
+    "id": "thieves_tools",
+    "name": "Thieves Tools",
+    "summary": "+2 successes to Finesse checks related to lock picking",
+    "cost": 1000
+  },
+  {
+    "id": "weapon_crafting_kit",
+    "name": "Weapon Crafting Kit",
+    "summary": "Allows you to modify your shields, weapons, guns, and ammo",
+    "cost": 2000
+  }
+]

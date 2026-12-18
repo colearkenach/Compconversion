@@ -1,79 +1,68 @@
-# COMP/CON
+# Inversion Companion
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/8c8ba126-8074-4a99-98f9-9b0529107214/deploy-status)](https://app.netlify.com/projects/compcon/deploys)
-![Discord](https://img.shields.io/discord/426286410496999425) ![GitHub last commit](https://img.shields.io/github/last-commit/massif-press%2Fcompcon/master)
-![GitHub Issues or Pull Requests](https://img.shields.io/github/issues/massif-press/compcon)
-![GitHub Issues or Pull Requests](https://img.shields.io/github/issues-closed/massif-press/compcon)
+A character builder, character sheet, rules compendium and dice roller for the **Inversion RPG** (Beta 3).
 
-[![Translation status](https://hosted.weblate.org/widget/compcon/multi-auto.svg)](https://hosted.weblate.org/engage/compcon/)
-Localization tooling and hosting has been generously provided by [Weblate](https://weblate.org) under their Libre plan.
+The app is a client-side Vue 3 + Vuetify PWA. Characters are saved in the browser (IndexedDB via localforage) and can be exported and imported as JSON. There is no server, account system or telemetry.
 
-COMP/CON is the official digital companion for the [LANCER](https://massif-press.itch.io/lancer-core-book) tabletop role playing game. It provides a full suite of tools for players and game masters, from building and managing pilots and mechs to running combat encounters and campaigns.
+> This project started as a fork of [COMP/CON](https://github.com/massif-press/compcon), the LANCER companion app. All LANCER content, data, branding, cloud sync, Patreon integration and localization were removed; the build tooling (Vite, Vuetify, Pinia, Vitest, ESLint/Prettier) was kept. The fork stays under the GPLv3 licence of the original project; see [LICENSE](LICENSE).
 
-[**Launch App**](https://compcon.app) · [**Report a Bug**](https://github.com/massif-press/compcon/issues) · [**Join the Discord**](https://discord.gg/rwcpzsU) · [**Contributing Guide**](CONTRIBUTING.md)
+## Features
 
----
+- **Character builder**, following the rulebook’s creation steps: name and rumors (roll on the rumor tables), backgrounds (first free, extras 3 SP, Gunslinger/Knight/Teacher repeatable), ancestries (with Unique Ancestry at 5 SP each and every ancestry’s creation choices), skills, languages, starting wealth and gear.
+- **Skill Point budget** that tracks every cost: skill ranks (1/2/3/3/3), Guns ranks (3 each), Perform instances, extra backgrounds and ancestries, languages, developments, fighting-style talents, magic item attunement and SP converted to silver.
+- **Derived stats** with breakdowns: max Stamina (ancestry and Health dice are rolled once and kept), Speed, Dodge, Armor, MP, AP, Deft/Brutal Ire, Dice Pool, carry load and Tech Level capacity.
+- **Character sheet** with trackers (Stamina, Dodge, Armor, MP, AP, Ire, Dice Pool), statuses with stacks, one-click skill checks and attacks, and a list of every ability the character has.
+- **Advancement**: levels 1–12, fighting-style talent trees with requirement and tier checks, developments, magic and tech items.
+- **Compendium**: core and combat rules, ancestries, backgrounds, rumors, languages, skills, all equipment tables, 120 magic items, 120 tech items, 118 developments and 12 fighting styles, all searchable.
+- **Dice roller**: D12 + bonus to successes, natural 1 failures, Critical Hits (with Honed), Fatigue die shrinking and rank-4 two-dice rolls.
 
-## Getting Started
+## Development
 
-### Prerequisites
-
-- Node.js `>= 24`
-- Yarn `>= 4`
-- Git with commit signing configured (SSH or GPG - enforced by pre-commit hook)
-
-### Install
+Requires Node.js 22+ and Yarn 4 (via Corepack).
 
 ```bash
-git clone https://github.com/massif-press/compcon.git
-cd compcon
+corepack enable
 yarn install
+yarn dev          # http://localhost:5173
+yarn test:run     # unit tests for the rules engine
+yarn typecheck
+yarn lint:check
+yarn build
 ```
 
-### Run
+## Project layout
+
+```
+src/
+  data/            Game data. Hand-written tables (*.ts) + rulebook extracts (generated/*.json)
+  rules/           Pure rules engine: dice, Skill Point budget, derived stats, wealth, requirements, import/export
+  stores/          Pinia store, persisted with localforage
+  views/           Home, Characters, Builder, Sheet, Compendium, Dice
+  components/      Builder steps, sheet panels, compendium lists
+scripts/rulebook/  PDF extractor for the long lists
+```
+
+## Game data
+
+Small tables (ancestries, backgrounds, rumors, languages, skills, equipment, statuses, combat rules, fighting-style requirements) are written by hand in `src/data/*.ts`, with rulebook page references.
+
+The long lists (magic items, tech items, developments, fighting-style talents, consumables, kits, adventuring gear, mounts) are extracted from the rulebook PDF:
 
 ```bash
-yarn dev
+# needs pdftotext (poppler-utils) and Python 3
+yarn extract-rulebook path/to/Inversion_RPG_Beta_3.pdf
 ```
 
-The dev server is at `http://localhost:5173`. Service workers are disabled in development. To test PWA behavior:
+The page ranges live at the top of `scripts/rulebook/extract.py`; update them when a new beta moves pages.
 
-```bash
-yarn build && yarn preview
-```
+### Known data gaps (Beta 3)
 
-### Scripts
+- **Talent tiers** for Rune Gunner, Engineer and Bard are drawn as artwork in the book, so they could not be extracted. Those talents show “tier unknown” and are not tier-gated.
+- **Talent links** are kept as plain text. The book’s icons that tell Dependencies from Single Choice links don’t survive text extraction, so Single Choice lock-outs are not enforced.
+- **Kobold Stamina**: the ancestry table lists 18 + 2D4 but the Kobold entry lists 18 + 3D4. The app uses the entry.
+- **Crusader requirements**: the quick-start list (p. 67) and the style page (p. 333) differ. The app follows the style page.
+- Background and ancestry effects that are situational (for example “+2 rerolls when…”) are shown as text and not automated.
 
-| Command              | Description                              |
-| -------------------- | ---------------------------------------- |
-| `yarn dev`           | Start development server                 |
-| `yarn build`         | Type-check and build for production      |
-| `yarn build-nocheck` | Build without TypeScript validation      |
-| `yarn preview`       | Preview the production build locally     |
-| `yarn lint`          | Run ESLint with auto-fix                 |
-| `yarn lint:check`    | Check linting without modifying files    |
-| `yarn format`        | Format code with Prettier                |
-| `yarn format:check`  | Check formatting without modifying files |
-| `yarn typecheck`     | Run `vue-tsc` without emitting output    |
+## Content and licence
 
----
-
-## Project Structure
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for a detailed breakdown of the domain model, controller pattern, state management, cloud sync, and UI conventions.
-
----
-
-## Contributing
-
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request - it covers branching conventions, commit format, code standards, and what kinds of PRs are in scope.
-
----
-
-## License
-
-COMP/CON is free software released under the [GNU General Public License v3.0](LICENSE). You are free to run, study, modify, and distribute it - derivative works must also be licensed under the GPLv3.
-
----
-
-_LANCER is published by [Massif Press](https://massif-press.itch.io/)._
+The code is GPLv3 (inherited from COMP/CON). The Inversion RPG rules text and data in `src/data/` belong to the game’s author and are included for this companion app; confirm you have permission before redistributing them.

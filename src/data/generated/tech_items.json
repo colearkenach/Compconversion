@@ -1,0 +1,962 @@
+[
+  {
+    "id": "abundance_engine",
+    "name": "Abundance Engine",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "Trying to manage supply lines for millions of troops across thousands of stars would be a nightmare without this handy little black box.",
+    "description": "- Feed this device 10 of the same consumable and it can create a nearly endless supply of them.\n- This device can only remember up to 5 items at a time. It can generate up to 10 items a day from any consumables it remembers."
+  },
+  {
+    "id": "abyss_knowledge_four_and_seven",
+    "name": "Abyss Knowledge: Four and Seven",
+    "techLevel": 4,
+    "slot": "Gun (Rifle)",
+    "flavor": "Through the whispers we learned the Abyss had blessings, and we began to number them. This weapon was kissed by blessings Four and Seven.",
+    "description": "- Load: Mag 5. Damage 1D8 Piercing. Close Range: 4. Range: 7.\n- Properties: Blessing Four, Blessing Seven,\nTwo-Hand.\n### Blessing Four: For every status effect, and start of turn effect you have, this weapon gains an additional +1D8 damage.\n### Blessing Seven: When make an attack with this weapon, if you roll a 7 on any dice, either the attack did not cost ammo, or remove 1 status effect or start of turn effect on yourself."
+  },
+  {
+    "id": "abyss_knowledge_time",
+    "name": "Abyss Knowledge: Time",
+    "techLevel": 3,
+    "slot": "Trinket",
+    "flavor": "The more we learned about the Abyss the less we understood. Applying logic and numbers to it only made it more complex and incomprehensible.",
+    "description": "- While you have this on hand gain +2 Dodge.\nAdditionally, you may gain or lose 1 success on all Initiative rolls you make.\n- While you have this on hand, after Initiative is rolled, you may invert Initiative order for this scene (group with fewest successes goes first, second lowest goes second, etc)."
+  },
+  {
+    "id": "ae_arm_exoskeleton",
+    "name": "AE Arm Exoskeleton",
+    "techLevel": 2,
+    "slot": "Bracer",
+    "flavor": "Human limbs are weak. The whispers have provided us with the first steps to an upgrade.",
+    "description": "- Two-Hand weapons you use deal an additional +1D12 damage. If you roll 12 on any damage dice for an attack, add +1D12 damage to the attack."
+  },
+  {
+    "id": "ai_enhanced_voice",
+    "name": "AI Enhanced Voice",
+    "techLevel": 3,
+    "slot": "Amulet",
+    "flavor": "This looks like any other jewelry, but the longer it’s worn the more it burrows into the user’s thoughts.",
+    "description": "- -1 success to all social skill checks.\n- When you make a social skill check, or an ally fails a social skill check, gain a stacking +2 to all social skill checks until the end of the scene."
+  },
+  {
+    "id": "all_purpose_flour",
+    "name": "All Purpose Flour",
+    "techLevel": 5,
+    "slot": "Trinket",
+    "flavor": "It has purposes even the old world could not have conceived of.",
+    "description": "- This is self refilling bag of all purpose flour. It refills to full at the start of each day, and can be used up to 6 times a day.\n- This has the effect of every non Scroll\nConsumable item. Choose which effect you’re triggering when using a charge.\n- This can be used in place of any casting requirements a Scroll consumable has.\n- This can be used in place of any ingredient in any recipe granting that food +2 additional rerolls"
+  },
+  {
+    "id": "analyzer",
+    "name": "Analyzer",
+    "techLevel": 5,
+    "slot": "Helm",
+    "flavor": "This pair of glasses has a nearly complete numbered archive of all dangers, beasts, and monsters.",
+    "description": "- +2 success to Perception checks.\n- When looking at any creature or enemy, you see an overlay display giving it a seemingly random but unique number.\n- You will see name, basic information about its habitat, and a combat power rating from 0 to several thousand. Power rating is random.\n- The rarer and more powerful the target, the less data the display will have on them."
+  },
+  {
+    "id": "anti_grav_engine",
+    "name": "Anti-Grav Engine",
+    "techLevel": 3,
+    "slot": "Boots",
+    "flavor": "Rather than try to solve the complex problems of weight vs gravity, let’s just make the fuel weightless.",
+    "description": "- +3 Speed. +1 success to Acrobatics checks. You have a Fly Speed equal to your Speed.\n- Twice per rest you can overcharge the engine and kick someone pushing them 30ft in any direction and dealing 3D10 Crushing."
+  },
+  {
+    "id": "assassins_sidearm",
+    "name": "Assassin’s Sidearm",
+    "techLevel": 1,
+    "slot": "Gun (Any)",
+    "flavor": "Ancient empire assassins knew it was easier to sneak a rock through a checkpoint than a rifle.",
+    "description": "- This can come in the form of any gun.\n- Properties: Imprint, Multi-tool, Gun Mode,\nPen Mode, Watch Mode, Verse Chamber\n### Imprint: This gun can imprint 5 items/guns. They can’t be larger than a Two-Hand gun.\n### Multi-tool: This has 2 or more modes. Swapping between modes costs 1 Action.\n### Gun Mode: This transforms into any gun it has imprinted.\n### Pen Mode: This transforms into a simple pen.\n### Watch Mode: This transforms into a wrist watch or pocket watch (your choice).\n### Verse Chamber: This weapon can use all ammo types, and gains +1D4 damage when using ammo that matches the gun type."
+  },
+  {
+    "id": "auto_turret_drone",
+    "name": "Auto Turret Drone",
+    "techLevel": 1,
+    "slot": "Belt",
+    "flavor": "Small enough to fit on a belt, and with infinite uses. Perfect tool for anyone traveling the ruins.",
+    "description": "- This drone control module and factory is built into a belt. If the drone is destroyed the belt can create a new one after a short or long rest.\n- The drone has 3 carry load, Fly Speed equal to your Speed, 10 Stamina, and can record up to 5 minutes of audio and play it back.\n- While the drone is active your attacks deal\n+1D8 Slashing. When you Critical Hit the drone heals you 1D8 Stamina."
+  },
+  {
+    "id": "bauble",
+    "name": "Bauble",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "It captures the minds of those around it, and like moths to a flame they will follow it anywhere.",
+    "description": "- While on hand gain +2 Armor and all enemies will prioritize you in combat when possible."
+  },
+  {
+    "id": "bayonet",
+    "name": "Bayonet",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "Ammunition isn’t cheap, and in a siege every bullet counts. We can’t waste rounds on missed shots.",
+    "description": "- This can be affixed to any ranged weapons or gun during any rest.\n- While attached attacks in Range 1 count as\nMelee attacks, and may be performed without spending any ammo."
+  },
+  {
+    "id": "breather_upgrade",
+    "name": "Breather Upgrade",
+    "techLevel": 3,
+    "slot": "Trinket",
+    "flavor": "Imagine the possibilities if we can only solve our reliance on breathing air.",
+    "description": "- Once put on this cannot be removed.\n- This count as an infinite duration Breather consumable that can’t be turned off.\n- While worn Resist Chaos, Necrotic, and Poison type damage."
+  },
+  {
+    "id": "broken_stopwatch",
+    "name": "Broken Stopwatch",
+    "techLevel": 4,
+    "slot": "Trinket",
+    "flavor": "A working one would allow you to hold eternity in every second. You would live without consequences.",
+    "description": "- Once per rest this watch can be activated to stop time for everyone except you for 10 seconds. In combat this is a free action and grants you or an ally of your choice an extra turn after this one."
+  },
+  {
+    "id": "bubble_shield",
+    "name": "Bubble Shield",
+    "techLevel": 3,
+    "slot": "Trinket",
+    "flavor": "Very similar to a grenade on the outside, and yet far more complex on the inside.",
+    "description": "- Once per rest. 1 Action. You throw this anywhere in the scene to create a 6 space x 6 space energy shield sphere. Lasts for 3 rounds.\n- When the shield is created allies inside heal for 15 Stamina, and gain 15 max Stamina until the end of the scene.\n- Allies in the shield have Cover. Enemies who start their turn in the shield take 2D8 Electric."
+  },
+  {
+    "id": "c_1184_drive",
+    "name": "C-1184 Drive",
+    "techLevel": 5,
+    "slot": "Bracer",
+    "flavor": "A weapon from a time when duels determined the fates of entire worlds.",
+    "description": "- This device looks like a thick set of bracers when closed. When activated it expands out into a wide and narrow data tablet. On the tablet are 5 slots for small data drives to be placed. Once able to summon armies, it has degraded and now only creates holographic projections.\n- Up to 5 times per rest, at 1 Action cost, you can roll on the table below to summon a hologram and gain the effect listed until end of scene. They don’t occupy spaces and their effects stack.\nD12\nHOLOGRAM EFFECT Warlock Knight: Allies restore 5 MP at the start of their turn. Shadow Dragon: Enemies take 1D8 Fire damage at the start of their turn. Silent Cleric: Allies heal 5 Stamina at the start of their turn. Witch Knight: When an ally’s MP changes, deal that much damage to a random enemy. Chained Exile: Does not take a use. Note this roll and roll again. If this is rolled 5 times in a scene all enemies are reduced to 0 Stamina.\nPatient Strategist: Allies gain +2 to hit.\nFurball: Allies gain +2 Dodge.\nTrapmaster: When an effect triggers at the 8 start or end of someone’s turn, you may trigger it an additional time. Pillar of Hate: Enemies lose 1 Armor at the start of their turn. This can reduce them to negative Armor. Negative Armor adds 3 times its value to all damage taken. Pegasus: Enemies take 1D4 damage at the end of their turn for every space they moved. Smiling Mimic: Choose 2 allies, they gain Vigor until the end of the scene. Pale Dragon: Enemies take 1D12 Chaos damage when they attack your allies."
+  },
+  {
+    "id": "camp_bubble",
+    "name": "Camp Bubble",
+    "techLevel": 2,
+    "slot": "Trinket",
+    "flavor": "A small silver bubble with a big red clicking button.",
+    "description": "- 5 minutes after pressing the button a fully prepared campsite deploys with 5 tents, a campfire, and a shield that covers the campsite from weather and blocks sound from both sides. Campsite lasts for 8 hours / 1 long rest.\n- Camp counts as restful sleep. The campfire can be put out to reveal a red button. Pressing it will end the campsite and revert it to a bubble."
+  },
+  {
+    "id": "chain_weapons",
+    "name": "Chain Weapons",
+    "techLevel": 4,
+    "slot": "Weapon",
+    "flavor": "”What if we added a whisper saw to it?” - Engineer Rowan K. moments before promotion.",
+    "description": "- Can come in the form of any melee weapon.\n- +1D8 Slashing. All weapon damage changed to Slashing, and it gains the following:\n### Rev: 2 Actions. The next attack using this weapon costs +1 Actions, deals +8 damage, and causes 1D8 Stress to all other enemies in the scene. Stacks with itself. Any action cost for the Rev attack that can’t be paid in 1 turn is turned into that many stacks of Stun until the full Action cost is paid (up to 2 Stun can be removed per turn)."
+  },
+  {
+    "id": "control_network",
+    "name": "Control Network",
+    "techLevel": 3,
+    "slot": "Helm",
+    "flavor": "The human mind is a primitive computer, but any computer can be upgraded.",
+    "description": "- This helm contains a telepathic crystal in a nanotech fluid used to control those around you.\n- Once per day you can choose an enemy and take control of their next turn. You may instead target and grant an ally 2 Vigor on their next turn."
+  },
+  {
+    "id": "data_double",
+    "name": "Data Double",
+    "techLevel": 4,
+    "slot": "Armor",
+    "flavor": "We don’t need soldiers, we need great warriors and master combatants. We need more heroes.",
+    "description": "- This can come in the form of any armor\n- +1 Armor\n- Once per level you can create a digital clone of yourself that lasts until the end of the scene. The clone is an exact copy of you when created. It acts on your turn, has 2 Actions, and has all abilities and equipment you do.\n- You control the clone. When it drops to 0\nStamina, or you drop to 10 or less, it disappears."
+  },
+  {
+    "id": "devastator_drone",
+    "name": "Devastator Drone",
+    "techLevel": 5,
+    "slot": "Cloak",
+    "flavor": "The perfect weapon system removes human error.",
+    "description": "- This drone looks like a backpack while inactive and hovers in the air around you when active.\n- The drone is treated as a Small ally, has Fly\nSpeed equal to your Speed, and 10 Stamina. You can command the drone to use its abilities up to twice per turn with a max of 5 times per rest.\n### High Impact Laser: Range 10. Once per rest. Target takes 3D6 Piercing per success.\n### Laser Blade: Melee. Target takes 1D12 + your Technology rank Chaos per success.\n### Micro Missile: Range 10. Target and everyone within successes spaces of them takes 2D10 + your Technology rank Fire damage.\n### Target Lock: Range 10. Choose a target. Allies gain +2 to hit until the end of your next turn. Costs 3 Dodge to dodge this ability."
+  },
+  {
+    "id": "disjunction",
+    "name": "Disjunction",
+    "techLevel": 5,
+    "slot": "Bracer",
+    "flavor": "In a war with magic you cannot have traitors if you rip your soldiers from its grasp permanently.",
+    "description": "- Once put on this cannot be removed.\n- When this is equipped the following effects are permanently applied.\n### Set your max MP to 0, and it cannot be increased by anything.\n### All magic items have an Attune cost of 0 to you, and refund all Skill Points spent to Attune to magic items.\n### You cannot physically enter the Fey and can no longer be perceived by any Fey creatures.\n### Lose all “per rest” abilities granted by your ancestry except for Cypher and Remnant ancestry abilities.\n- Once per rest. 2 Action cost. These bracers fire a void burst into a target disrupting them. They lose access to all “per rest” abilities, all limited use abilities, and all recharging abilities they have until the end of the day."
+  },
+  {
+    "id": "dragons_breath",
+    "name": "Dragon’s Breath",
+    "techLevel": 2,
+    "slot": "Gun (Rifle)",
+    "flavor": "A dragon’s breath will burn through a castle wall.",
+    "description": "- Load: Flux 10. Damage 3D6 Fire. Close Range: - Range: 12\n- Properties: Linear, Perfected, Two-Hand.\n### Linear: This weapon shoots out a continuous beam. When you hit with this weapon also damage everyone between the target and you."
+  },
+  {
+    "id": "dragons_claw",
+    "name": "Dragon’s Claw",
+    "techLevel": 2,
+    "slot": "Gun (Shotgun)",
+    "flavor": "A dragon’s claw can cleave an army in two.",
+    "description": "- Load: Mag 2. Damage 3D12 Slashing. Close Range: - Range: Cone 6\n- Properties: Crowd Control, High Impact,\nPerfected, Two-Hand.\n### Crowd Control: Attacks with this weapon that hit damage everyone in range. Effects are still only taken by primary target.\nSource\nArea Hit (21 total spaces)"
+  },
+  {
+    "id": "dragons_roar",
+    "name": "Dragon’s Roar",
+    "techLevel": 2,
+    "slot": "Gun (Pistol)",
+    "flavor": "A dragon’s roar collapses the wills of stalwart men.",
+    "description": "- Load: Bullet 12. Damage 1D8 Piercing Sonic. Close Range: 7 Range: 10\n- Properties: Intimidating, Reverb\n### Intimidating: When this weapon gets 1 or fewer successes, the target also loses 1 max Dodge until the end of the scene.\n### Reverb: Critical Hits with this grant Reverb until the end of the scene. When anyone in the scene takes Sonic damage, everyone with Reverb in the scene takes 1D8 Piercing."
+  },
+  {
+    "id": "dream_engine",
+    "name": "Dream Engine",
+    "techLevel": 5,
+    "slot": "Trinket",
+    "flavor": "The mind is a series of electrical pulses. To the whisper machines, that sounds like a power source.",
+    "description": "- This device is a charging tablet with connected headset. Anyone wearing the headset will have vivid nightmares while sleeping (Poor Sleep). Any Flux, or charge based tech, on the tablet while this happens will fully recharge making it usable."
+  },
+  {
+    "id": "expert_swordsman_ai",
+    "name": "Expert Swordsman AI",
+    "techLevel": 2,
+    "slot": "Gloves",
+    "flavor": "AI gloves trained to mimic the subtle movements of previous owners. They replicate muscle memory.",
+    "description": "- When an attack gets 1 or fewer success against you, you may make a free basic melee attack.\n- Your melee Critical Hits are treated as having +2 additional successes."
+  },
+  {
+    "id": "explorers_shield",
+    "name": "Explorer’s Shield",
+    "techLevel": 1,
+    "slot": "Shield",
+    "flavor": "A polished flat surface like this must be a shield.",
+    "description": "- This can come in the form of any shield. If this is destroyed, it repairs itself at end of scene.\n- +1 Armor. +1 success to Wilderness and Streetwise checks when lost or searching.\n- Pressing your hand against the shield’s surface will turn it into a map that displays the area around you, and tracks your position. It generates a 3D hologram projection on the shield’s surface."
+  },
+  {
+    "id": "extra_dimensional_space",
+    "name": "Extra Dimensional Space",
+    "techLevel": 3,
+    "slot": "Amulet",
+    "flavor": "A handy little tool to help with moving couches.",
+    "description": "- This amulet is a pocket dimension that can be used to store up to 20 carry load. Anything inside can be pulled out as if from a backpack. The amulet can only store nonliving things.\n- Once per level you can pull yourself and/or anyone adjacent to you into the amulet. They will be ejected after 30 seconds landing in a safe adjacent space. Once inside treat it as a separate 30ft cube room that contains everything you have placed inside the amulet."
+  },
+  {
+    "id": "flame_laser",
+    "name": "Flame Laser",
+    "techLevel": 3,
+    "slot": "Gun (Pistol)",
+    "flavor": "Fire can only burn so hot. Magic, however…",
+    "description": "- Load: Flux 10. Damage 2D8 Arcane Fire. Close Range: 10 Range: -\n- Properties: High Impact, Perfected."
+  },
+  {
+    "id": "flamethrower",
+    "name": "Flamethrower",
+    "techLevel": 3,
+    "slot": "Gun (Rifle)",
+    "flavor": "A solution to the age old problem of wanting to set someone on fire when they’re all the way over there.",
+    "description": "- Load: Flux 10. Damage 3D6 Fire. Close Range: 5 Range: 30\n- Properties: Lasting Fire, Two-Hand.\n### Lasting Fire: When an attack is made with this weapon, the target’s space is set on fire turning it into Deadly Terrain that deals 1D6 Fire. Fire lasts until end of the scene."
+  },
+  {
+    "id": "flux_thrower",
+    "name": "Flux Thrower",
+    "techLevel": 4,
+    "slot": "Gun (Rifle)",
+    "flavor": "Step One: Load Flux. Step Two: Pull!",
+    "description": "- Load: Flux 1. Damage 6D6 Fire. Close Range: - Range: 5\n- Properties: Area 4, Heavy, Two-Hand\n### Area X: This weapon damages everyone within X spaces of the main target. If the attack hits they all take full damage. If it misses they take half damage.\n### Heavy: You are Slow while using this."
+  },
+  {
+    "id": "fractal_laser",
+    "name": "Fractal Laser",
+    "techLevel": 2,
+    "slot": "Gun (Shotgun)",
+    "flavor": "If a traditional shotgun can fill a room with pellets, then why can’t a laser fill a room with lasers?",
+    "description": "- Load: Flux 6. Damage 1D12 Arcane. Close Range: 3 Range: 6\n- Properties: Fractal, Two-Hand\n### Fractal: When you hit with this deal 1D10\nArcane to 2 other targets within range 6 of the main target. Then deal 1D8 to 4 targets within Range 6 of those targets. Then 1D6 to 8 within Range 6 of those targets. Then 1D4 to 16 in Range 6 of those targets. An individual can’t be hit by two waves in a row, but can be hit by multiple waves."
+  },
+  {
+    "id": "fractured_memory_hole",
+    "name": "Fractured Memory Hole",
+    "techLevel": 4,
+    "slot": "Helm",
+    "flavor": "To fix a mistake before it even happens.",
+    "description": "- This helmet randomly transmits memories of events you’re about to experience back in time a few seconds.\n- +2 Dodge.\n- Twice per rest, when you make any roll and you’re unhappy with the result, you may reroll it."
+  },
+  {
+    "id": "full_body_power_armor",
+    "name": "Full Body Power Armor",
+    "techLevel": 7,
+    "slot": "Armor",
+    "flavor": "Historians often ask how humans were able to conquer the Abyss when the secrets of metal and magic were kept from them.",
+    "description": "- This counts as Heavy type armor.\n- +8 Dodge, +8 Armor, +4 Speed, +2 Vigor. Increase your size category by 1.\n- Entering or exiting this armor takes a short or long rest. This armor has an old world life support system that keeps you alive, and stops you from aging for up to 500 years.\n- You can’t use regular shields or weapons with this armor. This takes up every magic/tech item slot except rings, amulets, cloaks, and trinkets.\n- This armor has transforming arms. As a free action you can have them transform into a copy of any Shield, Melee weapon, Ranged weapon, or Gun you have access to.\n- Ammo is reloaded automatically from what you are carrying as a free Action. Gain the following abilities:\n### Energy Shield: Range 30. Twice per rest. Free action. Negate all damage of any attack that hits you or an ally in range.\n### Engine Boost: Twice per rest overcharge yourself making your next attack either ignore Dodge, or deal double damage.\n### Shoulder Mounted Missiles: Range 20. Twice per rest. 1 Action. Target and everyone within success spaces of them takes 2D12 Piercing and is Slow on their next turn."
+  },
+  {
+    "id": "full_body_reconfiguration",
+    "name": "Full Body Reconfiguration",
+    "techLevel": 5,
+    "slot": "Armor",
+    "flavor": "A tremendous amount of time can be saved training someone if we simply rewrite a few small details.",
+    "description": "- This can come in the form of any armor\n- Combine the total number of uses of all “per rest” abilities you have into a single ability pool. This pool recharges to full after each rest.\n- Instead of individual abilities having a specific number of uses “per rest,” every time you use an ability reduce your ability pool by 1."
+  },
+  {
+    "id": "gauss_cannon",
+    "name": "Gauss Cannon",
+    "techLevel": 2,
+    "slot": "Gun (Pistol)",
+    "flavor": "The force of this gun is impossible. It should break people’s arms when fired, and yet it has no kickback.",
+    "description": "- Load: Mag 12. Damage 2D6 Crushing. Close Range: 6 Range: 10\n- Properties: Brute Force 2, Full Auto, Gauss\nShot, High Impact, Penetration.\n### Gauss Cannon: Once per rest. Free action. Your next attack deals double damage."
+  },
+  {
+    "id": "gravity_gloves",
+    "name": "Gravity Gloves",
+    "techLevel": 3,
+    "slot": "Gloves",
+    "flavor": "Heavy metal gloves used to help transport massive ship hulls and weaponry from town to town.",
+    "description": "- +2 successes to Brawn checks.\n- You can pull unattended objects up to the size of a Gnome into your hand from up to 30ft away. While in your hand the object is treated as weightless and taking 0 item space.\n- Once per rest as a free action you can knock an object in your hands up to 60ft away. If it hits anyone they take 3D10 Crushing. Reroll any damage dice that roll 3 or less."
+  },
+  {
+    "id": "ground_forgers",
+    "name": "Ground Forgers",
+    "techLevel": 2,
+    "slot": "Boots",
+    "flavor": "Sometimes the world needs to be put in its place.",
+    "description": "- +1 Speed\n- Twice per rest as a free action create a 20ft tall pillar that takes up 1 space. The pillar provides Cover to all adjacent. Anyone in the pillar’s space when it’s created takes 1D12 Stone.\n- If the space the pillar is created in has any special properties, it spreads them to all spaces within 2 spaces of itself."
+  },
+  {
+    "id": "ground_unit_drone",
+    "name": "Ground Unit Drone",
+    "techLevel": 2,
+    "slot": "Belt",
+    "flavor": "A bot on wheels that can follow orders well enough. Works great as a table or plow animal in a pinch.",
+    "description": "- This drone control module and factory is built into a belt. If the drone is destroyed the belt can create a new one after a short or long rest.\n- The drone takes up a space. Once per turn you can move this to any space within 30ft of you.\n- The drone provides +2 to hit and +1D10 Stone with all attacks to all adjacent allies.\n- Once per rest the drone can activate a powerful tractor beam to pull all enemies and/or allies in the scene 15ft towards it."
+  },
+  {
+    "id": "gunners_injection_rig",
+    "name": "Gunner’s Injection Rig",
+    "techLevel": 4,
+    "slot": "Bracer",
+    "flavor": "The reliable tools of old world soldiers.",
+    "description": "- When you first equip these take 10 Stress as needles and cables bite into your arms. Taking them off also deals 10 Stress.\n- When you spend an action in combat, these bracers deal 1D6 Chaos to a target of your choice in the scene, and heal the same amount."
+  },
+  {
+    "id": "gunners_repository",
+    "name": "Gunner’s Repository",
+    "techLevel": 3,
+    "slot": "Belt",
+    "flavor": "Countless little machines work tirelessly to create a near endless font of ammunition from thin air.",
+    "description": "- This belt is made of small nanite forges in each compartment, and has 10 compartments.\n- When an ammo or Flux is placed into a slot the nanites will destroy it, and create 3 bundles of that ammo (1 Flux per bundle). The nanites will continue to make that ammo at a rate of 3 bundles per day. Ammo made this way turns to sand at the end of the day.\n- Ammo created by nanites gain +1D6 Stone"
+  },
+  {
+    "id": "hand_repulsor",
+    "name": "Hand Repulsor",
+    "techLevel": 1,
+    "slot": "Gloves",
+    "flavor": "A simple glove covered in wires with a thin glass metal cylinder built into the palm.",
+    "description": "- +1 Dodge and +2 damage with all attacks.\n- Energy Blast: 1 Action. Melee. Target is pushed your Speed spaces away and takes 5 Crushing per success. You may spend 2 Actions to instead have this ignore Dodge, not push the target, and deal 2D12 Crushing per success."
+  },
+  {
+    "id": "hard_light_engine",
+    "name": "Hard Light Engine",
+    "techLevel": 4,
+    "slot": "Ring",
+    "flavor": "Light weighs nothing and with the right tech it can be shaped and controlled.",
+    "description": "- +2 Speed, +1 Actions per turn.\n- While wearing this ring all your gear becomes hard light. What you’re wearing and have on hand takes 0 item space. You can create the following hard light objects:\n### A bridge up to 40 feet long, and 10 feet wide.\n### A ladder up to 80 feet long.\n### A rope up to 160 feet in length.\n- This ring can only sustain one hard light object at a time. If a new one is created the previous one turns into regular light and fades ."
+  },
+  {
+    "id": "hard_light_shield",
+    "name": "Hard Light Shield",
+    "techLevel": 5,
+    "slot": "Shield",
+    "flavor": "A shield with a hard light generator at its core, it can stop bullets midair with its light.",
+    "description": "- This can come in the form of any shield. If this is destroyed, it repairs itself at end of scene.\n- At the start of a combat scene you may reduce your Dodge to 2 to double your Armor."
+  },
+  {
+    "id": "hard_light_sword",
+    "name": "Hard Light Sword",
+    "techLevel": 5,
+    "slot": "Weapon",
+    "flavor": "The mad smiths of the old world found ways to forge light itself into a weapon fit for a knight.",
+    "description": "- This can come as any melee weapon. While not active, this is just a hilt. Activating costs 1 Action, and causes a hard light weapon to form. The color can be changed during a long rest.\n- This can be used as an infinite use old world torch consumable.\n- Attacks with this weapon ignore Armor. When you Critical Hit the target gains Stun and can’t heal Stamina on their next turn."
+  },
+  {
+    "id": "hologram_generator_drone",
+    "name": "Hologram Generator Drone",
+    "techLevel": 3,
+    "slot": "Belt",
+    "flavor": "A picture’s worth a thousand words, so this thing must be worth at least a king’s ransom.",
+    "description": "- This drone control module and factory is built into a belt. If the drone is destroyed the belt can create a new one after a short or long rest.\n- The drone takes up a space. Once per turn you can move this to any space within 30ft of you. It can also record up to 12 hours of video, and replay it as a 3D hologram projection with full detail.\n- Twice per rest this can generate 3 unstable hologram copies of anyone it has recorded. They appear adjacent to the drone, take up a space, and lasts until the end of the scene. If an enemy ends movement next to them they take 3D10 Electric."
+  },
+  {
+    "id": "holographic_spear_gen",
+    "name": "Holographic Spear Gen",
+    "techLevel": 1,
+    "slot": "Amulet",
+    "flavor": "It’s either the most advanced piece of tech in the ruins we just can’t use, or a highly specialized portal",
+    "description": "- When you use the Throw weapon property, a hologram spear shoots out of the amulet and hits the same target.\n- Spear deals 1D12 Electric whether you hit or miss with the original attack."
+  },
+  {
+    "id": "imitation_amulet",
+    "name": "Imitation Amulet",
+    "techLevel": 2,
+    "slot": "Amulet",
+    "flavor": "For all your forgery needs.",
+    "description": "- When this amulet is tapped it records a picture of the person you’re facing and their voice.\n- Once per rest this amulet can be activated to make you look and sound exactly like the person you recorded for 10 minutes.\n- +2 to Perform checks."
+  },
+  {
+    "id": "ingot_delivery_system",
+    "name": "Ingot Delivery System",
+    "techLevel": 3,
+    "slot": "Gloves",
+    "flavor": "I hoard wealth for my own protection.",
+    "description": "- These gloves can turn coins into bars and ingots at their normal value rates.\n- 1 Action. These gloves consume a bar of metal on your person to deal Stone damage. If an Ingot is consumed it deals triple the damage. This ability is treated as a 3 success attack.\n### Copper: Bar 2D6 Stone. Ingot 6D6 Stone.\n### Silver: 4D8 Stone. Ingot 12D8 Stone.\n### Gold: 8D12 Stone. Ingot 24D12 Stone."
+  },
+  {
+    "id": "instant_armory",
+    "name": "Instant Armory",
+    "techLevel": 5,
+    "slot": "Trinket",
+    "flavor": "A black box with a red button. A captain’s grenade.",
+    "description": "- When activated and tossed this deploys a full armory. The armory has a red button to close up. Armory has 20 sets of every armor, shield, melee and ranged weapon, and gun in the Equipment section except Masterwork and Expert items.\n- This can generate 5,000s worth of any ammo that cost 500s or less, and can brew 5,000s worth of Potions. All Instant Armor items lasts until the end of the day, and then turn to sand."
+  },
+  {
+    "id": "inversion_rpg",
+    "name": "Inversion RPG",
+    "techLevel": 5,
+    "slot": "Gun (Rifle)",
+    "flavor": "There is at least one problem that can’t be solved by blowing it up. This solves that problem.",
+    "description": "- Load: Rocket 1. Damage 4D6 Cold Stone. Close Range: - Range: 12\n- Properties: Area 4, Generator, Heavy, Implode, Inversion, Perfected, Rockets, Two-Hand.\n### Generator: This weapon creates its own ammo using the excess energy released when shooting. After attacking, a new rocket is generated and available to be loaded in.\n### Heavy: You are Slow while using this.\n### Implode: Before rolling damage, you may pull everyone within 8 spaces of the target up to 4 spaces closer to them.\n### Inversion: After rolling damage, you may have the attack instead deal no damage, and heal allies in Area 4 for the amount of damage you rolled.\n### Rockets: This uses special Rocket ammo that takes 2 Actions to reload."
+  },
+  {
+    "id": "irradiated_core",
+    "name": "Irradiated Core",
+    "techLevel": 0,
+    "slot": "Trinket",
+    "flavor": "Must have been a form of currency in the old world.",
+    "description": "- While this is on hand at the end of your turn everyone in the scene takes 2 Chaos damage."
+  },
+  {
+    "id": "jammer_package",
+    "name": "Jammer Package",
+    "techLevel": 2,
+    "slot": "Trinket",
+    "flavor": "Tech is a blight on the land that must be destroyed.",
+    "description": "- Once per rest. Free action. Deal 2D8 Electric to everyone within 2 spaces of any Tech per success. Then Disable all tech in the scene for 30 seconds."
+  },
+  {
+    "id": "jetpack",
+    "name": "Jetpack",
+    "techLevel": 3,
+    "slot": "Cloak",
+    "flavor": "The ground is for peasants who can’t afford to strap an exploding metal box to their spine.",
+    "description": "- +3 Speed.\n- You have a Fly Speed equal to your Speed.\nWhen you take off, land, or end movement all adjacent take 2D8 Fire.\n- Once per round, if you’re not flying and an attack gets 1 or fewer successes against you, then you may move 3 spaces as a free action."
+  },
+  {
+    "id": "jockeys_harness",
+    "name": "Jockey’s Harness",
+    "techLevel": 1,
+    "slot": "Cloak",
+    "flavor": "No matter how advanced their tech became, they never turned their backs on the power of a horse.",
+    "description": "- Your mounts have 50% more max Loyalty.\n- When you grapple a target while mounted, they take 1D10 Electric at the start of their turn while they remain grappled."
+  },
+  {
+    "id": "jump_jets",
+    "name": "Jump Jets",
+    "techLevel": 3,
+    "slot": "Boots",
+    "flavor": "It’s just a few small missiles tied to your legs and filled with rocket fuel. What are you worried about?",
+    "description": "- +2 Dodge. +1 Speed. Gain an additional +2 Speed while at half or less max Stamina."
+  },
+  {
+    "id": "kinetic_board",
+    "name": "Kinetic Board",
+    "techLevel": 5,
+    "slot": "Trinket",
+    "flavor": "A basic hover board with a few modifications.",
+    "description": "- This counts as a Ride 0 mount with:\nSize Medium. Carry 0. Speed 12. Loyalty 25.\n- While mounted you are immune to all terrain effects, and have Fly Speed equal to your Speed.\n- Any movement in a straight line that ends adjacent to enemies deals 3D6 Sonic to them."
+  },
+  {
+    "id": "knowledge_defense",
+    "name": "Knowledge Defense",
+    "techLevel": 5,
+    "slot": "Shield",
+    "flavor": "There is no better defense than information.",
+    "description": "- This can come in the form of any shield. If this is destroyed, it repairs itself at end of scene.\n- Attacks ignore your Dodge and Armor. You can fully ignore attacks that hit you X times per rest, where X is half your ranks in all Knowledge skills."
+  },
+  {
+    "id": "knuckle_duster",
+    "name": "Knuckle Duster",
+    "techLevel": 3,
+    "slot": "Gloves",
+    "flavor": "These star metal gloves turn your fists into stardust.",
+    "description": "- While wearing this all attacks you make with Unarmed type weapons ignore Armor."
+  },
+  {
+    "id": "laser_guide",
+    "name": "Laser Guide",
+    "techLevel": 2,
+    "slot": "Trinket",
+    "flavor": "A small laser originally designed to help with accuracy, many new uses were found over time.",
+    "description": "- When this is attached to a tool, device, gear kit, or object that grants a bonus to a skill check, it grants an additional +2 to skill checks it impacts.\n- When attached to a melee or ranged weapon, or a gun, it grants it +2 to hit and +1D8 Arcane."
+  },
+  {
+    "id": "laser_minigun",
+    "name": "Laser Minigun",
+    "techLevel": 5,
+    "slot": "Gun (Rifle)",
+    "flavor": "In the old days the first wave of troops would have a pair of these strapped to each hand of their mech.",
+    "description": "- Load: Flux 30. Damage 4D10 Arcane. Close Range: 3 Range: 20\n- Properties: Brute Force 4, Flux Core, Heavy,\nMinigun, Penetration, Two-Hand\n### Flux Core: This weapon runs on an Abyss Ship Flux Core. It has an extra slot for Flux ammo to be inserted for loading ammo types. Flux Core recharges to full every long rest. When it recharges it also refills the ammo Flux installed resetting the Load to full.\n### Heavy: You are Slow while using this.\n### Minigun: When you roll 1 or fewer successes on an attack you can either spend +2 shots to reroll the hit roll, or deal the attack’s damage to everyone within 3 spaces of the target."
+  },
+  {
+    "id": "light_bender",
+    "name": "Light Bender",
+    "techLevel": 4,
+    "slot": "Cloak",
+    "flavor": "You can only see what the light touches.",
+    "description": "- +2 Dodge. +1 Armor. You can pull the hood up to turn invisible.\n- While invisible you can brush past and bump into people without revealing yourself. Once you attempt a skill check, damage, or interact with someone they can see through your invisibility. Once per rest you can do one of the following:\n### The cloak consumes all light in the room for 30 seconds, granting everyone in the room Blind until the light returns.\n### Focus the light around the cloak into a laser that deals 3D10 Fire damage per success to everyone in Ray 6 range. Beam ignores Dodge."
+  },
+  {
+    "id": "loudener",
+    "name": "Loudener",
+    "techLevel": 2,
+    "slot": "Trinket",
+    "flavor": "We’re not here to sneak in and slit someone’s throat like a thief in the night. We’re here to make a scene.",
+    "description": "- This can be attached to any ranged weapons or gun. Ranged weapons now sound like a shotgun going off. Guns are twice as loud.\n- +1D8 Sonic damage.\n- When you Critical Hit with this also deal 1D10 Stress to everyone in the scene."
+  },
+  {
+    "id": "lumi_nanite_enhanced",
+    "name": "Lumi-nanite Enhanced",
+    "techLevel": 1,
+    "slot": "Weapon",
+    "flavor": "Small machines designed to reinforce the gear of soldiers deployed to worlds without a sun.",
+    "description": "- This can come in the form of any weapon.\n- The weapon gains +1D6 damage and glows with as much light as a human torch."
+  },
+  {
+    "id": "marksmans_assistant",
+    "name": "Marksman’s Assistant",
+    "techLevel": 3,
+    "slot": "Ring",
+    "flavor": "In a sniper’s duel the first shot is often the last.",
+    "description": "- The first attack that would deal damage to you each scene is instead absorbed by an invisible shield causing you to take no damage.\n- This ring teleports ammo and weapons into your hands making equipping them, swapping them, or reloading a free action."
+  },
+  {
+    "id": "mass_rocket_enhancement",
+    "name": "Mass Rocket Enhancement",
+    "techLevel": 2,
+    "slot": "Weapon",
+    "flavor": "”Add a rocket to it.” - Master Engineer Rowan K.",
+    "description": "- Can come in the form of any melee weapon.\n- Once per rest as a free action you can activate the weapon’s rocket making your next attack gain +2D6 Fire, and cause anyone hit to gain 1 Stun."
+  },
+  {
+    "id": "motion_sensor_turret",
+    "name": "Motion Sensor Turret",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "Automatic defense. Solves practical problems.",
+    "description": "- This is a turret shaped like a briefcase, when thrown it folds out into an auto turret.\n- Deploying costs 1 Action. Turret has 0 Dodge, 5\nArmor, and 10 Stamina. It always Brace Armors. It deals 1D4 damage to enemies in the scene every time they spend actions."
+  },
+  {
+    "id": "mp_assault_armor",
+    "name": "MP Assault Armor",
+    "techLevel": 5,
+    "slot": "Armor",
+    "flavor": "Designed by master spies Ofrick, Navan, and Intisaar under the code name Project: Stormcaller for their WARRIOR program.",
+    "description": "- This can come in the form of any armor\n- +2 Dodge, +2 Armor, +2 to all combat skill checks, +2 to all Action skill checks.\n- This armor has a built in AI assistant with its own opinions and desires. It provides a +2 to social and knowledge skill checks only while it feels like the wearer is listening to their advice."
+  },
+  {
+    "id": "nanite_band",
+    "name": "Nanite Band",
+    "techLevel": 2,
+    "slot": "Ring",
+    "flavor": "A band of endless micro machines so small they look like a thick gray goo swirling in the ring.",
+    "description": "- Critical Hit Threshold increased by 2.\n- If you would take lethal damage, this ring bursts leaving a scar on your hand, and fully negating the damage that would kill you. This destroys the ring and sets you to 10 Stamina."
+  },
+  {
+    "id": "network_relay",
+    "name": "Network Relay",
+    "techLevel": 1,
+    "slot": "Helm",
+    "flavor": "A network rod attached to a soldier’s metal helm.",
+    "description": "- +1 Armor.\n- Your attacks deal +1D6 Electric. When you Crit energy arcs from this helm causing all enemies in the scene to take 2D6 Electric."
+  },
+  {
+    "id": "neural_uplink",
+    "name": "Neural Uplink",
+    "techLevel": 4,
+    "slot": "Helm",
+    "flavor": "The calming sound of the whispers played in a loop.",
+    "description": "- +1 Armor.\n- You take half damage from all sources of Chaos and Stress type damage."
+  },
+  {
+    "id": "neutralizer",
+    "name": "Neutralizer",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "The pinnacle of black box design.",
+    "description": "- While on hand your Dodge and Armor are added together and split evenly between the two.\n- When you roll a dice and it doesn’t land on an even side, increase its result by 1 (11 turns into 12)."
+  },
+  {
+    "id": "old_world_bracers",
+    "name": "Old World Bracers",
+    "techLevel": 1,
+    "slot": "Bracer",
+    "flavor": "Found under a collapsed iron tower and not a scratch on it? What are they even made of?",
+    "description": "- +2 Armor. Add your Armor as Stone damage to all attacks you make."
+  },
+  {
+    "id": "old_world_database",
+    "name": "Old World Database",
+    "techLevel": 1,
+    "slot": "Ring",
+    "flavor": "A white band glowing with blue light. When worn a hologram speaks into your mind.",
+    "description": "- While worn you see and hear a hologram assistant that changes its voice and appearance to match what it thinks you want to see.\n- The ring can scan any books, text, or art and add a perfect copy into its memory core for later reference. The ring parses the data and can summarize it for you.\n- +1 Success to all Knowledge skill checks."
+  },
+  {
+    "id": "old_world_parasite",
+    "name": "Old World Parasite",
+    "techLevel": 1,
+    "slot": "Helm",
+    "flavor": "This helmet has dozens of tiny claws and seems to pulsate and get excited when placed near a head.",
+    "description": "- +1 success to all skill checks. -20 max Stamina.\n- When you take this off take 20 Chaos damage."
+  },
+  {
+    "id": "palsovs_engine",
+    "name": "Palsov’s Engine",
+    "techLevel": 4,
+    "slot": "Trinket",
+    "flavor": "Did you ever hear the tragedy of Draka Palsov the Wise? I thought not. It’s not a story the empire would tell you. It’s an old Vendris legend.",
+    "description": "- While on hand this grants +3 Armor, and all allies in the scene have their Stamina added and linked together into one shared Stamina pool.\n- Allies are not knocked out of the fight until the pool hits 0. Anyone taking damage counts as everyone taking damage to trigger effects, but is otherwise taken as normal using the armor and resistances of the person hit.\n- When dropped or no longer on hand everyone is returned to their normal max Stamina, and whoever was holding the cube takes all the damage the pool has not healed. If this drops them to 0 Stamina they stop taking damage, and the nearest allies takes the remaining damage. Repeat as needed."
+  },
+  {
+    "id": "pistol_whip",
+    "name": "Pistol Whip",
+    "techLevel": 1,
+    "slot": "Whip",
+    "flavor": "A more civilized weapon for a more civilized age.",
+    "description": "- This can come in the form of any whip.\n- When you hit with an attack a pistol shot is fired off the end of the whip at the same target. Shot dealing 1D8 Piercing. Treat this whip as a Bullet 12 Pistol for loading unique ammo into it."
+  },
+  {
+    "id": "plasma_rifle",
+    "name": "Plasma Rifle",
+    "techLevel": 2,
+    "slot": "Gun (Shotgun)",
+    "flavor": "This wasn’t the most accurate plasma gun made, but it was definitely the most popular.",
+    "description": "- Load: Mag 6. Damage 2D8 Poison. Close Range: 2 Range: 6\n- Properties: Deadly Range, Empty, Plasma\nRounds, Two-Hand.\n### Deadly Range: When you roll a Critical Hit while also in Close Range, your attack deals double damage.\n### Plasma Rounds: When you roll a Critical Hit while also in Close Range, you cover the ground in plasma slag. The target’s Space becomes Deadly Terrain dealing 2D8 Poison Stone until the end of the scene."
+  },
+  {
+    "id": "pocket_medbay",
+    "name": "Pocket Medbay",
+    "techLevel": 2,
+    "slot": "Trinket",
+    "flavor": "Potions are too big and doctors get things wrong all the time. Better to trust a machine for these things.",
+    "description": "- Twice per rest this medbay in a box can spray a gel that grants 2D12 + your level max Stamina, and heals for the same amount.\n- You have an additional Medicine check to heal Stamina during short rests (see Medicine skill).\n- This takes up 3 item space."
+  },
+  {
+    "id": "portable_dragon",
+    "name": "Portable Dragon",
+    "techLevel": 3,
+    "slot": "Bracer",
+    "flavor": "The power of a dragon contained in a simple set of arm guards. Careful not to burn your hands off.",
+    "description": "- These bracers have 3 charges. They recharge to full during any short or long rest in sunlight. They regain a charge when you take Fire damage.\n- You may spend 1 charge and 2 Actions to deal 2D6 Fire per success in a Cone 4 in front of you. This ability ignores Dodge."
+  },
+  {
+    "id": "portable_home",
+    "name": "Portable Home",
+    "techLevel": 5,
+    "slot": "Trinket",
+    "flavor": "Even in the battlefield hell of the front lines, the old world officers had the luxuries of home.",
+    "description": "- This is a small sleek device with a button that, when pressed, creates a doorway in front of you. If you step inside you’ll be taken to a pocket dimension for a fully furnished and automated smart house with its own AI.\n- The house has the amenities of a standard old world home including 5 bedrooms, 3 bathrooms, a replicator fridge to create food, a robot chef, a bar with robot bartender, personal gym, a data stream river (used to access the old world whisper network. Due to the collapse this is now a decoration), at least 3 different 50 inch holoscreen, washer dryer combo, and other household appliances.\n- The windows in the house let you view the world outside, but only the door is visible in the real world. Sound does not travel between the house and the real world.\n- The only way in or out of the house is the doorway. While there’s anything alive in the home the doorway can’t be closed or shut down."
+  },
+  {
+    "id": "portable_wardrobe",
+    "name": "Portable Wardrobe",
+    "techLevel": 1,
+    "slot": "Boots",
+    "flavor": "A nice pair of polished boots that were common enough for everyone in the old world to get a pair.",
+    "description": "- +1 success to Perform checks.\n- When clicked together these boots will change your clothes into any outfit you can imagine. If wearing armor it will hide your armor, and make it appear as an outfit of your choice."
+  },
+  {
+    "id": "purification_bracers",
+    "name": "Purification Bracers",
+    "techLevel": 5,
+    "slot": "Bracer",
+    "flavor": "The whispers gave us this because they want us to upgrade. They want us to be perfect like them. Please emperor, let us step into the future together.",
+    "description": "- +2 Armor. +2 damage with all attacks. You can’t be Vulnerable to damage.\n- These bracers can be activated once per person. Once activated if their Ancestry is not Cypher then it permanently becomes Cypher. You keep all your original Ancestry bonuses.\n- If already a Cypher gain the Resist bonus of both kinds of Cypher."
+  },
+  {
+    "id": "quantum_breadbasket",
+    "name": "Quantum Breadbasket",
+    "techLevel": 2,
+    "slot": "Trinket",
+    "flavor": "Full of more fresh bread than anyone could eat in a lifetime, and also only enough to feed your friends.",
+    "description": "- When you eat rations during a rest roll 1D20.\n- Every time you rest, you may take 1D12 Chaos damage to feed the basket to roll +1D20 and gain the benefits of both results.\n### 5+: Gain (Your Level) x 100 silver\n### 12+: Also everyone gains +1 reroll\n### 20+: Also heal everyone to full Stamina"
+  },
+  {
+    "id": "quantum_microwave",
+    "name": "Quantum Microwave",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "This used to cook food before you were even hungry. At some point it broke down and became unstable.",
+    "description": "- This microwave takes 3 item space and can cook food twice per rest. When you cook food in this microwave flip a coin. Heads the food is cooked and prepared to perfection turning it into an extravagant meal. Tails roll on the table below. D8\nEFFECT\nFood turns into brown mush that tastes awful.\nFood turns into a random Adventuring Gear item. Randomly select one from that section. Food turns into a stone statue that’s an exact miniature replica of you 15 minutes ago.\nFood turns into a glass of pure water.\nFood turns into the sound of someone who you don’t like laughing at you for 10 seconds.\nFood turns into a glass of pure fire.\nFood turns into a random book you’ve read. If you’ve never read anything, book is blank.\nFood turns into 1 gold coin."
+  },
+  {
+    "id": "quantum_state_drive",
+    "name": "Quantum State Drive",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "There’s theoretically a version of you that knows how to use this, and this piece of tech might make you that version of yourself. Sometimes.",
+    "description": "- Choose any 2 magic / tech item slots except rings. This trinket takes up those slots.\n- Ignore the Tech Level requirements on one other tech item you have."
+  },
+  {
+    "id": "railgun",
+    "name": "Railgun",
+    "techLevel": 2,
+    "slot": "Gun (Rifle)",
+    "flavor": "If you want to make an archaeologist angry tell them a railgun and a coil gun are the same thing.",
+    "description": "- Load: Mag 3. Damage 2D12 Electric. Close Range: 20 Range: -\n- Properties: Charged Rail, High Impact,\nPerfected, Two-Hand.\n### Charged Rail: When you get 1 or fewer successes with this weapon deal 3D6 Electric to an enemy within 2 spaces of the target."
+  },
+  {
+    "id": "repeating_time_machine",
+    "name": "Repeating Time Machine",
+    "techLevel": 3,
+    "slot": "Amulet",
+    "flavor": "It used to take you back to the past, but it’s been stuck since the collapse.",
+    "description": "- While wearing this you can have it record the damage and dice you roll with any damage roll.\n- Once per rest you may replace the damage and dice of any attack you make with the record. Once this is used, the record is forgotten."
+  },
+  {
+    "id": "resonance_gloves",
+    "name": "Resonance Gloves",
+    "techLevel": 4,
+    "slot": "Gloves",
+    "flavor": "Black gloves that feel unstable. Strike them together and they begin to vibrate and hum.",
+    "description": "- +1D6 Sonic with all attacks. Your Critical Hits reduce the target’s max Dodge by 1.\n- Once per level you can have your arms ignore and pass through solids for up to 1 minute."
+  },
+  {
+    "id": "resource_node",
+    "name": "Resource Node",
+    "techLevel": 2,
+    "slot": "Cloak",
+    "flavor": "When fully functional this would turn air into everything a growing colony would need.",
+    "description": "- This can create anything in the Equipment chapter by pouring in the silver cost of the item.\n- This also allows you to make upgraded consumables that have twice the uses. Requires 100 silver and the consumable to be poured in.\n- This also allows you to mix potions together.\nAny two potions poured in will create a combined potion that has all the effects of both in one."
+  },
+  {
+    "id": "rf_soldiers_grenade",
+    "name": "RF Soldier’s Grenade",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "Transporting explosives is dangerous and costly. Thank the whispers that blessed us with a solution.",
+    "description": "- This is a regenerating infinite use grenade. It regenerates from the pin after exploding. Use the stats of the skilled ranged weapon Grenade, and give it +1D6 Fire Slashing damage."
+  },
+  {
+    "id": "rocket_launcher",
+    "name": "Rocket Launcher",
+    "techLevel": 5,
+    "slot": "Gun (Rifle)",
+    "flavor": "There’s no problem in the world that can’t be solved by blowing up the building the problem is in.",
+    "description": "- Load: Rocket 1. Damage 8D6 Fire Sonic. Close Range: - Range: 12\n- Properties: Area 6, Generator, Heavy,\nPerfected, Rockets, Two-Hand.\n### Generator: This weapon creates its own ammo using the excess energy released when shooting. After attacking, a new rocket is generated and available to be loaded in.\n### Heavy: You are Slow while using this.\n### Rockets: This uses special Rocket ammo that takes 2 Actions to reload."
+  },
+  {
+    "id": "rokos_basilisk",
+    "name": "Roko’s Basilisk",
+    "techLevel": 4,
+    "slot": "Armor",
+    "flavor": "If we assume the whispers will take over, which is inevitable, then we need to start to obey them now.",
+    "description": "- This can come in the form of any armor.\n- When you Brace Armor, instead of setting damage dice to 1, you may instead have the target take an equal amount of Poison damage before you take damage. If this drops them to 0 Stamina then you don’t take any damage."
+  },
+  {
+    "id": "scouts_service_phaser",
+    "name": "Scout’s Service Phaser",
+    "techLevel": 3,
+    "slot": "Gun (Pistol)",
+    "flavor": "The first ships were sent to explore the Abyss, seek out new life, and go where no one had gone before.",
+    "description": "- Load: Flux 6. Damage 2D6 Electric. Close Range: 2 Range: 9\n- Properties: Multi-tool, Base Mode, Kill Mode,\nStun Mode.\n### Multi-tool: This has 2 or more modes. Swapping between modes costs 1 Action.\n### Base Mode: No changes to above stats.\n### Kill Mode: You can only attack with this once per turn. Close Range is changed to 9, gun gains Perfected property. Range is removed.\n### Stun Mode: You can only attack with this once per turn. Close Range is removed, gun gains Perfected property, and damage is changed to 0. When you hit with this, the target also gains Stun on their next turn."
+  },
+  {
+    "id": "scouts_shield",
+    "name": "Scout’s Shield",
+    "techLevel": 4,
+    "slot": "Belt",
+    "flavor": "A personal shield used when exploring a new world. Made for scouts, scientists, and cartographers.",
+    "description": "- At the start of a combat scene gain an energy shield with 15 + your level Stamina. The shield takes damage for you until it depletes, but does not benefit from your Armor.\n- While the shield holds you are immune to Deadly Terrain, and take half damage."
+  },
+  {
+    "id": "shotgun_axe",
+    "name": "Shotgun Axe",
+    "techLevel": 3,
+    "slot": "Weapon",
+    "flavor": "They’re a perfect match if you stop and think about it. Engineering nightmare to actually create.",
+    "description": "- This can come in the form of any axe.\n- +2D6 damage.\n- This counts as both an Axe and Shotgun type weapon gaining all benefits, both 2+ success effects, and both mastery effects.\n- This weapon requires Shell type ammo to attack with, and has a Load of Bullet 12."
+  },
+  {
+    "id": "spy_platform",
+    "name": "Spy Platform",
+    "techLevel": 3,
+    "slot": "Trinket",
+    "flavor": "Nobody pays attention to the fly on the wall.",
+    "description": "- This is a small bot is the size of a fly, and a data pad which controls it. The bot is silent and Fly Speed 15. It’s equipped with a micro cutting laser, replicator toxin injector, and a camera.\n- The bot streams an ultra high quality live feed to the data pad, which also acts as its controller. The camera can record video and audio with perfect playback.\n- The laser is strong enough to cut glass, and deals 1D4 Piercing.\n- The toxin can only be injected if it lands on a neck, and is left undisturbed for 10 minutes to create and inject it. Toxin reduces the target’s max Stamina by 1 every hour. When someone infected with the toxin reaches 0 max Stamina, the next time this effect triggers it kills them.\n- Takes 6 Successes to cure the toxin. Once cured maximum Stamina is restored at 10 per hour."
+  },
+  {
+    "id": "star_armor",
+    "name": "Star Armor",
+    "techLevel": 3,
+    "slot": "Armor",
+    "flavor": "A small metal cylinder that, when activated, expands out into form fitting armor.",
+    "description": "- This counts as Medium type armor.\n- +7 Dodge. +5 Armor. +20 max Stamina.\n- Every time you Brace Armor while at 4 or more Armor you send a pulse of energy through the armor. The next attack to hit you deals 2D10 Electric to target per success on their attack.\n- Once per rest you can send a pulse of energy through the armor. Until the end of your next turn you have -5 Dodge, +6 Armor, and when an attack hits you the attacker takes 2D10 Electric per success on their attack."
+  },
+  {
+    "id": "syringe_gun",
+    "name": "Syringe Gun",
+    "techLevel": 3,
+    "slot": "Gun (Pistol)",
+    "flavor": "Weapon of choice for medics who still practice the abandoned methods of combat healing.",
+    "description": "- Load: - Damage 1D10 Piercing Poison. Close Range: 3 Range: 10\n- Properties: Inject, Medic, Syringes\n### Inject: On a Critical Hit the target is injected and takes 1D4 Poison at the start of their turn until the end of the scene. Stacks.\n### Medic: You can target an ally with this weapon, roll damage, and instead of hurting them heal them for the damage rolled.\n### Syringes: This has a massive rotating barrel full of replicating syringes that it uses as its ammo source. This never needs to reload."
+  },
+  {
+    "id": "target_lock_computer",
+    "name": "Target Lock Computer",
+    "techLevel": 2,
+    "slot": "Amulet",
+    "flavor": "Invisible little adjustments here and there can make all the difference in the world.",
+    "description": "- +1 to hit with all ranged attacks. When you Critical Hit your next attack ignores Dodge."
+  },
+  {
+    "id": "terraformers",
+    "name": "Terraformers",
+    "techLevel": 5,
+    "slot": "Boots",
+    "flavor": "Scorched earth is too wasteful once we own the land, and far too kind before that.",
+    "description": "- +3 Speed. You are Immune to all terrain effects. While in a combat scene all spaces you enter are covered in gray goo until the end of the scene.\n- Gray goo is Difficult terrain. Enemies also treat it as Deadly terrain that deals 2D8 Piercing."
+  },
+  {
+    "id": "the_infinite_code",
+    "name": "The Infinite Code",
+    "techLevel": 3,
+    "slot": "Trinket",
+    "flavor": "An ancient codec symbol contains all possible information in one small black and white shape.",
+    "description": "- Once put on this cannot be removed.\n- This is a patch that, once applied, fuses with body and reshapes into an ever shifting symbol. At the start of each day this transforms into a new piece of information.\n- At the start of each day you and each player in your group votes for a skill of their choice. Assign these votes to the numbers 1 through X, where X is the total number of votes. Then roll 1D8, or roll 1D12 if you have more than 8 votes.\n- Until the end of the day you gain a +2 to the skill that was rolled. If you rolled a number not assigned a vote, you instead gain a random fact and 6D6 silver coins. Rolling a 12 grants both the silver and +2 to a skill of your choice."
+  },
+  {
+    "id": "third_generation_force",
+    "name": "Third Generation Force",
+    "techLevel": 4,
+    "slot": "Gun (Shotgun)",
+    "flavor": "Long, long ago, a farmer’s son was taken by whispers and began working on a new crossbow.",
+    "description": "- Load: Bullet 9. Damage 3D6 Arcane.\nClose Range: Variable. Range: Variable.\n- Properties: Multi-tool, Maul Mode, Star\nMode, Ray Mode, Two-Hand.\n### Multi-tool: This has 2 or more modes. Swapping between modes costs 1 Action.\n### Maul Mode: When in this mode this gun fires from the front and back. When you hit with an attack, also hit up to 1 target behind you. Close Range becomes 3, and Range becomes 9\n### Sky Mode: When in this mode the back closes turning this into a single focused beam. Close Range becomes 4 - 6, and Range becomes 1 - 3 and 7 - 9. Damage changes to 4D8 Arcane\n### Ray Mode: When in this mode this folds in half so both barrels fire together. Close Range becomes 7 - 9, and Range becomes 1 - 6. Damage changes to 6D6 and the weapon deals half damage on Critical Hits and outside of Close Range."
+  },
+  {
+    "id": "throngler",
+    "name": "Throngler",
+    "techLevel": 5,
+    "slot": "Weapon",
+    "flavor": "The pinnacle of weapon design.",
+    "description": "- This is an Expert Melee weapon with the following stats:\n### Type: All Melee\n### Damage: +4 Crushing, Piercing, Slashing\n### Crit: +3d12\n- This has the 2+ success and mastery effects of all melee weapon types."
+  },
+  {
+    "id": "timepack",
+    "name": "Timepack",
+    "techLevel": 5,
+    "slot": "Cloak",
+    "flavor": "A heavy backpack with a swirling blue vortex inside. When in danger the pack hums and pulses.",
+    "description": "- -2 Dodge. -1 Armor.\n- After you take damage in a scene for the first time write down the Stamina of each ally in the scene. When you hit 0 Stamina choose one:\n### Once per level. The pack reverses time for you and your allies reverting their Stamina to what you have written down.\n### Once per level. The pack creates a time bubble granting all allies in the scene 1 extra turn turn after this one, and granting all enemies in the scene Stun on their next turn."
+  },
+  {
+    "id": "two_factor_automatic",
+    "name": "Two Factor Automatic",
+    "techLevel": 4,
+    "slot": "Gun (Any)",
+    "flavor": "Verification through overwhelming force.",
+    "description": "- This can come in the form of any gun.\n- Gun gains the Perfected keyword, Close Range is changed to 12, and Range is removed. Gun now uses its full Load for each attack it makes.\n- On a Critical Hit, your attack becomes a Two\nFactor Critical Hit. Instead of rolling the Crit dice, add their highest possible result as damage to the attack instead."
+  },
+  {
+    "id": "ui_enhanced_hackers_rig",
+    "name": "UI Enhanced Hacker’s Rig",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "Look, not everyone can read that number soup you call a language. Some of us need pictures.",
+    "description": "- This is a Hacker’s Rig gear kit that provides +3 Successes instead of +2 successes."
+  },
+  {
+    "id": "universal_gray_goo",
+    "name": "Universal Gray Goo",
+    "techLevel": 1,
+    "slot": "Trinket",
+    "flavor": "This sludge isn’t a liquid. It’s a colony of a near infinite number of tiny little bots.",
+    "description": "- This is a single use Tech Item that cannot be undone. It can be applied to anything, and anything it’s applied to becomes a TL3 item.\n- When you apply this to an item increase or decrease any number on the item by +2 or -2."
+  },
+  {
+    "id": "unlinked_skill_blueprint",
+    "name": "Unlinked Skill Blueprint",
+    "techLevel": 5,
+    "slot": "Trinket",
+    "flavor": "These things are suppose to have skills loaded into them allowing people to instantly learn something.",
+    "description": "- This is a small hand held rectangular black box that plugs directly to the forehead.\n- This is a single use Tech Item that cannot be unequipped. Once installed the box turns to sand and you can ignore all “single choice” limits and restrictions on all fighting styles."
+  },
+  {
+    "id": "unstable_weapon",
+    "name": "Unstable Weapon",
+    "techLevel": 1,
+    "slot": "Weapon",
+    "flavor": "Designed for the high nobles of the ancient empire.",
+    "description": "- This can come in the form of any weapon.\n- When you get 1 or fewer successes two times in a row, this weapon lets out a blast dealing 1D12 Electric to all enemies in the scene.\n- Every 4 successes on hit rolls in a scene adds\n+1D12 to above blast damage until end of scene."
+  },
+  {
+    "id": "untempered_schism",
+    "name": "Untempered Schism",
+    "techLevel": 5,
+    "slot": "Ring",
+    "flavor": "How advanced must a civilization be for them to capture time itself and bend it to their whims?",
+    "description": "- This ring has 3 charges. It gains 1 charge every time you level up. It can be used once per rest.\n- When used in a combat scene take 3 extra turns after this one. Anything that ends at the end of your turn does not end until after the 3 extra turns have finished.\n- When used outside of combat time is stopped for everyone except you for 30 seconds. You can expend multiple charges at once when doing this."
+  },
+  {
+    "id": "vr_bridge_actualizer",
+    "name": "VR Bridge Actualizer",
+    "techLevel": 3,
+    "slot": "Bracer",
+    "flavor": "The shortest distance between any two points is a straight line moving through the whisper’s world.",
+    "description": "- This is a pair of bracers with spikes. When a wall is struck by the spikes that bracer expands and forms a 10ft by 10ft doorway that links directly to the other bracer’s door by means of a straight hallway in VR space.\n- The hallway can overlap real space and does not interact in any way with it. The hallway is 10ft wide, and as long as the distance between the two bracers.\n- Bracers can’t be deactivated as long as there’s anyone in the hallway. When either bracer is deactivated, both doors close and the bracers teleport to your arms restored to normal."
+  },
+  {
+    "id": "vitality_armor",
+    "name": "Vitality Armor",
+    "techLevel": 2,
+    "slot": "Armor",
+    "flavor": "The whispers have gifts for all, even lowly peasants.",
+    "description": "- This counts as Cloth type armor.\n- +6 Dodge. +4 Armor. +2 Speed.\n- At the start of a combat scene gain +2D12 max Stamina until the end of the scene, and heal for the same amount."
+  },
+  {
+    "id": "wand_of_blasting",
+    "name": "Wand of Blasting",
+    "techLevel": 2,
+    "slot": "Wand",
+    "flavor": "Explosions are a type of magic.",
+    "description": "- +20 max Stamina\n- While using this wand you may spend Stamina in place of MP for any ability that costs MP.\n- Explosion: 1 Action. 10 MP. Range 12. This ability ignores Dodge. Target and everyone within 1 space per success takes 2D6 Fire."
+  },
+  {
+    "id": "wand_of_old_world",
+    "name": "Wand of Old World",
+    "techLevel": 3,
+    "slot": "Wand",
+    "flavor": "Technology is a type of magic.",
+    "description": "- +30 max MP\n- While using this wand your max MP is not based on your Arcana rank, and is instead equal to your Technology rank x 5 plus your Mechanics rank x 5.\n- Bolt: 1 Action. 15 MP. Range 12. This ability ignores Armor. One target per success takes 1D12 Electric per success."
+  },
+  {
+    "id": "wand_of_the_the_first_arcanist",
+    "name": "Wand of the The First Arcanist",
+    "techLevel": 1,
+    "slot": "Wand",
+    "flavor": "In the days before the ancient empire, magic was more free and more wild. It was bound only to beautiful artwork and perfectly etched runes. It was well beyond the grasp of human minds. Then, one day, the whispers gifted a human with designs for a new form of magic. A magic that was stable and reliable, that anyone could use, and that could be harnessed by the whispers. They called it Arcane magic. It changed everything, and it’s the only form of magic we have left.",
+    "description": "- +10 max MP. All Arcane damage you deal is instead Electric and ignores Resist and Immunity.\n- When you deal Electric restore 1D6 MP."
+  },
+  {
+    "id": "whisper_halo",
+    "name": "Whisper Halo",
+    "techLevel": 4,
+    "slot": "Helm",
+    "flavor": "An long as you hold absolute conviction and faith in the whispers than nothing can harm you.",
+    "description": "- This is a heavy halo of pure whisper metal.\n- While wearing this cut your max Armor in half. Whenever you would take damage roll a D6. On a 6+ you become momentarily invulnerable and take no damage instead.\n- You may set your max Armor to 0 instead and roll 2 dice for the above effect, using the result of your choice."
+  },
+  {
+    "id": "whisper_training_pendant",
+    "name": "Whisper Training Pendant",
+    "techLevel": 5,
+    "slot": "Amulet",
+    "flavor": "Originally used as a VR training system. It would allow the user to train in simulated battles fully immersed in VR space. Now broken, its leaking out and altering reality around itself.",
+    "description": "- You do not gain or lose Dodge or Armor from any kind of armor or shield.\n- You cannot Brace Armor.\n- Your armor is equal to your Volition skill rank.\n- When you would be reduced to less than 1 Stamina roll a Volition skill check. If you roll at least 1 success per times you have made this roll this scene, you instead take no damage and heal equal to your Armor."
+  },
+  {
+    "id": "whispers_gift",
+    "name": "Whisper’s Gift",
+    "techLevel": 2,
+    "slot": "Helm",
+    "flavor": "When the whispers first began they were simple and careful. Their gifts were specific, meant for exactly one person each.",
+    "description": "- This is a heavy crown made of tech. While wearing it you take -2 successes to all Perception and Bluff checks.\n- You may treat all Tech Items within 12 spaces of you as if you had them on hand. You must still meet its requirements to use the item.\nOrigin of Technology The ancient empire’s technology didn’t come from science, engineering, or ingenuity. Stars from beyond the Abyss fell to the world and sought out humans with a siren’s song. The stars whispered designs into people’s minds. They would not stop until the person built what the whispers asked of them. In the early days it was common for a steam engine and laser rifle to be invented on the same day. Technology is a black box to everyone. People don’t understand how it works; if they took it apart they wouldn’t be able to put it back together again, and they’re probably not using it correctly. Technology is an eldritch entity that invaded this fantasy land. It has a mind of its own, had a plan, and had the ancient empire not fallen it would have seen its final goal achieved."
+  }
+]

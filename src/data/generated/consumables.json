@@ -1,0 +1,338 @@
+[
+  {
+    "name": "AE Echo Drive",
+    "type": "Tech",
+    "summary": "Old World storage unit. Stores a small room in extra dimensional space to use at other locations.",
+    "cost": 1200,
+    "id": "ae_echo_drive"
+  },
+  {
+    "name": "AE Mind Breaker",
+    "type": "Tech",
+    "summary": "Disable a computer or Cypher",
+    "cost": 350,
+    "id": "ae_mind_breaker"
+  },
+  {
+    "name": "Aged Battle Ale",
+    "type": "Potion",
+    "summary": "Increase maximum Stamina by 15. Lasts 1 day.",
+    "cost": 200,
+    "id": "aged_battle_ale"
+  },
+  {
+    "name": "Alchemist Weapon Oil",
+    "type": "Other",
+    "summary": "Add a damage type to a weapon or ammo. Lasts 1 hour.",
+    "cost": 100,
+    "id": "alchemist_weapon_oil"
+  },
+  {
+    "name": "Ball Bearings",
+    "type": "Other",
+    "summary": "Fill an area with rolling balls. Knocks people prone.",
+    "cost": 50,
+    "id": "ball_bearings"
+  },
+  {
+    "name": "Basic Antitoxin",
+    "type": "Potion",
+    "summary": "Counts as 3 successes when trying to treat a poison",
+    "cost": 300,
+    "id": "basic_antitoxin"
+  },
+  {
+    "name": "Berserker Rage",
+    "type": "Potion",
+    "summary": "+2D6 damage. Take 2D4 damage each turn.",
+    "cost": 500,
+    "id": "berserker_rage"
+  },
+  {
+    "name": "Blasting Charge",
+    "type": "Tech",
+    "summary": "Clear rubble and cause very large explosions",
+    "cost": 750,
+    "id": "blasting_charge"
+  },
+  {
+    "name": "Breather",
+    "type": "Tech",
+    "summary": "Breathe underwater and block out toxic smoke",
+    "cost": 400,
+    "id": "breather"
+  },
+  {
+    "name": "Caltrops",
+    "type": "Other",
+    "summary": "Fill an area with spikes. Slows and damages people.",
+    "cost": 100,
+    "id": "caltrops"
+  },
+  {
+    "name": "Code Breaker",
+    "type": "Tech",
+    "summary": "Counts as 3 successes to unlock a piece of technology",
+    "cost": 350,
+    "id": "code_breaker"
+  },
+  {
+    "name": "Deep Forest Drink",
+    "type": "Potion",
+    "summary": "Restore 8D6 Stamina",
+    "cost": 800,
+    "id": "deep_forest_drink"
+  },
+  {
+    "name": "Deep Forest Spores",
+    "type": "Other",
+    "summary": "Instantly grow a 10ft wide, 30ft tall tree. Lasts 1 hour.",
+    "cost": 350,
+    "id": "deep_forest_spores"
+  },
+  {
+    "name": "Dwarf Stone Wine",
+    "type": "Potion",
+    "summary": "Increase maximum Stamina by 30. Lasts 1 day.",
+    "cost": 800,
+    "id": "dwarf_stone_wine"
+  },
+  {
+    "name": "Dye Pack",
+    "type": "Tech",
+    "summary": "Change the color of hair, clothing, or small items.",
+    "cost": 300,
+    "id": "dye_pack"
+  },
+  {
+    "name": "Fey Syrup",
+    "type": "Potion",
+    "summary": "+20 maximum MP and restore 20 MP",
+    "cost": 800,
+    "id": "fey_syrup"
+  },
+  {
+    "name": "Leyline Tonic",
+    "type": "Potion",
+    "summary": "Restore 4D8 MP",
+    "cost": 200,
+    "id": "leyline_tonic"
+  },
+  {
+    "name": "Liquid Time",
+    "type": "Potion",
+    "summary": "Double Speed and Initiative until the end of the scene",
+    "cost": 250,
+    "id": "liquid_time"
+  },
+  {
+    "name": "Luck Elixir",
+    "type": "Potion",
+    "summary": "Your next skill check gains +1 success. Stacks.",
+    "cost": 300,
+    "id": "luck_elixir"
+  },
+  {
+    "name": "Memory Gem",
+    "type": "Other",
+    "summary": "Stores a single use of any skill or fighting style ability",
+    "cost": 300,
+    "id": "memory_gem"
+  },
+  {
+    "name": "Merchant Nanites",
+    "type": "Tech",
+    "summary": "Converts piles of coins and metal into bars and ingots",
+    "cost": 200,
+    "id": "merchant_nanites"
+  },
+  {
+    "name": "Nature’s Bounty",
+    "type": "Potion",
+    "summary": "Restore 4D6 Stamina",
+    "cost": 200,
+    "id": "natures_bounty"
+  },
+  {
+    "name": "Old World Torch",
+    "type": "Tech",
+    "summary": "Powerful beam of fire for cutting through metal",
+    "cost": 400,
+    "id": "old_world_torch"
+  },
+  {
+    "name": "Potion of Intensity",
+    "type": "Potion",
+    "summary": "+1 success to all action skill checks. Lasts 1 hour.",
+    "cost": 300,
+    "id": "potion_of_intensity"
+  },
+  {
+    "name": "Potion of Levitation",
+    "type": "Potion",
+    "summary": "+2 Acrobatics successes and ignore terrain. Lasts 1 hour.",
+    "cost": 250,
+    "id": "potion_of_levitation"
+  },
+  {
+    "name": "Potion of Pain Tolerance",
+    "type": "Potion",
+    "summary": "Until the end of the scene 0 Stamina does not skip your turn. At the start of your turn +1 Fatigue.",
+    "cost": 500,
+    "id": "potion_of_pain_tolerance"
+  },
+  {
+    "name": "Potion of Regret",
+    "type": "Potion",
+    "summary": "Forget the last day completely",
+    "cost": 200,
+    "id": "potion_of_regret"
+  },
+  {
+    "name": "Potion of Resistance",
+    "type": "Potion",
+    "summary": "Gain Resistance for 1 damage type. Lasts 1 hour.",
+    "cost": 175,
+    "id": "potion_of_resistance"
+  },
+  {
+    "name": "Runestone [RUNE: Mind]",
+    "type": "Other",
+    "summary": "Minor telepathic link with up to 4 others. Lasts 1 hour.",
+    "cost": 250,
+    "id": "runestone_rune_mind"
+  },
+  {
+    "name": "Runestone [RUNE: Rope]",
+    "type": "Other",
+    "summary": "Once tossed sticks to a surface and creates unbreakable magic rope that dissipates after 10 minutes.",
+    "cost": 250,
+    "id": "runestone_rune_rope"
+  },
+  {
+    "name": "Runestone [RUNE: Sight]",
+    "type": "Other",
+    "summary": "When tossed you see and hear everything around it",
+    "cost": 250,
+    "id": "runestone_rune_sight"
+  },
+  {
+    "name": "Scar Stone",
+    "type": "Other",
+    "summary": "Can absorb and transfer scars and bruises. 10 uses.",
+    "cost": 100,
+    "id": "scar_stone"
+  },
+  {
+    "name": "Scroll of Absolute Sight",
+    "type": "Scroll",
+    "summary": "See through the eyes of another you track. Lasts 1 week.",
+    "cost": 5000,
+    "id": "scroll_of_absolute_sight"
+  },
+  {
+    "name": "Scroll of Fey Winds",
+    "type": "Scroll",
+    "summary": "Attune to Fey magic restoring MP more quickly",
+    "cost": 2500,
+    "id": "scroll_of_fey_winds"
+  },
+  {
+    "name": "Scroll of Invisibility",
+    "type": "Scroll",
+    "summary": "Turn yourself or a group invisible. Lasts 1 hour.",
+    "cost": 5000,
+    "id": "scroll_of_invisibility"
+  },
+  {
+    "name": "Scroll of Time Bubble",
+    "type": "Scroll",
+    "summary": "Create an area of slowed or sped up time. Lasts 1 scene.",
+    "cost": 40000,
+    "id": "scroll_of_time_bubble"
+  },
+  {
+    "name": "Scroll of True Fireball",
+    "type": "Scroll",
+    "summary": "Everyone in a large area takes 12D8 Chaos Fire damage",
+    "cost": 5000,
+    "id": "scroll_of_true_fireball"
+  },
+  {
+    "name": "Scroll of Storms",
+    "type": "Scroll",
+    "summary": "Create a powerful storm in a specific area. Lasts 1 hour.",
+    "cost": 12000,
+    "id": "scroll_of_storms"
+  },
+  {
+    "name": "Scroll of Waterlord’s Gift",
+    "type": "Scroll",
+    "summary": "Up to 5 people can walk on and breathe water for 1 day",
+    "cost": 5000,
+    "id": "scroll_of_waterlords_gift"
+  },
+  {
+    "name": "Scroll of World Gateway",
+    "type": "Scroll",
+    "summary": "Create a portal between 2 worlds. Portal lasts 1 week.",
+    "cost": 80000,
+    "id": "scroll_of_world_gateway"
+  },
+  {
+    "name": "Smoke Bomb",
+    "type": "Other",
+    "summary": "Allows you to make Stealth checks during combat",
+    "cost": 100,
+    "id": "smoke_bomb"
+  },
+  {
+    "name": "Speed Loader",
+    "type": "Other",
+    "summary": "Reload a weapon or item as a free action.",
+    "cost": 400,
+    "id": "speed_loader"
+  },
+  {
+    "name": "Stim Shot",
+    "type": "Other",
+    "summary": "+1 Vigor until the end of the scene, and +1 Fatigue.",
+    "cost": 800,
+    "id": "stim_shot"
+  },
+  {
+    "name": "Trap Trigger Fey Stone",
+    "type": "Other",
+    "summary": "Disable most traps by triggering them at a distance",
+    "cost": 250,
+    "id": "trap_trigger_fey_stone"
+  },
+  {
+    "name": "Universal Charger",
+    "type": "Tech",
+    "summary": "Charges 1 piece of tech turning it on for up to 1 hour.",
+    "cost": 500,
+    "id": "universal_charger"
+  },
+  {
+    "name": "Unstable Potion",
+    "type": "Potion",
+    "summary": "When consumed or thrown has a random effect",
+    "cost": 300,
+    "id": "unstable_potion"
+  },
+  {
+    "name": "Vendris Spices",
+    "type": "Other",
+    "summary": "Toxin that kills after 3 days when consumed",
+    "cost": 500,
+    "id": "vendris_spices"
+  },
+  {
+    "name": "Whetstone",
+    "type": "Other",
+    "summary": "Increase Critical Hit Threshold by 1. Lasts 1 scene.",
+    "cost": 250,
+    "id": "whetstone"
+  }
+]

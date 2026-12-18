@@ -1,0 +1,946 @@
+[
+  {
+    "id": "abyss_touched",
+    "name": "Abyss Touched",
+    "category": "Abyss Influence",
+    "cost": 1,
+    "requires": "-",
+    "description": "- The Abyss leaked into your world and brushed past you by chance. Refund all Skill Points and everything gained with them except for this development, and any Skill Points that have been destroyed or are unrecoverable."
+  },
+  {
+    "id": "ancestral_training",
+    "name": "Ancestral Training",
+    "category": "Abyss Influence",
+    "cost": 3,
+    "requires": "-",
+    "description": "- You can use your ancestry abilities an additional time per rest."
+  },
+  {
+    "id": "balanced_approach",
+    "name": "Balanced Approach",
+    "category": "Abyss Influence",
+    "cost": 3,
+    "requires": "-",
+    "description": "- When you roll a 1 on a skill check, your next skill check is treated as if you rolled an 11. When you roll a 12 on a skill check, your next skill check is treated as if you rolled a 2."
+  },
+  {
+    "id": "broker",
+    "name": "Broker",
+    "category": "Abyss Influence",
+    "cost": 2,
+    "requires": "-",
+    "description": "- Every time you take a long rest you can convert Skill Points into currency at a rate of 1 Skill Point into 1,000 silver. This destroys the Skill Points."
+  },
+  {
+    "id": "cursed_luck",
+    "name": "Cursed Luck",
+    "category": "Abyss Influence",
+    "cost": 3,
+    "requires": "-",
+    "description": "- When you roll a 2 on any dice it’s treated as if you had rolled a 1 instead. When you get 3 or more successes on a check, you can choose to instead get 2 success and gain 1 Abyss Luck Coin.\n- The coin is a physical gold coin with a black sheen, and disappears into smoke at the end of each day. Anyone holding it can spend it as a free action to subtract 3 from any roll made in a scene."
+  },
+  {
+    "id": "deja_vu",
+    "name": "Deja Vu",
+    "category": "Abyss Influence",
+    "cost": 2,
+    "requires": "-",
+    "description": "- Once per day reroll any roll you make."
+  },
+  {
+    "id": "developing_backstory",
+    "name": "Developing Backstory",
+    "category": "Abyss Influence",
+    "cost": 3,
+    "requires": "-",
+    "description": "- You can buy Backgrounds with Skill Points after character creation at 3 Skill Points each.\n- You can buy Ancestries with Skill Points after character creation at 5 Skill Points each."
+  },
+  {
+    "id": "echo_of_the_whispers",
+    "name": "Echo of the Whispers",
+    "category": "Abyss Influence",
+    "cost": 4,
+    "requires": "-",
+    "description": "- Ignore Tech Level requirements. Tech Items now have an Attune cost equal to half their Tech Level rounded up."
+  },
+  {
+    "id": "empathy_attuned",
+    "name": "Empathy Attuned",
+    "category": "Abyss Influence",
+    "cost": 4,
+    "requires": "-",
+    "description": "- You can pay for the Attune cost of magic items for other people.\n- While an ally has a magic item you paid the attune cost for equipped, the same slot is locked out on you.\n- Once per rest as a free action, choose a magic item you have paid the Attune cost for. You gain a copy of all of its effects and abilities as if you had it equipped until the end of the scene."
+  },
+  {
+    "id": "enchanted_by_fey",
+    "name": "Enchanted by Fey",
+    "category": "Abyss Influence",
+    "cost": 4,
+    "requires": "-",
+    "description": "- Choose any ability you can use a limited number of times per rest. You can use it +1 times per rest. This development can be taken twice."
+  },
+  {
+    "id": "future_teller",
+    "name": "Future Teller",
+    "category": "Abyss Influence",
+    "cost": 2,
+    "requires": "-",
+    "description": "- The next fortune teller, oracle, computation engine, or anything that predicts the future you visit will become the accurate truth of what will happen, and what prophecies will come to pass."
+  },
+  {
+    "id": "goodbye_and_best_wishes",
+    "name": "Goodbye and Best Wishes",
+    "category": "Abyss Influence",
+    "cost": 4,
+    "requires": "Your character completes their journey, their story is over, and they’re ready to say goodbye.",
+    "description": "- Not everyone’s journey is the same length.\n- Your character retires early and leaves the game, the story, and the rest of the campaign.\n- Your next character is someone who knew them, or who they met during the story. They inherit all of their gear, coin, and levels.\n- They also gain +12 Skill Points, but can never have rank 4 or higher in any skill the previous character had at rank 3 or higher."
+  },
+  {
+    "id": "legends_never_die",
+    "name": "Legends Never Die",
+    "category": "Abyss Influence",
+    "cost": 5,
+    "requires": "Your character, or someone important to them, dies or is lost forever.",
+    "description": "- This can be only be taken within 10 days of the person being lost or dying. The person comes back to life. If missing they find their way back, or are found In a nearby village."
+  },
+  {
+    "id": "machine_body_part",
+    "name": "Machine Body Part",
+    "category": "Abyss Influence",
+    "cost": 2,
+    "requires": "-",
+    "description": "- Your hand, leg, or limb is old world tech. Gain\n- Alternatively, you may itemize the part by installing any one handed item or weapon into the limb. The item or weapon takes 0 item space, and can be swapped to on hand as a free action.\n- If tech is disabled, you lose the bonus and gain 1 Stun for the duration."
+  },
+  {
+    "id": "my_potential_for_riches",
+    "name": "My Potential for Riches",
+    "category": "Abyss Influence",
+    "cost": 12,
+    "requires": "-",
+    "description": "- Every time you level up gain Your Level x 1,000 silver. When this is taken it’s retroactive and grants you silver from previous level ups. The silver comes from secret wealth and windfalls."
+  },
+  {
+    "id": "plot_armor",
+    "name": "Plot Armor",
+    "category": "Abyss Influence",
+    "cost": 4,
+    "requires": "-",
+    "description": "- -1 Dodge and Armor.\n- Once per level after any dice are rolled you can choose any possible result for the roll to replace what was rolled, or change the result to 0, and heal yourself to full Stamina. You may have the heal happen before or after roll effects."
+  },
+  {
+    "id": "sixth_degree_mastery",
+    "name": "Sixth Degree Mastery",
+    "category": "Abyss Influence",
+    "cost": 7,
+    "requires": "Any skill you have at rank 5.",
+    "description": "- Choose a skill you have at rank 5. Gain a +2 bonus to that skill."
+  },
+  {
+    "id": "wisdom_from_above",
+    "name": "Wisdom From Above",
+    "category": "Abyss Influence",
+    "cost": 2,
+    "requires": "-",
+    "description": "- You learn the answer to any 1 question, figure out how to use or destroy any 1 object, or pieces together how to solve any 1 riddle. The GM tells you the answer in all applicable cases."
+  },
+  {
+    "id": "archaeologist",
+    "name": "Archaeologist",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The expert on technology and its use.\n- You know an archaeologist who’s well versed in the old world. They delve into dungeons to take notes and study architecture. They have shelves packed tight with journals full of sketches of old world tech and its uses.\n- This ally has rank 5 in the Technology skill, and uses +6 for all Technology skill rolls.\n- They can train you or an ally in using a tech item. This allows them to ignore the Tech Level of 1 tech item the archaeologist has had at least a long rest to learn about. The item chosen can be changed once per level."
+  },
+  {
+    "id": "artificer",
+    "name": "Artificer",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The brilliant inventor with an unrivaled mind.\n- You know an artificer who loves to tinker and come up with new ways of solving old problems. They have a workshop filled with junk, and often get lost in an idea disappearing for days.\n- This ally has rank 5 in the Volition skill, and uses +6 for all Volition skill rolls.\n- They can modify magic and tech items. If given the item for a long rest they figure out what it does and reduce its Attune/Tech Level by 1. They can only reduce an items requirements once.\n- Once per level they can perform the actions of the Weapon Crafting Kit gear kit at no cost."
+  },
+  {
+    "id": "captain",
+    "name": "Captain",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The expert with every kind of ship and mount.\n- You know a captain who gloats that they can ride anything. The old ship captain who’s sailed a thousand voyages. The Vendren solder who’s driven tanks through sieges. The cowboy that’s traded their horse for a motorcycle.\n- This ally has rank 5 in the Ride skill, and uses +6 for all Ride skill rolls.\n- When this ally controls a mount, you and all allies aboard it can use its abilities without the Ride requirements."
+  },
+  {
+    "id": "diplomat",
+    "name": "Diplomat",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- Master of getting people to talk to each other.\n- You know a minor noble, or well educated traveler, who believes all problems can be solved with words. The merchant too rich not to heed his requests. The AI that runs all tech in the region pulling strings to get people together. The explorer who knows all the local dialects and customs using rules to broker peace.\n- This ally has rank 5 in the Charm skill, and uses +6 for all Charm skill rolls.\n- Once per level they can get you a private dinner with anyone. The more important the person the dinner is with, the more restrictions there will be, but it remains a chance to talk in a neutral safe space with people you wouldn’t otherwise have access to."
+  },
+  {
+    "id": "doppelganger",
+    "name": "Doppelganger",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You have a twin, clone, copy, patterned robot, or random stranger that looks exactly like you. You might know them, or they’re someone you heard about. Their actions are reflecting on you, and yours on them.\n- Your doppelganger allows you to be in two places at the same time. You can close your eyes to see and hear everything your double sees and hears. They can also do the same to you. This allows you to see more things, but also leaves you vulnerable and easy to track if your double turns against you or gets captured.\n- If you have had time to plan and talk with your double, then you may control and roleplay both yourself and your double in situations where both of you are part of the story. Otherwise the GM controls your double.\n- Taking this development protects the person.\n- This development can be taken multiple times."
+  },
+  {
+    "id": "enemies_in_high_places",
+    "name": "Enemies in High Places",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You have a well connected, clever, and spiteful enemy who is easy to bait into coming after you.\n- An impossible scenario becomes more possible when there are 3 sides looking for different things out of it. Stranded with no hope of survival? Well, you got a message out to this person, and they’ll not let anyone, even nature, kill you except them.\n- They’ll send out crews to take you out. Crews that are well armed and supplied with food, water, and tools to deal with the location.\n- They are your enemy, but they’re one you know how to twist the screws on and manipulate into wasting time and resources on you.\n- +12 max Stamina."
+  },
+  {
+    "id": "engineer",
+    "name": "Engineer",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- Master of mechanical marvels and machines.\n- You know a person who tinkers with machines all day. The town tinkerer who figured out how the old world antennas work, and now everyone hears music all day. The Cypher who can’t remember, but has the muscle memory to fix anything while they talk to people. The cowboy who focuses on solving practical problems.\n- This ally has rank 5 in the Mechanics skill, and uses +6 for all Mechanics skill rolls.\n- They can upgrade one piece of gear for each level you have. Items can only be upgraded once. While worn or on hand, the item grants one of the following benefits (choose when upgraded)\n### +1 Speed\n### +1 to Initiative rolls\n### +1D6 max Stamina."
+  },
+  {
+    "id": "fey_friendship",
+    "name": "Fey Friendship",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You are frequently followed by a Fey that believes itself to be your friend.\n- A supernatural entity that decided you’re fun to watch. A Fey spirit showing its affection by altering your reality. A creature that finds your story interesting, and wants to be a part of it.\n- The Fey can either be a physical creature, such as a fairy or talking squirrel, or it can be a spirit. If it’s a spirit they need person or creature to haunt. They may fully take over what they haunt, or they may have made a deal and only have control during specific times. If their physical form or haunt is killed or destroyed the Fey returns to the Fey until they can find a new body in 1D20 days.\n- When the Fey finds you, or when you bring it along on an adventure, it will want to help by making your story more fun, more dramatic, or more entertaining. They may also try to honestly help you, but not understand what they’re doing.\n- If nothing is specified, randomly use 2 below:\n### Your luck is traded. Swap your current\nStamina with a random person in the scene.\n### Your mind is clouded. Roll for a random language for each language known. You only know the random ones until end of the scene.\n### +3 Vigor until the end of the scene\n### Your mental hands are tied. Roll on each of the skill tables on page 70 once. Those are the only skill checks you can make until the end of the scene, or for the next hour.\n### Your skills are inverted. Treat your skills as being equal to the total ranks you don’t have in them. Lasts until the end of scene.\n### A tree made of water with leaves made of fire grows near you. Until it’s destroyed everyone is Vulnerable to all damage types. Tree has 10 Armor, 30 Stamina, and Resist Cold and Fire.\n### Become half or twice your age until the end of the scene, or the end of the day.\n### Every step you take you leave behind a trail of flowers that lasts until the end of the day."
+  },
+  {
+    "id": "friend_on_the_other_side",
+    "name": "Friend on the Other Side",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You’re old friends with someone who works for the other side. A childhood friend that thinks a different ruler would be better. The soldier you were on guard duty with every night who made choices you didn’t and stands loyal to his side.\n- They don’t want you to die or suffer, they simply truly believe that the methods or end goal of your enemies is the right thing to do. They won’t fight you unless forced to because they want to convince you to join their side.\n- They will try to have you captured instead of killed. They will treat you fair and with kindness. They are always the one to catch you in a search, and they will always report they couldn’t find you. It’s someone you can talk to and argue with. They will treat you the best they can, and call in their favors to protect you."
+  },
+  {
+    "id": "friends_in_low_places",
+    "name": "Friends in Low Places",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You’re old friends, allies, or on good terms with a band of bandits. They’re not effective thieves, or notably skilled in any way, but they’re a perfect distraction and they’re always willing to help.\n- They’re great at making a scene, supporting a big confrontation, looking intimidating, backing up threats, taking the fall for a botched job, or just keeping guards busy. They aren’t likely to succeed on their own, but they will try.\n- The gang is at least 8 people, but can be up to\n- When you meet with them, gain 12 +1D6 silver for every level it has been since they’ve seen you."
+  },
+  {
+    "id": "gunslinger",
+    "name": "Gunslinger",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The sharpshooter that has mastered every gun.\n- You know a person that’s an expert on the use and care of guns. The sniper who hits rats at a thousand paces. The old soldier that’s kept their rifle oiled and ready. The gambler with a six gun in each hand ready to take on any bet.\n- This ally has all Guns skill ranks, and uses +6 for all Guns skill rolls.\n- This ally can fix a gun to improve it granting it +1 to hit, damage, and its first reload in a scene is a free action. Fixing the gun costs 200 silver.\n- This ally allows 1 person to use a gun without meeting the requirements to use it. They need at least one long rest to train the person, and need to fix the gun once a week. Fix costs 50 silver, and only 1 person at a time can benefit from this. If the gun isn’t fixed, then roll 1D12 after every scene where it’s used. On a 1 the gun breaks completely."
+  },
+  {
+    "id": "healer",
+    "name": "Healer",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- Mender who can diagnose and treat anything.\n- You know a great healer and doctor. They have traveled far and wide in search of the most potent cures to sickness. An old world nurse bot that’s still trying to heal people as best it can. The druid mender that knows what all the plants in the forest taste like. The medical alchemist trying to find new innovations in potion crafting.\n- This ally has rank 5 in the Medicine skill, and uses +6 for all Medicine skill rolls.\n- You can buy Healer Tonics from them at 200 silver each. Healer Tonic is a Potion consumable that heals 24 Stamina when consumed.\n- This ally can modify potions for you. If given a long rest to remix them, they can make any amount of Potions also heal an additional +1D6. Can’t remix Healer Tonic as it’s already perfect."
+  },
+  {
+    "id": "historian",
+    "name": "Historian",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The expert on all things past and political.\n- You know a well read intellectual who knows all there is to know about history and politics. The academic with books piled a mile high. The stuffy old professor that’s mesmerized by Dwarven politics. The polymath looking to truly understand why the world is the way it is.\n- This ally has rank 5 in the History skill, and uses +6 for all History skill rolls.\n- You can consult the historian and get some details about the place you’re headed or in right now. Twice per level when in an old building, ruins, structure, dungeon, or castle you can add a secret passage. It connects two rooms that you’ve already explored or seen in this area."
+  },
+  {
+    "id": "imaginary_friend",
+    "name": "Imaginary Friend",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You have an “imaginary” friend who helps you out and talks to you regularly. Rarely, this friend knows things you don’t. What your friend knows is up to GM discretion, but you can ask them about anything. Most of the time they can’t help, but at least once per level they provide helpful details or information you didn’t know.\n- Up to 3 times per level your “imaginary” friend can affect the physical world. Unlocking doors from the other side, writing down access codes you can’t see, grabbing keys off a guard, putting out/lighting up torches in an area, listening in on conversations somewhere secluded, or any other task a ghost could do.\n- When your “imaginary” friend needs to make a skill check they use your bonuses +1. They get an additional +1 if you have that skill at rank 5."
+  },
+  {
+    "id": "info_broker",
+    "name": "Info Broker",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The expert on all secrets of the streets.\n- You know a well connected secret broker. The faceless one who listens to every whispered conversation. The machine that has cameras all over the ruins who’s looking to trade. The soldier that knows where all the bodies are buried.\n- This ally has rank 5 in the Streetwise skill, and uses +6 for all Streetwise skill rolls.\n- This ally can do you a favor, or bail you out when you get captured. They will deliver and pay what’s needed, but then you owe them a favor on top of the cost of getting you out. You’re a good person to keep in their debt after all.\n- You and all allies gain +1 use of Sneak Attack ability per rest (see Streetwise). If you refuse the info broker’s requests lose this until next level."
+  },
+  {
+    "id": "kin",
+    "name": "Kin",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You have a brother, sister, or other family that is always willing to help out family. They’re just as skilled as you, although in different skills.\n- The younger brother who stayed home to take care of your parents. The older sibling that looked out for you when times were tough. The cousin that teased you every morning, and taught you how to swing a sword and protect yourself. The robot that didn’t belong anywhere, but you still brought home and treated just like family.\n- When you work with your GM, decide on three skills they will excel in, and three skills they will be good with. The three skills they excel in match your rank in your highest skill, and half of that for the skills they’re good in (minimum rank 1).\n- Taking this development protects the person."
+  },
+  {
+    "id": "lackey",
+    "name": "Lackey",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You have a follower who you’re training and is learning from you every day.\n- The squire who aspires to become a knight.\n- Your lackey has rank 1 in skills you have at rank 3 or more in, and rank 2 in skills you have at rank 5 or more. Once they accompany you on at least 4 adventures, increase each of their skill ranks by 1 and give them the benefits of 12 total skill points worth of developments or fighting style talents of your choice. Repeat after 3 further adventures."
+  },
+  {
+    "id": "long_forgotten_ally",
+    "name": "Long Forgotten Ally",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- When you take this development you do not choose who it’s related to, and it does nothing for at least 1 level/adventure. You inspired someone and left a lasting impression on them. For a long time they have wanted to prove themselves to you, and now they have their chance.\n- You didn’t notice them, but in your darkest hour when you were seconds from defeat, they jumped in and turned failure into a comeback. When they reappear heal all allies to full Stamina, and you may replace any skill check roll you make with a roll of 10 for the rest of the scene. This only happens the first time they reappear.\n- Your ally has the skill rank you had when you took this development. If you bring them along for a full adventure with you, they increase 1 skill of your choice to rank 5. Additional adventures with you increase 1 skill of your choice by 1 rank."
+  },
+  {
+    "id": "mentor",
+    "name": "Mentor",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "No skill at rank 4 or higher.",
+    "description": "- The person who trained you and helped you become the person you are today. The old sage of the forest who taught you magic. The captain you sparred with every day. The silver tongued trader that took a liking to you. The leader of your old crew that showed you the ropes.\n- Choose a category of skills for your mentor. You have a +1 to all rolls in that category.\n- You can’t have more than rank 3 in those skills, and your mentor is 2 ranks higher than you in all skills in that category. For combat skills, you can only have 1 of the 4 different Gun ranks. You lose this restriction on yourself when you prove yourself to your mentor in a meaningful way. You can’t prove yourself any sooner than level 7."
+  },
+  {
+    "id": "mercenary",
+    "name": "Mercenary",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The blade worth paying to have at your side rather than face it in battle.\n- You know a well trained or experienced warrior for hire. The adventurer who will do anything as long as they get paid. The arena champion willing to take on side gigs. The thug with an iron fist and an even more iron will. The assassin who wants their coin up front.\n- This ally has rank 5 in Offense, Defense, or the\n- This ally can be hired to come with you during an adventure. They cost Your Level x 300 silver, and want an even cut of the treasure at the end. When hired they are loyal to you until the end of the adventure. They have at least 1 basic attack, and 1 unique ability they can use once per rest.\n- If the attacks or abilities of this ally are not specified use the following ones. These abilities gain +1D12 damage if level 6 or higher, and another +1D12 if level 10 or higher:\n### Basic Attack Range: Melee (if melee) or 8 (if ranged) • 1 Actions\n- Choose a damage type for this when taking this development. 1D8 + 2 damage per success (if melee), or 1D6 damage per success (if ranged).\n### Explosive Range: 12 • 1 Actions • Once per rest\n- Choose a damage type for this when taking this development. Ignores Dodge. Target and all enemies within 3 spaces of them take 1D12 per success + your level damage"
+  },
+  {
+    "id": "old_drinking_buddy",
+    "name": "Old Drinking Buddy",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You do not need to specify the person this development is about when you take it. This can alter a relationship you have with someone you have already met, or as you meet with them.\n- A guard, sheriff, bandit captain, or other authority is someone you know. Your old drinking buddy you’ve shared a lot of good times, and a lot of cheap drinks, with. You frequently shared a gutter in more ways than one. At some point you lost touch, but you’re still on great terms with them.\n- You never knew what they did, or who they really were, until now. When you first reveal this, as a favor to an old friend, they’re willing to help in a major way this one time. After this they will still be kind and can be relied on for a favor, but their allegiances must take priority."
+  },
+  {
+    "id": "parents",
+    "name": "Parents",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You have parents that take on a more active role in the story. They might not be a direct part of the story, but perhaps you worry about them frequently, or you try to stay in touch. Maybe they don’t support your lifestyle, or they disagree with the choices you’re making.\n- When you speak with your parents or tell them about your journey, gain +2 rerolls to rolls that day, and gain +1 to 2 skills of your choice until the end of the day. Either because it’s a comfort to hear from them, or because it fills you with determination to prove them wrong about you.\n- Taking this protects your parents. They can’t be killed or seriously harmed without you having a chance to save or protect them."
+  },
+  {
+    "id": "patron",
+    "name": "Patron",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You have a very well-off friend with the power their amassed wealth provides them.\n- A successful trader you saved. The eccentric merchant who decides the chaos you cause is fun. The thief that knows there’s value in funding his target’s enemies. The old scavenger retired to his treasure mountains, and knows the world still needs young and plucky heroes.\n- If you need something expensive or specialized or need to get into an exclusive event, they’re willing to pay for the gear, or buy your invitation in. You will have access to it until the end of the adventure. If you want someone bribed or bailed out they can get it done. The only thing they’re not willing to buy is combat equipment (armor, weapons, guns, or ammo).\n- Every time you level up they send you a gift package of 1,200 silver worth of consumables of your choice."
+  },
+  {
+    "id": "ranger",
+    "name": "Ranger",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The expert tracker and master of survival.\n- You know a person who knows the wilds like the back of their hands. The Elven ranger that jumps from tree to tree. The swamp hermit living alone and enjoying freedom. The gruff survivalist that has a backpack filled with every trick in the book. The bookish adventurer who speaks softly, but can stare down any beast into submission.\n- This ally has rank 5 in the Wilderness skill, and uses +6 for all Wilderness skill rolls.\n- While they travel with you, they can always find food and a safe place to sleep. They can improve your rations granting the rations +1 rerolls over what they would normally give."
+  },
+  {
+    "id": "recurring_duo",
+    "name": "Recurring Duo",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- There’s a pair of enemies who keep showing up no matter how many times you defeat them.\n- The mercenary brothers who seem to keep getting hired. The grunts that work for the villain who will not stop. The calculating soldier and wild barbarian working together to prove they’re stronger than you. The machine spirit and its clunky drone that chase you through the ruins.\n- This duo will show up once an adventure, and often they aren’t even aligned with or related to the goal of the adventure. They are never the biggest threat you’ll face, but are always able to put up a fight and test your skills.\n- When they show up they will do whatever they can to get the fight down to just you and them. If they have to trap or delay your allies they will. If they have to sabotage their own side they’ll do it without blinking.\n- There’s value in getting to know an enemy you will face again and again. Maybe one day they can be convinced to stop, or maybe one day they’ll defeat you and become a true threat.\n- +12 maximum Stamina"
+  },
+  {
+    "id": "rival",
+    "name": "Rival",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- Your character has a lifelong rival. All your life they have always managed to be better than you. No matter what you try, somehow, they’re two steps ahead of you. They drive you to improve just as much as they drive you insane.\n- Your Rival has +1 ranks in all skills you have at least 1 rank in. They have access to a 6th rank for every skill that allows them to roll 3 dice and take the result of their choice. They also have your bonuses to all skill checks +2.\n- When you lose to your Rival in a meaningful way you may spend 1 Skill Point to permanently gain +1 to rolls for a skill related to how they beat you, or the skill they out skilled you in."
+  },
+  {
+    "id": "roaming_enchanter",
+    "name": "Roaming Enchanter",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You have a friend rich in magic items.\n- The merchant with the bottomless bag. The young mage teleporting uncontrollably you keep running into. The adventurer who winds up in the same ruins as you, and likes the company.\n- You can trade magic items with this ally. With no haggling they’ll take any 2 magic items you have and trade you 1 in return. Traded items can have an Attune cost no higher than the highest Attune of the 2 items you gave to them.\n- With haggling or trading favors, they can trade 1 magic item for 1 item with lower Attune cost."
+  },
+  {
+    "id": "scholar",
+    "name": "Scholar",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- Expert on the understandable and magical.\n- You know someone who has mastered magic and studies it closely. The busy little librarian keeping their endless library sorted. The blind mage using a magic deck of cards to gamble. The machine with a tank full of arcana happy to help the adorable little ones. The wise wizard studying the limits of magic in their forbidden tower. The former hero looking to pass down their lessons.\n- This ally has rank 5 in the Arcana skill, and uses +6 for all Arcana skill rolls.\n- This ally can share their arcane knowledge with one person in your group granting them +20 max MP until the next time they level up.\n- They can train you or an ally to use a magic item allowing them to use it without paying its Attune cost. Only one person and item can benefit from this at a time. You can change the item once per level."
+  },
+  {
+    "id": "spy",
+    "name": "Spy",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The master of uncovering and keeping secrets.\n- You know a spy who can talk his way into and out of anything. The suave smooth talker using a smile to get into the gala. The spy of a thousand faces keeping an eye on the king’s enemies. The former noble tired of the two faced court. The one who watching you when nobody is there, and listens to the conversations behind closed doors.\n- This ally has rank 5 in the Bluff skill, and uses +6 for all Bluff skill rolls.\n- You can buy Spymaster Poison from them. The poison is an Other type consumable that costs 250 silver per dose. It grants a target Vulnerable to a damage type of your choice until the end of the scene. If they have Immune to it, it’s downgraded to Resist. If they have Resist, it’s removed. Multiple doses can be stacked to a max of granting them Vulnerable."
+  },
+  {
+    "id": "the_competition",
+    "name": "The Competition",
+    "category": "Friends & Enemies",
+    "cost": 0,
+    "requires": "More than half the people in your group have the Rival Development.",
+    "description": "- Some things just can’t be done alone, and it’s your friends who have helped you succeed over your rivals. So, it’s about time they do the same.\n- Your group has a group of rivals they compete against. The other scavengers who undercut your contracts. The group of champions working for the villain. The adventurers you find already looting the dungeon when you make it to the end. Your rivals who were already two steps ahead of you, and now they’re teaming up.\n- Treat the competition beating you the same way you would treat losing to your Rival. All players in the group benefit, and only half need to pay the Skill Point cost (player choose each time)."
+  },
+  {
+    "id": "thief",
+    "name": "Thief",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The expert at getting in anywhere undetected.\n- You know a master thief capable of stealing anything. The silent ninja that slips through the shadows. The machine that can turn invisible. The thug who’s mastered the art of the smash and grab. The one in the crowd who bumped into you, and managed to take every coin you had.\n- This ally has rank 5 in the Stealth skill, and uses +6 for all Stealth skill rolls.\n- Once per level you can fund the thief’s job."
+  },
+  {
+    "id": "traveling_trader",
+    "name": "Traveling Trader",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- The merchant chasing every coin opportunity.\n- You know a merchant who moves around. The trader who gets to towns before you do. The kid with an endless bag only they can use. The machine terminal that provides provisions to anyone who can pay. The merchant you saved that decided to join you on your travels.\n- This ally has rank 5 in the Negotiate skill, and uses +6 for all Negotiate skill rolls.\n- This ally always has everything in the\n- This ally has a loyalty program. When you meet this trader in a new location, and every 1,000 silver you spend with them, they grant you 1 free potion type consumable of your choice."
+  },
+  {
+    "id": "underground_contact",
+    "name": "Underground Contact",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You know a guy who you only talk to when you need something unattainable. The kind of person who is always walking by when the thing you need just happened to fall off the back of a wagon. If you’re willing to pay they can get you what you need wherever you need it.\n- They can smuggle a crate of axes into a royal dinner, find the forger skilled enough for the job, tell you where the bounty you’re hunting is, and tell you exactly where all the secret doors are. As long as you can pay they can get anything done, and there’s no one better at what they do.\n- They will also buy anything rare or impossible to sell from you at an honest and fair price."
+  },
+  {
+    "id": "vendetta",
+    "name": "Vendetta",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- Someone has declared a vendetta oath against you. This can change an existing relationship you have with another character.\n- The wife of the villain you took down whose anger grew and festered. The corrupt noble’s son that watched his father drink himself to ruin after you deposed him. The mage’s apprentice that watched his master lose every contract, and even the guild’s protection, because of your actions.\n- When they come after you they will use every trick and resource they have. When you face them they will exclusively try to harm you over any smarter move. When you beat them, they will come back more powerful and more fervent.\n- If they take you down, they lose all motivation. They will bury their dead, and retreat from the world and story. To them, the world is now a more fair place by bringing low its true villain.\n- Every time you face the person with a vendetta against you, defeat them, and let them live, you and your allies gain +1D4 max Stamina."
+  },
+  {
+    "id": "villain_returned",
+    "name": "Villain Returned",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- This development allows you to bring back a villain or opponent you defeated, or left the story. When you take this you do not know when the person will come back into the story.\n- The leader with a backup plan for their death. The warrior you defeat who joined the new villain, and worked their way up from faceless lackey to elite trooper. The AI that backed itself up to a network of bots.\n- When they reappear they mess up the plans of your current villain in a major way, at the very least delaying them, and frequently forcing them to come up with new plans.\n- For the rest of the scene where they reappear, the current threat gains Stun, and once the scene is over the current threat gains 1 Fatigue until the end of the next scene you face them in.\n- +12 maximum Stamina"
+  },
+  {
+    "id": "wild_card",
+    "name": "Wild Card",
+    "category": "Friends & Enemies",
+    "cost": 6,
+    "requires": "-",
+    "description": "- This is a powerful elite enemy that works for their own goals or ideals.\n- The champion that you defeat and switches sides. The conspirator that you talk into spying for you. The gunslinger that works alone, but keeps showing up to bail you out. The mage that is more chaos than control, who is just as likely to harm their allies as hurt you.\n- The wild card will keep showing up, and when they do they will harm your enemies, but they don’t see themselves as your ally.\n- +12 maximum Stamina"
+  },
+  {
+    "id": "8th_sense",
+    "name": "8th Sense",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "-",
+    "description": "- Either you know the exact time of day down to the second at all times (even on other worlds), or you know when someone is talking about you if they’re within twelve miles of you."
+  },
+  {
+    "id": "a_calm_tune",
+    "name": "A Calm Tune",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "-",
+    "description": "- Your singing attracts small woodland animals and if desired large and angry woodland animals.\n- +1 to Wilderness rolls."
+  },
+  {
+    "id": "absent_minded_daydream",
+    "name": "Absent Minded Daydream",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "-",
+    "description": "- Once a day during a short or long rest you can leave your body behind and astral project. You can travel up to a mile away from your body as an invisible ghost able to pass through walls, explore places safely, or simply spy on people."
+  },
+  {
+    "id": "abyss_space",
+    "name": "Abyss Space",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "-",
+    "description": "- You can find extra space inside bags, boxes, and other containers making them bigger on the inside. You need an hour to fix the container.\n- Double a fixed container’s carry load."
+  },
+  {
+    "id": "abyss_translation",
+    "name": "Abyss Translation",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Know at least 6 Languages",
+    "description": "- Anything said to your allies in a language you know and they don’t is automatically translated for them in real time. They hear the person speaking the language they know best.\n- +1 to social skill rolls"
+  },
+  {
+    "id": "air_guitar",
+    "name": "Air Guitar",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Perform 3",
+    "description": "- You have an air guitar, or any other instrument that can be carried in two hands, that functions exactly like a regular instrument. It can only be heard by people who don’t see you strum the air.\n- +1 to Perform rolls."
+  },
+  {
+    "id": "alchemist_in_training",
+    "name": "Alchemist In Training",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "-",
+    "description": "- As an additional cost to take this development spend 600 silver.\n- You’re an alchemist in training. Your Alchemy\n- While the tools are out or on hand you can create all Potion type consumables on the fly. It costs its normal silver cost for materials during a short or long rest. During combat creating a Potion takes 1 Action and costs 150% the potion’s normal cost in silver for materials."
+  },
+  {
+    "id": "allergies",
+    "name": "Allergies",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "-",
+    "description": "- You are allergic to something of your choice. When it’s nearby you start sneezing.\n- You can be allergic to anything from animals, flux cells, fire, electricity, forests, machines, evil, good, fear, the concept of death, murder, demons, betrayal, philosophical discussions, bar fights, the color orange, pictures of mountains but not the mountain itself, or even the growing sense of dread when someone or something is watching you. If you can describe it, you can be allergic."
+  },
+  {
+    "id": "anyone_for_a_game",
+    "name": "Anyone for a Game?",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Finesse 4",
+    "description": "- You always have a set of dice and cards with you or on your person. Always. Always.\n- +1 to Finesse rolls."
+  },
+  {
+    "id": "background_character",
+    "name": "Background Character",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Stealth 3 and Volition 1",
+    "description": "- While wearing a hat, cloak, or other head cover search parties and town guards will not recognize you, stop you for questioning, or detain you if there are others they can do the above to instead.\n- +1 to Stealth rolls, -1 to Intimidate rolls."
+  },
+  {
+    "id": "backseat_driver",
+    "name": "Backseat Driver",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Ride 3",
+    "description": "- You can Grapple to get onto the back of a wild animal or monster larger than you. Every time it tries to attack roll a Ride check. If you get 2+ successes you decide who in range gets attacked.\n- You can use Ride for Grapple checks."
+  },
+  {
+    "id": "bad_feeling_about_this",
+    "name": "Bad Feeling About This",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Volition 2",
+    "description": "- Once per rest, before making any skill check, you can declare you have a bad feeling (or any similar phrase), and if the roll gets 0 or less successes, it instead counts as 4 successes."
+  },
+  {
+    "id": "bang",
+    "name": "Bang!",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Any Guns skill rank.",
+    "description": "- If you shape your hand like a gun and pretend to fire it, your hand makes a gunshot noise. It creates bullet holes in cloth and wood, and dents harder surfaces. Your handgun has enough force to break through rope, a wood door, or weak lock."
+  },
+  {
+    "id": "bending_moral_fibers",
+    "name": "Bending Moral Fibers",
+    "category": "Talents & Tricks",
+    "cost": 6,
+    "requires": "Any social skill at rank 3.",
+    "description": "- Once per person you can convince them to do something, take a stand, side with someone, or make a choice that goes against their core beliefs.\n- You can be the most charming, threatening, deceptive, or diplomatic person on the planet but there are some lines people will not cross… Unless of course you’re there to convince them this is the one time they need to cross the line."
+  },
+  {
+    "id": "blinded_by_greed",
+    "name": "Blinded by Greed",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "Perception 3, Negotiate 5, or Volition 3.",
+    "description": "- Your bribes are more effective, and can force people to fall in line. When you bribe someone choose an effect below for each bribe:\n### Force them to forget something that has happened in the last 10 minutes.\n### Add +1 success to any Bluff, Charm, Intimidate, or Negotiate check.\n### Target gains Blind status for 1 minute or until they next take damage.\n- Each bribe costs your level x 100 silver. Bribe cost increased by 50% if target is strong willed.\n- Gain 1,000 silver plus 3D6 x 50 silver for each level you have when you take this. When you level up gain an additional 3D6 x 50 silver."
+  },
+  {
+    "id": "bold_presence",
+    "name": "Bold Presence",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Intimidate 3.",
+    "description": "- When you get 3 or more successes on"
+  },
+  {
+    "id": "borrow_from_the_past",
+    "name": "Borrow From the Past",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "Finesse 2 or Volition 2",
+    "description": "- Three times per rest you can use the Change Gear combat action as a free action.\n- Up to 2 times per adventure, when you roll a 1 on a skill check, something you have on hand will be taken from you by future you. The item taken falls out of your hands and disappears.\n- Then at some future point, (next adventure at the earliest), you may place those items into your hands as a free action. When they reappear their timing is always so perfect you gain +2 to all rolls for the rest of the scene, or for the next hour."
+  },
+  {
+    "id": "bounty",
+    "name": "Bounty",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Broke a law, caught, and did not face the consequences of your actions.",
+    "description": "- There is a bounty on your head. The bounty starts at Your Level x 600 silver, and doubles each level. While the bounty remains unpaid bounty hunters will go after you, and guards will jail you. The bounty can only be paid off at large towns, or other places of high traffic.\n- You may pay 0 Skill Points for this by doubling this and all bounties on your head.\n- +1 to Intimidate checks. -1 to Negotiate checks."
+  },
+  {
+    "id": "charming_and_confident",
+    "name": "Charming and Confident",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Charm 5",
+    "description": "- Choose an ancestry. When making social skill checks against them, reroll all 1’s."
+  },
+  {
+    "id": "collector_of_antiques",
+    "name": "Collector of Antiques",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Bluff 2 and Negotiate 2",
+    "description": "- You can convince anyone short of an expert"
+  },
+  {
+    "id": "compelled_honesty",
+    "name": "Compelled Honesty",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "A social skill at rank 3",
+    "description": "- Once per person when you have 4 or more successes with social skills against someone, you can make them lose their self control.\n- They blurt out the honest truth, say the quiet part out loud, or say what they really think about what you two were discussing."
+  },
+  {
+    "id": "covetous_impulses",
+    "name": "Covetous Impulses",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Finesse",
+    "description": "- When you get 1 or more successes when trying to steal something, pickpocket, or lockpick you gain 2D6 silver and +1 to your next three rolls.\n- +1 to Finesse rolls."
+  },
+  {
+    "id": "deceptive_aura",
+    "name": "Deceptive Aura",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Bluff 3",
+    "description": "- Around you everyone gets +1 to Bluff rolls. You don’t gain this bonus."
+  },
+  {
+    "id": "dream_walker",
+    "name": "Dream Walker",
+    "category": "Talents & Tricks",
+    "cost": 6,
+    "requires": "-",
+    "description": "- You are able to enter and explore dreams.\n- A gift from a Fey creature, or some device you found in the ruins. A mysterious potion you drank, or an augment you bought off a Cypher.\n- To enter a dream you and the target must be unconscious or asleep, and within 15ft of you. You may take up to 5 other willing people with you into the dream. The dreamer does not need to consent for you to enter, but their mind will be more hostile to you if they didn’t. If you die in the dream, you get kicked out and take your max Stamina as Stress damage"
+  },
+  {
+    "id": "durable_will",
+    "name": "Durable Will",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Volition 3",
+    "description": "- Choose any non-combat skill. For every 5\n- Double this bonus during combat."
+  },
+  {
+    "id": "educated",
+    "name": "Educated",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "History 3",
+    "description": "- Once per rest when an ally needs to make a skill check, you can roll a History check and give that ally the result of your roll instead."
+  },
+  {
+    "id": "extra_wealth",
+    "name": "Extra Wealth",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Mechanics, Medicine, or Perform 3",
+    "description": "- Gain 500 silver. Starting with level 5 gain XD6"
+  },
+  {
+    "id": "fault_finder",
+    "name": "Fault Finder",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Mechanics 3",
+    "description": "- You excel at finding faults and exploits. With a long rest of prep time you can rig tech to explode on your command. Does Grenade damage, ignores Dodge, and hits everyone within your Mechanics rank spaces of the explosion."
+  },
+  {
+    "id": "fight_fight_fight",
+    "name": "Fight! Fight! Fight!",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Brawn 3",
+    "description": "- You can instigate a small riot providing all the distraction and cover that comes with it. You need to throw the first punch in any crowded place, and then yell something.\n- +1 to Streetwise rolls."
+  },
+  {
+    "id": "firm_grip",
+    "name": "Firm Grip",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Brawn 3",
+    "description": "- When you’re shaking hands you always have a firmer grip, and are never the first person to let go. You can’t be disarmed unless you choose to be, even while unconscious or dead.\n- +1 to Brawn rolls."
+  },
+  {
+    "id": "forceful_will",
+    "name": "Forceful Will",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Volition 3",
+    "description": "- Once per rest when a skill check succeeds or fails you can make a Volition check and add your successes to their result.\n- +1 to Volition rolls."
+  },
+  {
+    "id": "glib",
+    "name": "Glib",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Negotiate or Volition 3",
+    "description": "- You can talk for hours without stopping, slowing, or saying anything useful. When doing this, you become a distraction that can hold a room’s worth of people’s attention.\n- +1 to all social skill rolls against nobles, and other self-interested groups or people."
+  },
+  {
+    "id": "glorious_arrogance",
+    "name": "Glorious Arrogance",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Volition 3",
+    "description": "- At the start of a scene you can declare how many rolls that grant at least 1 success you will make in a row. Until you’re wrong you have +1 to all rolls. Once you’re wrong you have -2 to all rolls until the end of the scene.\n- Exceeding the number you predicted counts as being wrong. If the scene ends before you hit the number, then that counts as being wrong until the end of the next scene."
+  },
+  {
+    "id": "good_spirits",
+    "name": "Good Spirits",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Medicine 1 and Perform 5",
+    "description": "- You may make Perform checks in place of\n- +1 Medicine checks during short rests."
+  },
+  {
+    "id": "grand_entrance",
+    "name": "Grand Entrance",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "-",
+    "description": "- After you enter a room a short burst of sound, no longer than 3 seconds, emanates from you to announce your arrival. When hiding the sound is not made, but you are compelled to hum it.\n- +1 to Intimidate and Perform rolls."
+  },
+  {
+    "id": "hidden_rest_sites",
+    "name": "Hidden Rest Sites",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Stealth 3",
+    "description": "- When given at least a short rest of time to prep a site and cover your tracks, you can keep any campsite completely hidden from outsiders for a long rest. If you tell someone where you’ll be, then they can find the site. Searches, hostiles, and trackers are guaranteed to miss you.\n- +1 to Stealth rolls.\n- You can breathe underwater for up to 1 hour without needing to surface for air, for 4 hours if you spend 3 Skill Points on this, or 16 hours if you spend 4 Skill Points on this.\n- +1 to Wilderness rolls if you spent 3 or more Skill Points on this development."
+  },
+  {
+    "id": "hunger_for_knowledge",
+    "name": "Hunger For Knowledge",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "History 3",
+    "description": "- You perfectly memorize anything written down that you eat. Scrolls still require special materials and enhanced paper to function.\n- You can delay the effects of any limited use Consumable that you eat for up to a day, and trigger its effect as a free action."
+  },
+  {
+    "id": "in_tune_with_nature",
+    "name": "In Tune With Nature",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Wilderness 3 or Forik language known.",
+    "description": "- You’re able to relay complex messages via bird call either with a whistle, or by giving the message to a bird to relay for you.\n- The target of the message does not need this development. You can compress your message such that three whistles is all you need for a bird to get your message, and relay it in extreme detail. The message can be detailed enough the recipient could easily draw out complex maps or write out a long letter."
+  },
+  {
+    "id": "its_not_real_it_cant_hurt_me",
+    "name": "It’s Not Real It Can’t Hurt Me",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Volition 5",
+    "description": "- Choose a number between 4 and 8. You don’t believe that number exist. When you roll that number on any dice, you have to reroll it until it’s a different number.\n- When that number is rolled on a damage dice against you, treat that dice as having rolled a 0.\n- +1 to Volition rolls."
+  },
+  {
+    "id": "junker",
+    "name": "Junker",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "History or Streetwise 3",
+    "description": "- You can always tell what the least valuable item in a room is.\n- +1 to History or Streetwise rolls."
+  },
+  {
+    "id": "lift_your_arms_please",
+    "name": "Lift Your Arms Please",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "Finesse 3",
+    "description": "- You know everywhere guards look and search for contraband and weapons, and you know how to hide what you’re trying to smuggle through.\n- You can hide any 1 item that takes 3 item space or less on your person so well that the item both no longer takes up carry load, and can’t be found or taken away from you unless you pull it out.\n- +1 to Finesse rolls."
+  },
+  {
+    "id": "light_step",
+    "name": "Light Step",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Stealth 3",
+    "description": "- Your footsteps, even while running, are completely silent on all terrain.\n- +1 to Stealth rolls."
+  },
+  {
+    "id": "lucky_dice",
+    "name": "Lucky Dice",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Streetwise 4",
+    "description": "- When your character is playing games of chance, or needs to roll dice, you the player roll D12s, and may treat all sides not on the dice your character is rolling as the result of your choice.\n- +1 to Streetwise rolls."
+  },
+  {
+    "id": "master_chef",
+    "name": "Master Chef",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Perform 3",
+    "description": "- You are able to cook delicious meals no matter what ingredients you have available. You can find ways to make short supplies stretch to feed more people, and turn unknown ingredients into something safe and edible.\n- Double the amount of people any rations or food you prepare can feed. All food you cook or prep with proper tools grants +1 reroll."
+  },
+  {
+    "id": "move_along",
+    "name": "Move Along",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Streetwise 3",
+    "description": "- When wearing armor in town people and other guards will assume you’re a guard as well. As long as they haven’t asked you a question you don’t have an answer to, you don’t need to make Bluff checks to pretend to be a guard.\n- +1 to Streetwise rolls."
+  },
+  {
+    "id": "never_fear_i_am_here",
+    "name": "Never Fear I am Here",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "Any combat skill at rank 3, or any rank in the Guns skill.",
+    "description": "- In large rooms that can support it (at least 10ft tall or 30ft wide), there’s always a chandelier, rope, or something you can swing from.\n- When entering a building in a non stealthy way, there’s always a window to burst through."
+  },
+  {
+    "id": "night_person",
+    "name": "Night Person",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "Negotiate 5.",
+    "description": "- During the night the price of everything you buy is reduced by 20% if you are able to haggle, or 10% otherwise.\n- +1 to Negotiate rolls."
+  },
+  {
+    "id": "nowhere_kings_blessing",
+    "name": "Nowhere King’s Blessing",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "-",
+    "description": "- Once per adventure cut your max Stamina in half until your next long rest to turn completely invisible for 1 hour, or until the end of the scene. You can brush past and bump into people without revealing yourself. Once you attempt a skill check, damage, or interact with someone they can see through your invisibility.\n- Fighting just isn’t in your nature. You didn’t go out into the world to cause more harm, you went out there to make it a better place.\n- +1 to Medicine and Volition rolls.\n- Lose access to, and all benefits of, all combat skills. You are refunded Skill Points spent on them and set them to rank 0. Gain the abilities Pacifist Cure, Pacifist Heal, and Pacifist Duty of Care.\n- If you spent 7 Skill Points on this you do not lose access to, or benefits of, combat skills.\n### Pacifist Cure Range: 12 • 2 Actions\n- Make a Medicine or Volition skill check and remove up to 1 status effect from anyone in range (Slow, Blind, Prone, Stun, start of turn effects, etc) for each success you rolled +1.\n- If you get 3+ success on the roll the target also gains Vigor on their next turn.\n### Pacifist Heal Range: 12 • 1 Actions\n- Make a Medicine or Volition skill check and heal Stamina equal to your roll to anyone in range\n### Pacifist Duty of Care Range: 12 • 1 Actions • Once per rest.\n- Target gains +XD6 max Stamina until the end of the scene, and heals for the same amount. X is a number of your choice that is 3 or higher. You take damage equal to half the result."
+  },
+  {
+    "id": "personal_space",
+    "name": "Personal Space",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Intimidate 3",
+    "description": "- Once per rest you can force everyone in the scene to step 10ft away from you. Anyone who can’t is Blind until the end of their next turn."
+  },
+  {
+    "id": "photographic_memory",
+    "name": "Photographic Memory",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Volition 3",
+    "description": "- You have a photographic memory and can call on it to draw and recreate accurate renderings of anything you’ve seen down to the fine details.\n- +1 to Volition rolls."
+  },
+  {
+    "id": "polymorph",
+    "name": "Polymorph",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "Wilderness 5",
+    "description": "- You can transform into any wild animal your size or smaller that you have seen. While transformed you have the shape and size of the animal, but not any of its experience.\n- You can stay transformed for up to an hour at a time, and need a short or long rest to recover. If relaxing or not doing anything strenuous then you can stay transformed indefinitely.\n- If your Stamina is reduced to half or less, you fall out of transformation and gain 2 Stun (unable to move for 10 seconds out of combat).\n- You have all abilities and natural talents of the animal you transform into except flight.\n- If the animal can fly then you can glide, but not gain altitude. If you’re level 8 or higher, then you have enough practice and experience to fly. You can fly at up to half your Speed."
+  },
+  {
+    "id": "property_development",
+    "name": "Property Development",
+    "category": "Talents & Tricks",
+    "cost": 4,
+    "requires": "Streetwise 3",
+    "description": "- You own, or have access to, a building, farm, or other piece of land or property. You can design and decide on its shape and size.\n- If sold the property is worth 1,000 silver per level you have had this development.\n- Choose two effects below for your property to have. You can take the same effect twice. Every time you level up you can pay (250s x Your Level) to expand or improve the property increasing the effect, or adding a new one. You can also work with your GM to gain an effect not listed here.\n### Income: Gain 2D12 x 10 silver once per level, per time you take this effect.\n### Restful: You and allies who long rest here gain +1D6 max Stamina until the end of the day, per time you take this effect.\n### Storage: Gathering supplies here grants you +1 to 2 Action skills of your choice until the end of the day, per time you take this effect.\n### Research: Grants +3 to a Knowledge skill of your choice when you make those rolls here, per time you take this effect.\n### Protection: +1 Armor when you fight here, and this building gains +30 Stamina and +1 Armor, per time you take this effect.\n### Armory: +1 to hit and +1D6 to damage with all attacks when you fight here, and this building gains a defensive weapon with a range of 60 feet that deals 3D8 damage.\n### Welcoming: +1 to all social skill checks when performed here, per time you take this effect.\n### Farms: Gathering supplies here grants 1 filling ration that last for up to a week, and rations grant +1 rerolls until the end of the day, per time you take this effect.\n### Markets: Every time you sell things worth at least 50 silver here also gain +1D6 Silver per item you sold, per time you take this effect. Items sell for half their listed cost by default.\n- Taking this protects your property. It can’t be destroyed or seriously harmed without you having a chance to save or protect it."
+  },
+  {
+    "id": "quirky",
+    "name": "Quirky",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "-",
+    "description": "- Choose a skill group. Treat rolls of 11 or 12 for skill checks in that group as a result of 1, and treat rolls of 1 or 2 as a result of 12."
+  },
+  {
+    "id": "slides_right_off",
+    "name": "Slides Right Off",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Volition 3",
+    "description": "- Your clothes are always clean and dry. If they ever get dirty or wet, they dry off once you pat yourself down or brush dust off yourself."
+  },
+  {
+    "id": "star_player",
+    "name": "Star Player",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "-",
+    "description": "- Choose a sport, you become extremely competent at it. For any rolls related to the sport use your highest bonus among all your skills.\n- If you have a perform skill for the sport, you may instead use double that Perform skill bonus."
+  },
+  {
+    "id": "stingy_bastard",
+    "name": "Stingy Bastard",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "-",
+    "description": "- Reduce the price of everything you buy by 20%\n- -2 to all combat and social skill checks."
+  },
+  {
+    "id": "temper_temper",
+    "name": "Temper Temper",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Perception 3",
+    "description": "- After talking with someone for a few minutes you know the one phrase or action you can take that will make them lose their composure, and do something stupid. Works only once per person.\n- +1 to Perception rolls."
+  },
+  {
+    "id": "the_best_show_in_town",
+    "name": "The Best Show In Town",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Perform 5",
+    "description": "- Double the coin earned by your performances, and Perform checks to earn coin."
+  },
+  {
+    "id": "the_nest_egg",
+    "name": "The Nest Egg",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "-",
+    "description": "- You have a hidden savings, buried treasure, or secret stash. It’s worth Your Level x 1,000 silver when you take this development. It grows by 2,000 silver each time you level up.\n- You can cash it out for its direct silver value, or trade it away to buy one thing worth up to X times its total value where X is the (number of levels you have had this development / 2).\n- Nest Egg can only be cashed out or traded once"
+  },
+  {
+    "id": "the_wilds_are_calling",
+    "name": "The Wilds are Calling",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Wilderness 5",
+    "description": "- You can send and leave messages inside trees or any plants. You need to spend 5 minutes to attune to the tree or natural object.\n- Once attuned you can leave a message in the tree causing the tree to pulse, and giving the message to the next person to touch it. Messages you leave in a tree will repeat exactly what you said with your voice. Attuned trees can also be used as phones (leaves and branches rustle in place of ringer). Phone trees have perfect audio quality.\n- +1 to Wilderness rolls."
+  },
+  {
+    "id": "threatened_by_wealth",
+    "name": "Threatened by Wealth",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Negotiate 3",
+    "description": "- If you have more coin on your person than the person you’re talking to has access to, gain a +1 to Intimidate rolls against them."
+  },
+  {
+    "id": "three_knocks_then_whistle",
+    "name": "Three Knocks Then Whistle",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Streetwise 3",
+    "description": "- After spending at least 3 days in town you learn all its secret handshakes, knocks, smuggler, passphrases, private clubs, and scavenger groups.\n- +1 to Streetwise rolls."
+  },
+  {
+    "id": "trained_bond",
+    "name": "Trained Bond",
+    "category": "Talents & Tricks",
+    "cost": 3,
+    "requires": "Ride 3",
+    "description": "- You form a deep bond with your mount. No matter the distance between you, time it takes, or worlds separated you are, if you call for your mount it will come find you.\n- It takes your mount a maximum of 10 days to find you, traveling the stars if it needed. Most of the time it will only take it a day.\n- +1 to Ride rolls."
+  },
+  {
+    "id": "well_actually",
+    "name": "Well Actually…",
+    "category": "Talents & Tricks",
+    "cost": 2,
+    "requires": "Any knowledge skill at rank 5",
+    "description": "- Once per level you can change any skill check into a knowledge skill check of your choice until the end of the scene for everyone in the scene."
+  }
+]
