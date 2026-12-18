@@ -21,12 +21,11 @@ body:
     attributes:
       label: Related Area
       options:
-        - Pilot Management
+        - Character Builder
+        - Character Sheet
         - Compendium
-        - Encounter Builder
-        - NPC Builder
-        - Active Mode / Combat
-        - Content Packs
+        - Dice Roller
+        - Import / Export
         - UI / UX
         - Other
     validations:

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "boat",
+    "name": "Boat",
+    "size": "Giant (2 by 4)",
+    "carry": 15,
+    "speed": 15,
+    "loyalty": "+50",
+    "properties": "Deckhand, Sea, Vehicle",
+    "cost": 10000
+  },
+  {
+    "id": "elk",
+    "name": "Elk",
+    "size": "Large (1 by 2)",
+    "carry": 5,
+    "speed": 10,
+    "loyalty": "+3",
+    "properties": "Elven Training",
+    "cost": 1000
+  },
+  {
+    "id": "feral_tree_beast",
+    "name": "Feral Tree Beast",
+    "size": "Large (2 by 2)",
+    "carry": 10,
+    "speed": 12,
+    "loyalty": "+12",
+    "properties": "Elven Training",
+    "cost": 8500
+  },
+  {
+    "id": "fey_owl",
+    "name": "Fey Owl",
+    "size": "Giant (3 by 3)",
+    "carry": 10,
+    "speed": 7,
+    "loyalty": "+3",
+    "properties": "Flying",
+    "cost": 6375
+  },
+  {
+    "id": "horse",
+    "name": "Horse",
+    "size": "Large (1 by 2)",
+    "carry": 5,
+    "speed": 8,
+    "loyalty": "+6",
+    "properties": "",
+    "cost": 750
+  },
+  {
+    "id": "hovercycle",
+    "name": "Hovercycle",
+    "size": "Large (1 by 2)",
+    "carry": 5,
+    "speed": 8,
+    "loyalty": "+5",
+    "properties": "Tech",
+    "cost": 5000
+  },
+  {
+    "id": "light_tank",
+    "name": "Light Tank",
+    "size": "Monstrous (3 by 5)",
+    "carry": 25,
+    "speed": 10,
+    "loyalty": "+50",
+    "properties": "Armor, Crew 2, Tech, Treads",
+    "cost": 60000
+  },
+  {
+    "id": "moa",
+    "name": "Moa",
+    "size": "Large (1 by 2)",
+    "carry": 5,
+    "speed": 8,
+    "loyalty": "+4",
+    "properties": "",
+    "cost": 1000
+  },
+  {
+    "id": "motorcycle",
+    "name": "Motorcycle",
+    "size": "Large (1 by 2)",
+    "carry": 5,
+    "speed": 8,
+    "loyalty": "+10",
+    "properties": "Vehicle",
+    "cost": 1500
+  },
+  {
+    "id": "ram",
+    "name": "Ram",
+    "size": "Large (1 by 2)",
+    "carry": 5,
+    "speed": 6,
+    "loyalty": "+12",
+    "properties": "Charge",
+    "cost": 825
+  },
+  {
+    "id": "trader_golem",
+    "name": "Trader Golem",
+    "size": "Large (2 by 2)",
+    "carry": 20,
+    "speed": 10,
+    "loyalty": "+15",
+    "properties": "",
+    "cost": 5250
+  },
+  {
+    "id": "war_golem",
+    "name": "War Golem",
+    "size": "Large (2 by 2)",
+    "carry": 10,
+    "speed": 8,
+    "loyalty": "+15",
+    "properties": "Charge",
+    "cost": 5000
+  }
+]
