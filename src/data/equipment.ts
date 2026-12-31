@@ -1,6 +1,16 @@
-import type { Ammo, ArmorItem, Gun, MeleeWeapon, Property, RangedWeapon, ShieldItem } from './types'
+import type {
+  Ammo,
+  ArmorItem,
+  Gun,
+  Masterwork,
+  MeleeWeapon,
+  Property,
+  RangedWeapon,
+  ShieldItem,
+  SpecialAmmo,
+} from './types'
 
-// Inversion RPG Beta 3, Chapter 3: Equipment (pp. 108-137).
+// Inversion RPG Beta 4.2, Chapter 3: Equipment (pp. 156-181).
 
 const id = (name: string) =>
   name
@@ -9,333 +19,98 @@ const id = (name: string) =>
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_|_$/g, '')
 
-export const ARMOR: ArmorItem[] = [
-  {
-    id: 'unarmored',
-    name: 'Unarmored',
-    type: 'N/A',
-    dodge: 3,
-    armor: 0,
-    speed: 0,
-    property: 'Use when wearing clothes / no armor',
-    cost: null,
-  },
-  {
-    id: 'merchant',
-    name: 'Merchant',
-    type: 'Cloth',
-    dodge: 4,
-    armor: 1,
-    speed: 1,
-    property: '',
-    cost: 250,
-  },
-  {
-    id: 'pathfinder',
-    name: 'Pathfinder',
-    type: 'Cloth',
-    dodge: 4,
-    armor: 3,
-    speed: 0,
-    property: 'Vulnerable Electric and Fire',
-    cost: 250,
-  },
-  {
-    id: 'winter',
-    name: 'Winter',
-    type: 'Cloth',
-    dodge: 3,
-    armor: 2,
-    speed: -1,
-    property: 'Resist Cold',
-    cost: 250,
-  },
-  {
-    id: 'beast',
-    name: 'Beast',
-    type: 'Light',
-    dodge: 4,
-    armor: 2,
-    speed: 2,
-    property: 'Hunter',
-    cost: 310,
-  },
-  {
-    id: 'elven',
-    name: 'Elven',
-    type: 'Light',
-    dodge: 6,
-    armor: 0,
-    speed: 2,
-    property: '',
-    cost: 850,
-  },
-  {
-    id: 'leather',
-    name: 'Leather',
-    type: 'Light',
-    dodge: 5,
-    armor: 2,
-    speed: 2,
-    property: '',
-    cost: 280,
-  },
-  {
-    id: 'armored_coat',
-    name: 'Armored Coat',
-    type: 'Medium',
-    dodge: 5,
-    armor: 3,
-    speed: 0,
-    property: '+10 max Stamina',
-    cost: 450,
-    stamina: 10,
-  },
-  {
-    id: 'chain',
-    name: 'Chain',
-    type: 'Medium',
-    dodge: 3,
-    armor: 4,
-    speed: 0,
-    property: '+12 max Stamina',
-    cost: 525,
-    stamina: 12,
-  },
-  {
-    id: 'deep_forest',
-    name: 'Deep Forest',
-    type: 'Medium',
-    dodge: 4,
-    armor: 3,
-    speed: 0,
-    property: 'Forest Thorns',
-    cost: 600,
-  },
-  {
-    id: 'royal_guard',
-    name: 'Royal Guard',
-    type: 'Heavy',
-    dodge: 5,
-    armor: 5,
-    speed: -1,
-    property: '',
-    cost: 850,
-  },
-  {
-    id: 'reinforced_scale',
-    name: 'Reinforced Scale',
-    type: 'Heavy',
-    dodge: 4,
-    armor: 6,
-    speed: -2,
-    property: '',
-    cost: 1000,
-  },
-  {
-    id: 'tank_plating',
-    name: 'Tank Plating',
-    type: 'Heavy',
-    dodge: 3,
-    armor: 7,
-    speed: -2,
-    property: '',
-    cost: 1500,
-  },
+/** Speed values in the tables are feet; '' or '-' means no change. */
+const ft = (v: string) => (v === '-' || v === '' ? 0 : parseInt(v.replace(/\s*ft$/, ''), 10))
+
+export const ARMOR_RULES = [
+  'Armor and Shields passively increase your Stamina and Armor, and may increase or decrease your Speed.',
+  'You must wear armor to benefit from it and can only wear one set of armor at a time.',
+  'Shields must be on hand to benefit from them.',
+  'The Clothes / Unarmored entry is for when you aren’t wearing any armor.',
+  '“-1 Dice” removes one die from your Stamina pool.',
 ]
 
+type ArmorRow = [string, ArmorItem['type'], string, number, string, string, number | null]
+const armor = (rows: ArmorRow[]): ArmorItem[] =>
+  rows.map(([name, type, stamina, arm, speed, property, cost]) => ({
+    id: name === 'Clothes or Unarmored' ? 'unarmored' : id(name),
+    name,
+    type,
+    stamina,
+    armor: arm,
+    speed: ft(speed),
+    property,
+    cost,
+  }))
+
+export const ARMOR: ArmorItem[] = armor([
+  ['Clothes or Unarmored', 'Cloth', '3D10', 0, '-', 'When wearing clothes or no armor.', null],
+  ['Gladiator', 'Cloth', '3D12', 1, '-5 ft', '', 400],
+  ['Merchant', 'Cloth', '5D8', 0, '+5 ft', '', 175],
+  ['Spellcaster', 'Cloth', '3D8', 0, '-', 'Magic Cloth', 120],
+  ['Armored Coat', 'Light', '4D6', 3, '-', '', 230],
+  ['Beast', 'Light', '5D6', 2, '+10 ft', 'Bite Back', 200],
+  ['Elven', 'Light', '7D6', 1, '+10 ft', '', 350],
+  ['Leather', 'Light', '4D6', 2, '+10 ft', 'Hunter', 215],
+  ['Deep Forest', 'Heavy', '4D6', 3, '-', 'Forest Thorns', 525],
+  ['Royal Guard', 'Heavy', '6D6', 3, '-10 ft', '', 400],
+  ['Scale', 'Heavy', '5D6', 2, '-', 'Fortify 2', 300],
+  ['Tank Plating', 'Heavy', '', 4, '-10 ft', 'Tank Armor', 600],
+])
+
+type ShieldRow = [string, ShieldItem['type'], string, number, string, string, number]
+const shields = (rows: ShieldRow[]): ShieldItem[] =>
+  rows.map(([name, type, stamina, arm, speed, property, cost]) => ({
+    id: id(name),
+    name,
+    type,
+    stamina,
+    armor: arm,
+    speed: ft(speed),
+    property,
+    cost,
+  }))
+
+export const SHIELDS: ShieldItem[] = shields([
+  ['Buckler', 'Light', '1D6', 0, '-', 'Fortify 1', 30],
+  ['Elven', 'Light', '2D6', 0, '-', '', 40],
+  ['Light', 'Light', '', 0, '-', 'Fortify 2', 30],
+  ['Fractal', 'Light', '', 0, '-5 ft', 'Reinforced 4', 61],
+  ['Gnome', 'Light', '-1 Dice', 0, '-5 ft', 'Mage 2', 80],
+  ['Spiked', 'Light', '-1 Dice', 0, '-', 'Weapon 2', 45],
+  ['Adventurer', 'Heavy', '2D6', 0, '-5 ft', 'Fortify 2', 175],
+  ['Aegis', 'Heavy', '', 0, '-', 'Protection', 220],
+  ['Ancient Glass', 'Heavy', '2D6', 0, '-5 ft', 'Reinforced 3', 241],
+  ['Colossus', 'Heavy', '', 0, '-', 'Fortify 2, Weapon 4', 185],
+  ['Gladiator', 'Heavy', '1D12', 0, '-', 'Shield Dodge', 425],
+  ['Tower', 'Heavy', '-1 Dice', 1, '-', 'Fortify 2', 265],
+  ['Vendren', 'Heavy', '', 0, '-5 ft', 'Fortify 2, Mage 4', 185],
+  ['Zephyr', 'Heavy', '3D6', -2, '+5 ft', 'Shield Dodge', 315],
+])
+
+/** Armor & Shield Properties (p. 158). */
 export const ARMOR_PROPERTIES: Property[] = [
-  { name: 'Forest Thorns', text: 'When you Brace Armor or Dodge deal 1D6 Poison to the attacker.' },
   {
-    name: 'Hunter',
-    text: 'Gain +1 to skill checks for 3 skills of your choice, or +2 for 1 skill, from: Acrobatics, Brawn, Medicine, Perception, Ride, Stealth, Volition. You may change your chosen skills during any rest.',
+    name: 'Bite Back',
+    text: 'When you Dodge you can set one of your spent Stamina dice aside, and add it to your next damage roll before you reduce it by 1 step and return it to your Stamina pool.',
   },
-]
-
-/** Minimum Defense rank needed to use each armor/shield type. */
-export const ARMOR_DEFENSE_RANK: Record<string, number> = {
-  'N/A': 0,
-  Cloth: 0,
-  Light: 1,
-  Medium: 3,
-  Heavy: 5,
-}
-export const SHIELD_DEFENSE_RANK: Record<string, number> = { Light: 2, Heavy: 4 }
-
-export const MASTERWORK_RULES =
-  'Masterwork armor is crafted from special materials (Abyssal Beast, Abyssal Plating, Deep Forest Bark, Devotion Metal, Dragon Scale, Dwarven Legacy, Empire Cloth, Fey Silk, Phoenix Ashes, Rune Infused, Spider Metal, Star Melded) for +10,000s to +20,000s. Each armor can be made of 1 material. See the rulebook (pp. 114-115) for each material’s effect.'
-
-export const SHIELDS: ShieldItem[] = [
-  {
-    id: 'buckler',
-    name: 'Buckler',
-    type: 'Light',
-    dodge: 1,
-    armor: 1,
-    speed: 0,
-    property: '',
-    cost: 110,
-  },
-  {
-    id: 'elven_shield',
-    name: 'Elven',
-    type: 'Light',
-    dodge: 2,
-    armor: 0,
-    speed: 0,
-    property: '',
-    cost: 110,
-  },
-  {
-    id: 'light_shield',
-    name: 'Light',
-    type: 'Light',
-    dodge: 0,
-    armor: 2,
-    speed: 0,
-    property: '',
-    cost: 125,
-  },
-  {
-    id: 'fractal',
-    name: 'Fractal',
-    type: 'Light',
-    dodge: 0,
-    armor: 0,
-    speed: -1,
-    property: 'Reinforced 3',
-    cost: 140,
-  },
-  {
-    id: 'spiked',
-    name: 'Spiked',
-    type: 'Light',
-    dodge: -1,
-    armor: 1,
-    speed: 0,
-    property: 'Weapon 3',
-    cost: 125,
-  },
-  {
-    id: 'vendren',
-    name: 'Vendren',
-    type: 'Light',
-    dodge: -1,
-    armor: 0,
-    speed: -1,
-    property: 'Mage 3',
-    cost: 270,
-  },
-  {
-    id: 'aegis',
-    name: 'Aegis',
-    type: 'Heavy',
-    dodge: 0,
-    armor: 0,
-    speed: -1,
-    property: 'Protection',
-    cost: 600,
-  },
-  {
-    id: 'ancient_glass',
-    name: 'Ancient Glass',
-    type: 'Heavy',
-    dodge: 2,
-    armor: 0,
-    speed: 0,
-    property: 'Reflect 6',
-    cost: 500,
-  },
-  {
-    id: 'colossus_shield',
-    name: 'Colossus',
-    type: 'Heavy',
-    dodge: 0,
-    armor: 2,
-    speed: 0,
-    property: 'Crushing Grip, Weapon 5',
-    cost: 225,
-  },
-  {
-    id: 'gladiator_shield',
-    name: 'Gladiator',
-    type: 'Heavy',
-    dodge: 1,
-    armor: 1,
-    speed: 0,
-    property: 'Fortify 2, Reflect 2, Shield Dodge',
-    cost: 335,
-  },
-  {
-    id: 'gnome_shield',
-    name: 'Gnome',
-    type: 'Heavy',
-    dodge: 0,
-    armor: 1,
-    speed: -1,
-    property: 'Mage 6',
-    cost: 500,
-  },
-  {
-    id: 'heavy_shield',
-    name: 'Heavy',
-    type: 'Heavy',
-    dodge: 0,
-    armor: 2,
-    speed: 0,
-    property: 'Defend, Fortify 2',
-    cost: 375,
-  },
-  {
-    id: 'tower',
-    name: 'Tower',
-    type: 'Heavy',
-    dodge: -3,
-    armor: 3,
-    speed: -2,
-    property: 'Tower Formation',
-    cost: 750,
-  },
-  {
-    id: 'zephyr',
-    name: 'Zephyr',
-    type: 'Heavy',
-    dodge: 3,
-    armor: -3,
-    speed: 1,
-    property: 'Negative Armor, Shield Dodge',
-    cost: 750,
-  },
-]
-
-export const SHIELD_PROPERTIES: Property[] = [
-  {
-    name: 'Crushing Grip',
-    text: 'Add this shield’s Armor bonus as Crushing damage to your attacks.',
-  },
-  {
-    name: 'Defend',
-    text: 'When an adjacent ally is attacked, you may Brace Armor to take the attack instead.',
-  },
+  { name: 'Forest Thorns', text: 'When you Brace Armor or Dodge deal 2D8 Poison to the attacker.' },
   {
     name: 'Fortify X',
     text: 'Your first X Brace Armor actions in a scene do not reduce your Armor.',
   },
   {
-    name: 'Mage X',
-    text: 'When you are hit by an attack, and anytime you Brace Armor, restore XD4 MP.',
+    name: 'Hunter',
+    text: 'While wearing this armor gain +1 to 2 action skills of your choice. You may change this choice with the Tinker With rest action.',
   },
+  { name: 'Mage X', text: 'When you Brace Armor or Dodge restore XD4 MP.' },
   {
-    name: 'Negative Armor',
-    text: 'While using this shield you can have Negative Armor values. Negative Armor adds 3x its value to all damage taken.',
+    name: 'Magic Cloth',
+    text: 'When you spend MP to deal damage gain Resistance to the damage types you dealt until the end of your next turn.',
   },
   {
     name: 'Protection',
-    text: 'After damage for an attack or ability is rolled, you may destroy this shield to make yourself and all allies in the scene immune to the attack.',
-  },
-  {
-    name: 'Reflect X',
-    text: 'When you Brace Armor deal X damage to the attacker and all enemies adjacent to the attacker.',
+    text: 'After damage for an attack or ability is rolled, you may destroy this shield to make yourself and all allies in the scene immune to the attack and its effects.',
   },
   {
     name: 'Reinforced X',
@@ -343,17 +118,144 @@ export const SHIELD_PROPERTIES: Property[] = [
   },
   {
     name: 'Shield Dodge',
-    text: 'When you spend Dodge to avoid an attack, you can immediately move 3 spaces. This movement does not trigger Swift Attacks.',
+    text: 'When you Dodge, you can immediately move 15 feet (3 spaces). This movement does not trigger Swift Attacks.',
   },
   {
-    name: 'Tower Formation',
-    text: 'All adjacent allies gain +1 Armor. Double the bonus for any allies using shields.',
+    name: 'Tank Armor',
+    text: 'When you Brace Armor it also applies to every damage roll made against you until the start of your next turn.',
   },
   {
     name: 'Weapon X',
     text: 'When you Critical Hit with a melee attack, add +XD4 Slashing damage.',
   },
 ]
+/** Kept for older imports: shields share the armor property list in Beta 4.2. */
+export const SHIELD_PROPERTIES = ARMOR_PROPERTIES
+
+/** Minimum Defense rank needed to use each armor/shield type (p. 81). */
+export const ARMOR_DEFENSE_RANK: Record<string, number> = {
+  'N/A': 0,
+  Cloth: 0,
+  Light: 1,
+  Heavy: 4,
+}
+export const SHIELD_DEFENSE_RANK: Record<string, number> = { Light: 2, Heavy: 3 }
+
+export const MASTERWORK_RULES = [
+  'Any armor or shield can have any masterwork applied to it, but only 1. Masterworks require specific special materials, and a skilled armorer or smith four weeks.',
+  'The cost covers a skilled crafter who has the material, and is in addition to the base cost if buying a new item. If you have the special material, cut the price in half. The material is used up.',
+  'Player crafted: with a relevant Perform skill and the material, pay one fourth the cost for supplies and reach 24 successes before six weeks pass (checks twice a week, once per long rest). A failed attempt costs 1,000s in supplies to retry.',
+]
+
+type MasterworkRow = [string, string, string, number]
+export const MASTERWORKS: Masterwork[] = (
+  [
+    ['Abyss Hunter', 'Abyss Animal', 'Abyss Stalker', 16000],
+    ['Abyss Plated', 'Abyss Ship Armor', '+1 Armor, Old World Enchanted', 20000],
+    ['Blessing Fused', 'Devotion Metal', 'Light of Justice', 20000],
+    ['Dragon', 'Dragon Scales', '+2 Armor, Dragon', 40000],
+    ['Empire Woven', 'Ancient Empire Cloth', '+10 ft Speed, Old World Tailored', 16000],
+    ['Fey Soaked', 'Fey Infused Silk', 'Arcane Armor', 16000],
+    ['Myth Forged', 'Mythic Steel', '+1D6 Stamina, Legacy', 16000],
+    ['Phoenix', 'Phoenix Ashes', 'Rebirth Fire', 40000],
+    ['Rune Infused', 'Rune Leather', 'Rune Infusion', 20000],
+    ['Spider Metal', 'Spider Metal', '+2D6 Stamina, +2 Armor', 16000],
+    ['Star Melded', 'Pure Star Iron', 'Starlight', 25000],
+    ['Weather Treated', '-', 'Weather Protection', 6000],
+  ] as MasterworkRow[]
+).map(([name, material, effect, cost]) => ({ id: id(name), name, material, effect, cost }))
+
+export const MASTERWORK_PROPERTIES: Property[] = [
+  {
+    name: 'Abyss Stalker',
+    text: 'You can choose to occupy 0 spaces in combat, and can occupy the same spaces as others. At the end of your turn deal Chaos damage equal to your current Stamina to enemies who occupy the same space as you.',
+  },
+  {
+    name: 'Arcane Armor',
+    text: 'When a combat scene starts increase your max MP by 10x your Armor, then reduce your Armor to 0. At the start of your turn, if you’re at or below half your max MP, restore 10 MP. Half of all damage you take reduces your MP instead of your Resolve.',
+  },
+  {
+    name: 'Dragon',
+    text: 'Combat skill checks against you require a result 2 higher per success (e.g. 1 success per 7 rolled instead of 5).',
+  },
+  {
+    name: 'Legacy',
+    text: 'Gain the ancestry ability of the person whose legend this is made from, then double its uses per rest. If you have the ability already, instead triple the per rest uses of all your ancestry abilities.',
+  },
+  {
+    name: 'Light of Justice',
+    text: 'When you Brace Armor heal yourself or an ally in the scene 2D6 Resolve.',
+  },
+  {
+    name: 'Old World Enchanted',
+    text: 'Once per rest the first time you hit 0 Armor it resets to full.',
+  },
+  {
+    name: 'Old World Tailored',
+    text: 'You gain the benefits of Brace Armor against Critical Hits without having to pay the Armor cost.',
+  },
+  {
+    name: 'Rebirth Fire',
+    text: 'Once per rest the first time you hit 0 Resolve you heal to full.',
+  },
+  {
+    name: 'Rune Infusion',
+    text: 'When you Brace Armor restore 3D6 MP to yourself or an ally in the scene, or deal 2D8 Arcane to the attacker.',
+  },
+  {
+    name: 'Starlight',
+    text: 'When you Dodge or Brace Armor the attacker also spends the same amount of Stamina dice or Armor, gaining negative Stamina or Armor if necessary.',
+  },
+  {
+    name: 'Weather Protection',
+    text: 'Does not work on shields. Counts as being protected from weather: immune to the effects of intense weather, and Resist damage from elemental and dragon weather effects.',
+  },
+]
+
+export const MASTERWORK_MATERIALS: Property[] = [
+  {
+    name: 'Abyss Animal',
+    text: 'Hides, skins, and bodies from animals who live and hunt in the Abyss.',
+  },
+  {
+    name: 'Abyss Ship Armor',
+    text: 'Pulled off of the old world war hoards and ships floating in the Abyss.',
+  },
+  {
+    name: 'Ancient Empire Cloth',
+    text: 'Cloth made in the ancient empire found in old world city ruins.',
+  },
+  {
+    name: 'Devotion Metal',
+    text: 'A glowing metal from before the old world, said to be gifted to crusaders by gods and demons. Found in the deep dark below the oldest ruins.',
+  },
+  {
+    name: 'Dragon Scales',
+    text: 'Scales from the body of a dragon. Ageless and nearly indestructible.',
+  },
+  {
+    name: 'Fey Infused Silk',
+    text: 'Silks and cloths woven from fonts of pure magic found in the Fey.',
+  },
+  {
+    name: 'Mythic Steel',
+    text: 'Metals and materials recovered from the gear of legendary heroes and the final resting place of mythic people.',
+  },
+  {
+    name: 'Phoenix Ashes',
+    text: 'The ashes released by a phoenix in a grand burst when it is reborn.',
+  },
+  {
+    name: 'Pure Star Iron',
+    text: 'Used in the construction of the ancient empire’s most powerful tech.',
+  },
+  {
+    name: 'Spider Metal',
+    text: 'A durable and light material made by the mutated cyborg spiders which build their nests in old world ruins.',
+  },
+]
+
+// ---------------------------------------------------------------- Melee
 
 type MeleeRow = [string, string, string, string, string, number | null]
 const melee = (tier: MeleeWeapon['tier'], rows: MeleeRow[]): MeleeWeapon[] =>
@@ -370,52 +272,53 @@ const melee = (tier: MeleeWeapon['tier'], rows: MeleeRow[]): MeleeWeapon[] =>
 
 export const MELEE_WEAPONS: MeleeWeapon[] = [
   ...melee('Basic', [
+    ['Fist / No Weapon', 'Unarmed', '+0 Crushing', '-', 'Use when not using a weapon.', null],
     [
-      'Fist / No Weapon',
-      'Unarmed',
-      '+0 Crushing',
-      '+Special',
-      'Use when not using a weapon.',
+      'Improvised Weapon',
+      'Improvised Weapon',
+      'Offense + Volition',
+      '-',
+      'Use when using something as an improvised weapon.',
       null,
     ],
-    ['Axe', 'Axe', '+1 Slashing', '+1D8', '', 140],
-    ['Club', 'Stave', '+3 Crushing', '+2', 'Two-Hand', 15],
-    ['Dagger', 'Dagger', '+1 Piercing', '+2D4', 'Flair', 115],
-    ['Hammer', 'Hammer', '+1 Crushing', '+1D8', '', 130],
-    ['Iron Fist', 'Unarmed', '+1 Crushing', '+Special', 'Off-Hand', 115],
-    ['Short Spear', 'Spear', '+1 Piercing', '+1D6', 'Throw 5', 150],
-    ['Short Sword', 'Sword', '+1 Slashing', '+1D8', '', 175],
+    ['Axe', 'Axe', '+1 Slashing', '+1D8', '', 40],
+    ['Club', 'Stave', '+3 Crushing', '+2', 'Two-Hand', 2],
+    ['Dagger', 'Dagger', '+1 Piercing', '+2D4', '', 25],
+    ['Hammer', 'Hammer', '+1 Crushing', '+1D8', '', 35],
+    ['Iron Fist', 'Unarmed', '+1 Crushing', '+Special', 'Off-Hand', 20],
+    ['Short Spear', 'Spear', '+1 Piercing', '+1D6', 'Throw 5', 30],
+    ['Shortsword', 'Sword', '+1 Slashing', '+1D8', '', 40],
   ]),
   ...melee('Skilled', [
-    ['Brute’s Knife', 'Dagger', '+2 Slashing', '+3D4', '', 350],
-    ['Chain Whip', 'Whip', '+1 Crushing', '+2D6', 'Reach', 300],
-    ['Dirk', 'Dagger', '+0 Piercing', '+6D4', 'Off-Hand', 325],
-    ['Gladiator’s Spear', 'Spear', '+1 Piercing', '+1D8', 'Reach, Tactics, Throw 5, Two-Hand', 375],
-    ['Gladiator’s Whip', 'Whip', '+1 Slashing', '+1D8', 'Reach, Tactics', 375],
-    ['Great Axe', 'Axe', '+3 Slashing', '+2D12', 'Two-Hand', 400],
-    ['Great Sword', 'Sword', '+2 Slashing', '+2D6', 'Honed, Two-Hand', 400],
-    ['Hunting Spear', 'Spear', '+1 Piercing', '+2D8', 'Reach, Throw 20, Two-Hand', 250],
-    ['Long Staff', 'Stave', '+0 Crushing', '+1D8', 'Parry, Reach, Two-Hand', 315],
-    ['Long Sword', 'Sword', '+2 Slashing', '+1D10', 'Versatile', 350],
-    ['Morning Star', 'Hammer', '+1 Slashing', '+1D12', 'Brute Force 2', 335],
-    ['Rapier', 'Sword', '+0 Piercing', '+0', 'Flair, Parry', 400],
-    ['Spiked Glove', 'Unarmed', '+2 Piercing', '+Special', 'Off-Hand', 275],
-    ['Spiked Club', 'Stave', '+6 Piercing', '+6', 'Two-Hand', 200],
-    ['Throwing Axe', 'Axe', '+1 Slashing', '+2D6', 'Throw 12', 250],
-    ['War Hammer', 'Hammer', '+2 Crushing', '+2D8', 'Pounding, Two-Hand', 400],
+    ['Armed Chain', 'Whip', '+1 Crushing', '+2D6', 'Reach', 90],
+    ['Brute’s Knife', 'Dagger', '+2 Slashing', '+3D4', '', 115],
+    ['Dirk', 'Dagger', '+0 Piercing', '+6D4', 'Off-Hand', 100],
+    ['Gladiator’s Spear', 'Spear', '+0 Piercing', '+1D12', 'Reach, Tactics, Two-Hand', 130],
+    ['Gladiator’s Whip', 'Whip', '+0 Slashing', '+1D12', 'Reach, Tactics', 130],
+    ['Greataxe', 'Axe', '+3 Slashing', '+2D12', 'Two-Hand', 130],
+    ['Greatsword', 'Sword', '+2 Slashing', '+2D6', 'Honed, Two-Hand', 130],
+    ['Hunting Spear', 'Spear', '+1 Piercing', '+2D8', 'Reach, Throw 20, Two-Hand', 75],
+    ['Long Staff', 'Stave', '+0 Crushing', '+1D8', 'Parry, Reach, Two-Hand', 90],
+    ['Longsword', 'Sword', '+2 Slashing', '+1D10', 'Versatile', 115],
+    ['Morningstar', 'Hammer', '+1 Piercing', '+1D12', 'Brute Force 2', 175],
+    ['Rapier', 'Sword', '+0 Piercing', '+0', 'Flair, Parry', 150],
+    ['Spiked Club', 'Stave', '+6 Piercing', '+6', 'Two-Hand', 120],
+    ['Spiked Glove', 'Unarmed', '+2 Piercing', '+Special', 'Off-Hand', 80],
+    ['Throwing Axe', 'Axe', '+1 Slashing', '+2D6', 'Throw 12', 75],
+    ['Warhammer', 'Hammer', '+2 Crushing', '+2D8', 'Pounding, Two-Hand', 130],
   ]),
   ...melee('Expert', [
-    ['Assassin’s Blade', 'Dagger', '+0 Piercing', '+6D6', 'Honed, Off-Hand', 1500],
-    ['Dwarven Sword', 'Axe', '+3 Slashing', '+2D12', 'Brute Force 3', 1500],
+    ['Abyss Born Fist', 'Hammer', '+4 Crushing', '+3D8', 'Impact, Pounding, Two-Hand', 1000],
+    ['Assassin’s Blade', 'Dagger', '+0 Piercing', '+6D6', 'Honed, Off-Hand', 1350],
+    ['Dwarven Sword', 'Axe', '+3 Slashing', '+2D12', 'Brute Force 3', 1750],
     ['Elemental Chain', 'Whip', '+2 Crushing', '+2D10', 'Elemental Infusion', 1750],
-    ['Exalted Cleaver', 'Axe', '+2 Slashing', '+4D10', 'Purpose, Two-Hand', 2000],
-    ['Colossus Dagger', 'Sword', '+3 Crushing', '+2D12', 'Dense, Versatile', 2500],
-    ['Colossus Fist', 'Hammer', '+4 Crushing', '+3D8', 'Impact, Pounding, Two-Hand', 3000],
-    ['Gore Bringer', 'Unarmed', '+3 Slashing', '+Special', 'Off-Hand', 1450],
-    ['Halberd', 'Spear', '+2 Slashing', '+3D12', 'Reach, Two-Hand, Verse: Axe', 1750],
+    ['Exalted Cleaver', 'Axe', '+2 Slashing', '+4D10', 'Purpose, Two-Hand', 1750],
+    ['Colossus Dagger', 'Sword', '+3 Piercing', '+2D12', 'Dense, Versatile', 1000],
+    ['Gore Bringer', 'Unarmed', '+3 Slashing', '+Special', 'Off-Hand', 700],
+    ['Halberd', 'Spear', '+2 Slashing', '+3D12', 'Reach, Two-Hand, Verse: Axe', 1350],
     ['Lance', 'Spear', '+3 Piercing', '+2D10', 'Cavalry, Reach, Two-Hand', 1750],
-    ['Mage Staff', 'Stave', '+1 Crushing', '+1D12', 'Enchanted', 2500],
-    ['Soldier’s Blade', 'Sword', '+4 Slashing', '+2D8', 'Honed, Soldier’s Resolve', 3350],
+    ['Mage Staff', 'Stave', '+1 Slashing', '+1D12', 'Enchanted', 1350],
+    ['Soldier’s Blade', 'Sword', '+4 Slashing', '+2D8', 'Honed, Soldier’s Resolve', 1750],
   ]),
 ]
 
@@ -432,113 +335,126 @@ export const MELEE_DAMAGE_BY_RANK = [
   { oneHand: '1D12', twoHand: '2D8' },
 ]
 
+export const UNARMED_CRIT_RULE =
+  'Unarmed weapons deal +XD6 damage on a Critical Hit, where X is your Acrobatics or Brawn rank (your choice).'
+
+/** Weapon type effects: per success, and mastery (from Offense). */
 export const MELEE_TYPES: Property[] = [
   {
     name: 'Axe',
-    text: '2+ successes: deal 1D4 damage per success to up to one target adjacent to the target. Mastery: on Critical Hit deal half damage to all enemies in melee range.',
+    text: 'Per success: deal 1D4 damage per success to up to one other target within melee reach. Mastery: on Critical Hit deal half damage to all other enemies in melee range.',
   },
   {
     name: 'Dagger',
-    text: '2+ successes: using Dodge against this attack costs +1 Dodge per success. Mastery: daggers gain Throw 3 and Honed properties.',
+    text: 'Per success: using Dodge against this attack costs +1 Stamina die per success. Mastery: daggers gain the Throw 3 and Honed properties.',
   },
   {
     name: 'Hammer',
-    text: '2+ successes: push the target up to 1 space per success. Mastery: when you roll max on one or more damage dice, add +1D8 to the damage done.',
+    text: 'Per success: you may push the target up to 5 feet (1 space) per success. Mastery: when you roll max on one or more damage dice, add +1D8 to the damage done.',
   },
   {
     name: 'Improvised Weapon',
-    text: '2+ successes: none. Mastery: improvised weapon attacks gain the Area 1 property, and you do not take damage from this property.',
+    text: 'Per success: none. Mastery: improvised weapon attacks gain the Area 1 property. You and your allies do not take damage from your uses of improvised weapons.',
   },
   {
     name: 'Spear',
-    text: '2+ successes: using Brace Armor against this attack costs +1 Armor per success. Mastery: spears gain Throw 10. When you use Throw on a spear, add +1D12 damage to your next melee attack.',
+    text: 'Per success: using Brace Armor against this attack costs +1 Armor per success. Mastery: spears gain Throw 10. When you use Throw on a spear, add +1D8 damage to your next attack that uses Throw this scene.',
   },
   {
     name: 'Stave',
-    text: '2+ successes: reduce target Speed by 1 until the end of their next turn per success. Mastery: +2 to the damage column bonus.',
+    text: 'Per success: reduce the target’s Speed by 5 feet (1 space) per success until the end of their next turn. Mastery: +2 to the damage column bonus, and another +2 damage to Critical Hits.',
   },
   {
     name: 'Sword',
-    text: '2+ successes: heal 1 Stamina per success. Mastery: when you attack choose +2 to hit or +1D6 damage. With a Two-Hand sword, or a sword in each hand, gain both.',
+    text: 'Per success: +1 damage per success. Mastery: before rolling to hit choose +2 to hit or +1D6 damage. With a Two-Hand sword, or at least 2 swords on hand, gain both.',
   },
   {
     name: 'Unarmed',
-    text: '2+ successes: grant your next attack with an Unarmed weapon +1 to hit per success. Mastery: when four total successes happen on any turn, at the end of the turn you may make a free basic attack with an Unarmed type weapon.',
+    text: 'Per success: grant your next attack this scene +1 to hit per success. Mastery: when 4 total successes happen on any turn, at the end of that turn you may make a free 1 success basic attack.',
   },
   {
     name: 'Whip',
-    text: '2+ successes: pull the target up to 1 space closer per success; if already adjacent, move them to any adjacent space. Mastery: Reach +1, and deal +1D6 damage to adjacent targets.',
+    text: 'Per success: you may pull the target up to 5 feet (1 space) per success; if adjacent you may move them into other adjacent spaces. Mastery: whips gain Reach, and deal +1D6 damage to adjacent targets.',
   },
 ]
 
 export const MELEE_PROPERTIES: Property[] = [
   {
+    name: 'Area X',
+    text: 'On a hit, everyone within X spaces (X*5 feet) of the target also takes the damage and effects of the attack. On a miss they only take half damage instead.',
+  },
+  {
     name: 'Brute Force X',
-    text: 'Reroll any damage dice that roll X or less. Repeat until they are not X or less.',
+    text: 'Reroll any damage dice that roll X or less. Repeat until no longer X or less.',
   },
   {
     name: 'Cavalry',
-    text: 'While mounted double the Critical Hit damage dice of this weapon, and replace Two-Hand with Versatile.',
+    text: 'While mounted double the Crit bonus damage of this weapon, and replace the Two-Hand property with Versatile.',
   },
-  { name: 'Dense', text: 'You can use +Brawn rank in place of the listed damage bonus.' },
+  {
+    name: 'Dense',
+    text: 'You can use your Brawn rank in place of the listed damage column bonus.',
+  },
   {
     name: 'Elemental Infusion',
-    text: 'Attacks and abilities gain +1 damage per damage type they have. On Critical Hit this weapon gains Cold, Electric, Fire, Sonic, or Stone damage until the end of the scene.',
+    text: 'Your attacks and abilities gain +1 damage for each of its damage types. When you Critical Hit, this gains one of Cold, Electric, Fire, Sonic, or Stone until the end of the scene.',
   },
   {
     name: 'Enchanted',
-    text: 'Any attack or ability that deals Arcane damage deals +XD4 damage where X is this weapon’s damage column bonus.',
+    text: 'Any attack or ability that deals Arcane damage gains +XD4 damage where X is the damage column bonus of this weapon.',
   },
-  { name: 'Flair', text: 'You can use +Finesse rank in place of the listed damage bonus.' },
+  {
+    name: 'Flair',
+    text: 'You can use your Finesse rank in place of the listed damage and crit column bonus.',
+  },
   {
     name: 'Honed',
-    text: 'Critical Hit Threshold increased by 1 (11+ if no other modifiers). Stacks.',
+    text: 'Critical Threshold increased by 1 (11+ if no other modifiers). Stacks with other copies.',
   },
   {
     name: 'Impact',
-    text: 'When you Critical Hit you also reduce the target’s Armor by 2 until the end of the scene.',
+    text: 'When you Critical Hit also reduce the target’s Armor by 2 until the end of the scene (after Dodge choice, before damage roll).',
   },
   {
     name: 'Off-Hand',
-    text: 'At the end of your turn, if you did not attack with this weapon this turn, you may make a free basic attack with it with a +0 to hit.',
+    text: 'If you did not attack with this weapon on your turn, then at the end of your turn you may make a free 1 success basic attack with this weapon.',
   },
   {
     name: 'Parry',
-    text: 'Every time an attack Critical Hits you, or you Brace Armor against an attack, you may make a free basic melee attack in response.',
+    text: 'If you Dodge or Brace Armor a Critical Hit, you may make a free 1 success basic attack with this weapon after their attack.',
   },
   {
     name: 'Pounding',
-    text: 'When this weapon Critical Hits you also push the target up to 2 additional spaces.',
+    text: 'On a Critical Hit you may push the target 15 feet (3 spaces), or add +15 feet to any push the attack already had.',
   },
   {
     name: 'Purpose',
-    text: 'You may pay +1 Actions when attacking to increase the Critical Hit Threshold by 3 for that attack.',
+    text: 'You may pay +1 Actions for an attack or ability that uses this weapon, to increase the attack’s Critical Threshold by 3 (9+ if no other modifiers).',
   },
-  {
-    name: 'Reach',
-    text: 'Your melee range is 2 spaces instead of 1. Stacks (+1 space per stack).',
-  },
+  { name: 'Reach', text: '+5 feet (1 space) of melee range. Stacks with other copies.' },
   {
     name: 'Soldier’s Resolve',
-    text: 'When you Critical Hit restore 1D4 Stamina now, and every time you take damage until the end of your next turn.',
+    text: 'When you Critical Hit heal 1D4 Resolve now, and increase this amount by +1D4 until the end of the scene. Stacks.',
   },
-  { name: 'Tactics', text: 'A roll of 1 counts as a hit with 1 success.' },
+  { name: 'Tactics', text: 'A roll of 1 on a roll to hit counts as a hit with 1 success.' },
   {
     name: 'Throw X',
-    text: 'This weapon can be thrown up to X spaces to make an attack, which counts as a melee attack. Retrieve it as a free action by entering the space attacked or one adjacent.',
+    text: 'This can be thrown up to X spaces (X*5 feet) to make an attack, which counts as a melee attack regardless of distance. Retrieve it as a free action by entering the space you attacked. After a throw, you may equip another Throw X item as a free action.',
   },
-  { name: 'Two-Hand', text: 'Requires 2 hands to use.' },
+  { name: 'Two-Hand', text: 'Requires two hands to use. Takes up 2 on hand slots.' },
   {
     name: 'Versatile',
-    text: 'Can be used with either 1 or 2 hands. With 2 hands it is treated as Two-Hand.',
+    text: 'Can be used with either 1 or 2 hands, taking up that many on hand slots. Treated as a Two-Hand weapon when used with 2 hands.',
   },
   {
-    name: 'Verse: [Type]',
-    text: 'This weapon also counts as this weapon type, and gains its 2+ success effects and mastery bonuses.',
+    name: 'Verse: [Weapon Type]',
+    text: 'This weapon also counts as a [Weapon Type] weapon. It has the success effect and mastery bonus of all its weapon types.',
   },
 ]
 
-type RangedRow = [string, string, string, string, number, string, number]
+// ---------------------------------------------------------------- Ranged
+
+type RangedRow = [string, string, string, string, string, string, number]
 const ranged = (tier: RangedWeapon['tier'], rows: RangedRow[]): RangedWeapon[] =>
   rows.map(([name, type, damage, crit, range, property, cost]) => ({
     id: id(name),
@@ -554,104 +470,122 @@ const ranged = (tier: RangedWeapon['tier'], rows: RangedRow[]): RangedWeapon[] =
 
 export const RANGED_WEAPONS: RangedWeapon[] = [
   ...ranged('Basic', [
-    ['Bolas', 'Unarmed', 'D4 Crushing', '+2D6', 5, 'Disposable, Pinning', 50],
-    ['Light Crossbow', 'Crossbow', 'D8 Slashing', '+2D8', 5, 'Off-Hand', 235],
-    ['Short Bow', 'Bow', 'D10 Piercing', '+2D10', 15, 'Two-Hand', 215],
-    ['Sling', 'Unarmed', 'D8 Crushing', '+2D6', 10, 'Ammo Versatility', 75],
+    ['Bolas', 'Unarmed', 'D4 Crushing', '+Special', '25 ft', 'Disposable, Pinning', 20],
+    ['Light Crossbow', 'Crossbow', 'D8 Slashing', '+2D8', '25 ft', 'Off-Hand', 75],
+    ['Shortbow', 'Bow', 'D10 Piercing', '+2D10', '50 ft', 'Two-Hand', 75],
+    ['Sling', 'Unarmed', 'D8 Crushing', '+Special', '50 ft', 'Ammo Versatility', 55],
   ]),
   ...ranged('Skilled', [
-    ['Great Bow', 'Bow', 'D12 Crushing', '+2D12', 20, 'Two-Hand', 600],
-    ['Grenade', 'Unarmed', '2D6 Fire', '+2D6', 5, 'Area 1, Disposable, Grenade', 150],
-    ['Heavy Crossbow', 'Crossbow', '4D4 Slashing', '+8D4', 20, 'Long Load, Two-Hand', 750],
-    ['Long Bow', 'Bow', 'D10 Piercing', '+2D10', 25, 'Long Shot, Two-Hand', 500],
-    ['Repeating Bow', 'Crossbow', 'D10 Crushing', '+2D8', 10, 'Clip 4', 1000],
+    ['Arcane Crystal', 'Unarmed', '3D8 Arcane', '-', '25 ft', 'Area 1, Disposable, Blinding', 175],
+    ['Greatbow', 'Bow', 'D12 Crushing', '+3D12', '50 ft', 'Two-Hand', 225],
+    ['Grenade', 'Unarmed', '2D8 Fire', '+Special', '25 ft', 'Area 1, Disposable, Grenade', 75],
+    ['Heavy Crossbow', 'Crossbow', '4D4 Slashing', '+8D4', '50 ft', 'Long Load, Two-Hand', 300],
+    ['Long Bow', 'Bow', 'D10 Piercing', '+2D10', '100 ft', 'Long Shot, Two-Hand', 225],
+    ['Repeating Bow', 'Crossbow', 'D8 Crushing', '+2D8', '50 ft', 'Clip 4', 315],
   ]),
   ...ranged('Expert', [
+    ['Cypher Crossbow', 'Crossbow', '3D6 Crushing', '+6D6', '15 ft', 'Long Load, Old Ways', 1750],
+    ['Gauntlet Bow', 'Crossbow', '1D6 Slashing', '+2D6', '25 ft', 'No-Hand', 1000],
+    ['Harpoon', 'Unarmed', '2D8 Piercing', '+Special', '20 ft', 'Pinning, Reel', 1350],
     [
-      'Cypher Crossbow',
-      'Crossbow',
-      '2D12 Crushing',
-      '+2D12',
-      3,
-      'Long Load, Old Ways, Two-Hand',
-      2000,
+      'Mortar',
+      'Unarmed',
+      '4D8 Fire',
+      '+Special',
+      '50 ft',
+      'Area 3, Deploy, Grenade, Mortar, Two-Hand',
+      2450,
     ],
-    ['Gauntlet Bow', 'Crossbow', '1D4 Slashing', '+2D4', 5, 'No-Hand', 1200],
-    ['Harpoon', 'Unarmed', '2D8 Piercing', '+2D8', 5, 'Pinning, Reel', 1400],
-    ['Mortar', 'Unarmed', '4D6 Fire', '+4D6', 15, 'Area 3, Deploy, Grenade, Mortar', 2150],
-    ['Old World Bow', 'Bow', '2D8 Piercing', '+0', 10, 'Auto Target, Two-Hand', 3000],
-    ['Vendren Infused', 'Bow', '2D6 Arcane', '+4D8', 30, 'Mage Bolts, Two-Hand', 1750],
+    ['Old World Bow', 'Bow', '2D8 Piercing', '+0', '25 ft', 'Auto Target, Two-Hand', 1750],
+    ['Vendren Bow', 'Bow', '2D6 Arcane', '+2D6', '100 ft', 'Mage Bolts, Two-Hand', 1350],
   ]),
+]
+
+export const RANGED_RULES = [
+  'Ranged weapons do fixed damage instead of depending on your Offense rank.',
+  'Ranged weapons require ammunition, tracked by scene: if you use an ammo at least once in a scene, reduce your stock of it by 1 at the end of the scene. They do not come with any ammo.',
 ]
 
 export const RANGED_TYPES: Property[] = [
   {
     name: 'Bow',
-    text: '2+ successes: increase the Range of this weapon by +1 per success until the end of the scene. Mastery: attacks within half max range gain +2 to hit and damage.',
+    text: 'Per success: increase the range of this weapon by +5 feet (1 space) per success until the end of the scene. Mastery: attacks made within half the max range gain +1D4 to hit and damage.',
   },
   {
     name: 'Crossbow',
-    text: '2+ successes: you may gain Slow until the start of your next turn to give the attack +1D4 damage per success. Mastery: crossbows lose Two-Hand and gain Versatile; with two hands +1D6 damage.',
+    text: 'Per success: you may gain Slow until the end of your next turn to give this attack +1D4 damage per success. Mastery: crossbows lose Two-Hand and gain Versatile; used with two hands they gain +1D6 damage.',
   },
   {
     name: 'Unarmed',
-    text: '2+ successes: grant your next Unarmed attack +1 to hit per success. Mastery: when four total successes happen in a turn, make a free basic Unarmed attack at the end of the turn.',
+    text: 'Per success: grant your next attack this scene +1 to hit per success. Mastery: when 4 total successes happen on any turn, at the end of that turn you may make a free 1 success basic attack.',
   },
 ]
 
 export const RANGED_PROPERTIES: Property[] = [
   {
     name: 'Ammo Versatility',
-    text: 'Can use ammo for any type of weapon. -2 damage when not using Stones. Treat 1 reload of gun ammo as 1 scene worth of ammo.',
+    text: 'Can use ammo of any type. -2 damage when not using ammo that matches weapon type. Treat 1 reload of gun ammo as 1 scene of ranged weapon ammo.',
   },
   {
     name: 'Area X',
-    text: 'Damages everyone within X spaces of the main target. If the attack hits they all take full damage; if it misses they take half.',
+    text: 'On a hit, everyone within X spaces (X*5 feet) of the target also takes the damage and effects of the attack. On a miss they only take half damage instead.',
   },
+  { name: 'Auto Target', text: 'When you Critical Hit, the attack hits all enemies in range.' },
   {
-    name: 'Auto Target',
-    text: 'When this weapon Critical Hits, the attack hits all enemies within Range.',
+    name: 'Blinding',
+    text: 'This weapon can’t Critical Hit. On a hit everyone damaged by the attack gains Blind until the end of their next turn.',
   },
   {
     name: 'Clip X',
-    text: 'You may take X Stress when you attack to add +X to hit to that attack.',
+    text: 'You may take X Stress when you roll to hit to add +X to hit and damage to the attack.',
   },
   {
     name: 'Deploy',
-    text: 'Requires 2 hands. Must be deployed (2 Actions) to attack. You are Immobile while it is deployed. 1 Action to pick up.',
+    text: 'This must be deployed to attack with. Deploying costs 2 Actions. You are Immobile while deployed. 1 Action to cancel the deploy and pick up the weapon.',
   },
   {
     name: 'Disposable',
-    text: 'Single use weapon, doesn’t use ammo. When used you may equip another disposable item as a free action.',
+    text: 'Single use weapon that does not require, but can still use, ammo to attack. When used, if you have another disposable item, you may equip it as a free action.',
   },
   {
     name: 'Grenade',
-    text: 'Can optionally use Round, Cartridge, or Shell type ammo. Costs 1 reload of ammo to load an attack with ammo.',
+    text: 'This can optionally use any gun ammo. It costs 1 reload of gun ammo to load an attack with gun ammo.',
   },
-  { name: 'Long Load', text: 'You must reload after every attack. Reloading takes 1 Action.' },
+  {
+    name: 'Long Load',
+    text: 'You must reload after every hit with this weapon. Reloading takes 1 Action.',
+  },
   {
     name: 'Long Shot',
-    text: 'Double this weapon’s range on your turn until you move during a turn.',
+    text: 'You may pay +1 Actions for an attack or ability that uses this weapon, to double the range of the attack or ability.',
   },
   {
     name: 'Mage Bolts',
-    text: '+20 max MP. Attacks cost 5 MP and deal +1D6 Arcane (no bonus if the cost can’t be paid). Critical Hits restore 10 MP.',
+    text: 'While on hand +20 max MP. You may pay +5 MP when making an attack to add +1D6 Arcane damage. When you Critical Hit restore 10 MP.',
   },
-  { name: 'Mortar', text: 'Costs 2 scenes of ammo instead of 1 whenever this weapon is used.' },
+  { name: 'Mortar', text: 'This has twice the ammo cost.' },
   {
     name: 'No-Hand',
-    text: 'Takes 0 hands. Only 1 per hand you have. Doesn’t trigger Swift Attacks. When you hit with a melee attack, or Critical Hit with another weapon, make a free basic attack with this.',
+    text: 'Takes 0 hands to use; you may have one equipped per on hand slot without taking up the slot. Attacks with it do not trigger Swift Attacks. When you hit with a melee attack, or Critical Hit with another weapon, you may make a free 1 success basic attack with this.',
   },
   {
-    name: 'Old Ways',
-    text: 'Fires in a cone. On a hit all others in the area that did not Dodge take the damage, but no effects of the attack.',
+    name: 'Off-Hand',
+    text: 'If you did not attack with this weapon on your turn, then at the end of your turn you may make a free 1 success basic attack with this weapon.',
   },
-  { name: 'Pinning', text: 'Target hit by this is Slow until the end of their next turn.' },
+  { name: 'Old Ways', text: 'This attacks in a cone spread (15 ft cone: 6 spaces).' },
+  { name: 'Pinning', text: 'Targets hit by this are Slow until the end of their next turn.' },
   {
     name: 'Reel',
-    text: 'Target hit is pulled up to Range spaces closer. On Critical Hit you may instead push the target into anything else within Range, and have both take the damage.',
+    text: 'Target hit by this is pulled up to X feet closer to you where X is this weapon’s range. On a Critical Hit you may instead pull the target into any space in range.',
+  },
+  { name: 'Two-Hand', text: 'Requires two hands to use. Takes up 2 on hand slots.' },
+  {
+    name: 'Versatile',
+    text: 'Can be used with either 1 or 2 hands, taking up that many on hand slots. Treated as a Two-Hand weapon when used with 2 hands.',
   },
 ]
+
+// ---------------------------------------------------------------- Guns
 
 type GunRow = [string, string, string, string, string, string, number]
 const guns = (type: Gun['type'], rows: GunRow[]): Gun[] =>
@@ -669,122 +603,145 @@ const guns = (type: Gun['type'], rows: GunRow[]): Gun[] =>
 
 export const GUNS: Gun[] = [
   ...guns('Pistol', [
-    ['Ballistic', 'Mag 4', 'D8 Piercing', '4', '8', 'Penetration', 1250],
-    ['DCM', 'Flux 10', 'D10 Electric', '3', '12', 'Two-Hand', 1400],
-    ['Feather Shot', 'Bullet 6', 'D6 Slashing', '3', '6', 'Full Auto', 1150],
-    ['Mill Spark', 'Mag 5', '2D4 Crushing', '3', '10', 'Versatile', 1400],
-    ['Revolver', 'Bullet 6', 'D8 Piercing', '2', '6', 'High Impact', 1100],
-    ['RF Protector', 'Mag 12', 'D6 Fire', '3', '8', 'Brute Force 2', 1200],
-    ['Safe Keeper', 'Bullet 8', 'D6 Sonic', '3', '9', 'Empty', 1300],
-    ['Quad Barrel', 'Mag 5', '2D4 Arcane', '1', '4', 'Quad Shot', 1500],
+    ['Ballistic', 'Mag 4', 'D8 + D4 Stone', '20 ft', '40 ft', 'Penetration', 1325],
+    ['DCM', 'Flux 12', 'D12 + D4 Electric', '15 ft', '60 ft', 'Two-Hand', 1275],
+    ['Feather Shot', 'Bullet 6', 'D6 + D4 Slashing', '15 ft', '30 ft', 'Full Auto', 1100],
+    ['Mill Spark', 'Mag 5', '3D4 Crushing', '15 ft', '50 ft', 'Versatile', 1275],
+    ['Revolver', 'Bullet 6', 'D12 Piercing', '10 ft', '30 ft', 'High Impact', 1100],
+    ['RF Protector', 'Mag 10', 'D6 + D4 Fire', '15 ft', '40 ft', 'Brute Force 2', 1150],
+    ['Safekeeper', 'Bullet 8', 'D6 + D4 Sonic', '15 ft', '45 ft', 'Empty', 1200],
+    ['Quad Barrel', 'Mag 5', '4D4 Arcane', '5 ft', '20 ft', 'Quad Shot', 1350],
   ]),
   ...guns('Rifle', [
-    ['Battle Rifle', 'Mag 5', '2D4 Piercing', '5', '15', 'Aim, Two-Hand', 1550],
-    ['DSR', 'Flux 10', 'D10 Sonic', '-', '30', 'Perfected, Two-Hand', 1650],
+    ['Battle Rifle', 'Mag 5', '2D4 + D6 Stone', '25 ft', '75 ft', 'Aim, Two-Hand', 1375],
+    ['DSR', 'Flux 10', 'D10 + D6 Sonic', '-', '150 ft', 'Perfected, Two-Hand', 1450],
     [
       'Flux Sniper',
       'Flux 2',
-      '4D8 Crushing',
-      '50',
+      '4D8 + D6 Piercing',
+      '250 ft',
       '-',
-      'Brute Force 4, Perfected, Two-Hand. Can’t hit targets within 12 spaces.',
-      1550,
+      'Brute Force 4, Perfected, Sniper, Two-Hand',
+      2000,
     ],
-    ['Heavy Beam', 'Flux 7', 'D10 Electric', '8', '15', 'Two-Hand', 1800],
-    ['Recon Rifle', 'Bullet 10', 'D8 Piercing', '10', '-', 'Perfected, Two-Hand', 2000],
-    ['RF Origin', 'Mag 7', 'D12 Crushing', '4', '10', 'Two-Hand, Unstable', 1750],
-    ['SMG', 'Mag 6', 'D6 Slashing', '3', '12', 'Empty, Full Auto, Two-Hand', 1850],
-    ['Wake Up Call', 'Mag 5', 'D8 Cold', '5', '20', 'Full Auto, Two-Hand', 2200],
+    ['Heavy Beam', 'Flux 7', 'D10 + D6 Acid', '40 ft', '75 ft', 'Two-Hand', 1550],
+    ['Recon Rifle', 'Bullet 8', 'D8 + D6 Stone', '80 ft', '-', 'Perfected, Two-Hand', 1700],
+    ['RF Origin', 'Mag 7', 'D12 + D6 Crushing', '20 ft', '50 ft', 'Two-Hand, Unstable', 1525],
+    ['SMG', 'Mag 6', '2D6 Slashing', '15 ft', '60 ft', 'Empty, Full Auto, Two-Hand', 1600],
+    ['Wake Up Call', 'Mag 5', 'D8 + D6 Cold', '30 ft', '100 ft', 'Full Auto, Two-Hand', 1850],
   ]),
   ...guns('Shotgun', [
-    ['Burst Gun', 'Bullet 3', '2D8 Crushing', '1', '4', 'High Impact, Two-Hand', 1550],
-    ['Double Barrel', 'Bullet 2', 'D12 Piercing', '2', '5', 'Empty, Two-Hand', 1700],
-    ['Heavy Support', 'Mag 3', 'D8 Slashing', '4', '8', 'Strong Blast', 1450],
-    ['Hunter Shotgun', 'Mag 4', '3D4 Poison', '2', '6', 'Versatile', 1700],
-    ['IFT', 'Flux 8', 'D10 Electric', '2', '4', 'Two-Hand', 1400],
-    ['Repeater', 'Bullet 7', 'D10 Piercing', '2', '7', 'Rapid Fire, Two-Hand', 1500],
-    ['RF Endeavor', 'Bullet 4', '2D8 Fire', '3', '12', 'Pump Action, Two-Hand', 1600],
-    ['Twilight Hammer', 'Bullet 6', 'D12+D4 Arcane', '2', '9', 'Two-Hand', 1800],
+    ['Burst Gun', 'Bullet 3', '3D8 Crushing', '5 ft', '20 ft', 'High Impact, Two-Hand', 1175],
+    [
+      'Double Barrel',
+      'Bullet 2',
+      'D12 + D8 Piercing',
+      '10 ft',
+      '25 ft',
+      'Brute Force 2, Empty, Two-Hand',
+      1275,
+    ],
+    ['Heavy Support', 'Mag 3', '2D8 Slashing', '20 ft', '40 ft', 'Strong Blast', 1100],
+    ['Hunter', 'Mag 4', '5D4 Poison', '10 ft', '30 ft', 'Versatile', 1275],
+    ['IFT', 'Flux 8', '2D6 + D8 Electric', '10 ft', '20 ft', 'Two-Hand', 1075],
+    ['Repeater', 'Bullet 7', 'D10 + D8 Stone', '10 ft', '35 ft', 'Rapid Fire, Two-Hand', 1150],
+    ['RF Endeavor', 'Bullet 4', '2D10 + D8 Fire', '15 ft', '60 ft', 'Pump Action, Two-Hand', 1200],
+    ['Twilight Hammer', 'Bullet 6', '7D4 Arcane', '10 ft', '45 ft', 'Two-Hand', 1600],
   ]),
 ]
 
 export const GUN_RULES = [
-  'Guns do fixed damage, need unbroken line of sight, and use ammo tracked per reload.',
-  'Load: Bullet (2 Actions to reload), Mag (1 Action), Flux (3 Actions; any unpaid action cost becomes that many stacks of Stun next turn). The number is attacks per reload.',
-  'Attacks that hit in Close Range gain +1 success.',
+  'Guns are old world weapons that deal fixed damage, and need ammo tracked by reload. Guns do not come with any ammo loaded.',
+  'Load is the number of attacks a gun can make before it has to be reloaded. Bullet: reloads bullet by bullet, 2 Actions. Mag: a small device full of ammo, 1 Action. Flux: an old world energy source the size of a large brick, 3 Actions; any action cost that can’t be paid the turn you reload turns into that many stacks of Stun.',
+  'Guns have a Close Range (CR) in addition to their range. Attacks made within Close Range gain +1 success on a hit.',
+  'Critical Hit damage by type: Pistol +2D4, Rifle +2D6, Shotgun +2D8.',
 ]
 
 export const GUN_TYPES: Property[] = [
   {
     name: 'Pistol',
-    text: '+2D4 on Critical Hit. 2+ successes: your next gun attack this scene has its Close Range increased by +1 per success. Mastery: Critical Hits gain +1D4 more damage.',
+    text: '+2D4 on Critical Hit. Per success: your next attack with a gun this scene has its Close Range and Range increased by +5 feet (1 space) per success. Mastery: Critical Hits gain +1D4 damage.',
   },
   {
     name: 'Rifle',
-    text: '+2D6 on Critical Hit. 2+ successes: target’s next attack has -1 to hit per success. Mastery: Critical Hits gain +1D6 more damage.',
+    text: '+2D6 on Critical Hit. Per success: target’s next attack this scene has -1 to hit per success. Mastery: Critical Hits gain +1D6 damage.',
   },
   {
     name: 'Shotgun',
-    text: '+2D8 on Critical Hit. 2+ successes: you may reroll 1 damage dice per success. Mastery: Critical Hits gain +1D8 more damage.',
+    text: '+2D8 on Critical Hit. Per success: you may reroll 1 damage dice of this attack per success. Mastery: Critical Hits gain +1D8 damage.',
   },
 ]
 
 export const GUN_PROPERTIES: Property[] = [
-  { name: 'Aim', text: 'Spend +1 Actions on an attack to add +3 to hit and +2D4 damage.' },
+  {
+    name: 'Aim',
+    text: 'You may pay +1 Actions for an attack or ability that uses this weapon to add +3 to hit and +2D4 to damage.',
+  },
   {
     name: 'Brute Force X',
-    text: 'Reroll any damage dice that roll X or less. Repeat until they’re not X or less.',
+    text: 'Reroll any damage dice that roll X or less. Repeat until no longer X or less.',
   },
   {
     name: 'Empty',
-    text: 'If this has more than half its full load, you can use up all remaining attacks at once granting the attack +2D12 damage.',
+    text: 'When you make an attack, if this has more than half of its full load, you can use all remaining load to gain +2D12 damage.',
   },
   {
     name: 'Full Auto',
-    text: 'An attack may cost 3 attacks to roll damage twice and take the result of your choice.',
+    text: 'Full auto attacks cost 3 load, and may reroll the entire damage roll up to 3 times. If you can’t pay the full load cost, instead reroll up to 2 times.',
   },
   {
     name: 'High Impact',
-    text: 'Critical Hit damage is increased: Pistol crit dice become D8s, Rifle D12s, Shotgun 2D8 per D8.',
+    text: 'Critical Hit bonus damage dice are increased: Pistols replace D4s with D10s, Rifles replace D6s with D12s, Shotguns replace each D8 with 2D8.',
   },
   {
     name: 'Off-Hand',
-    text: 'If you did not attack with this weapon on your turn, make a free basic attack with it at the end of your turn with a +0 to hit.',
+    text: 'If you did not attack with this weapon on your turn, then at the end of your turn you may make a free 1 success basic attack with this weapon.',
   },
   {
     name: 'Penetration',
-    text: 'When you roll max on 1 or more damage dice, the damage is also dealt to 1 enemy adjacent to the target.',
+    text: 'When you roll max on one or more damage dice, the attack also hits and damages up to 1 other person within 5 ft (1 space) of the target.',
   },
-  { name: 'Perfected', text: 'Only has a Close Range or a Range.' },
+  { name: 'Perfected', text: 'Only has a Close Range or Range.' },
   {
     name: 'Pump Action',
-    text: 'Can only be used once per turn. Ignore this when you get 1 or fewer successes on an attack.',
+    text: 'Can only be used once per turn. You may ignore this property when you miss with an attack.',
   },
-  { name: 'Quad Shot', text: 'Critical Hits gain +4D4 damage.' },
+  { name: 'Quad Shot', text: 'Critical Hits with this weapon gain +4D4 damage.' },
+  { name: 'Rapid Fire', text: 'You can spend 2 additional load to reroll a roll to hit.' },
   {
-    name: 'Rapid Fire',
-    text: 'On a miss you can spend 2 additional attacks to reroll the roll to hit.',
+    name: 'Sniper',
+    text: 'Treat yourself as Blind (-3 to hit) when attacking someone within 60 feet (12 spaces).',
   },
   {
     name: 'Strong Blast',
-    text: 'After attacking push yourself back 2 spaces, and take 3 Stress damage.',
+    text: 'After attacking push yourself back 10 feet (2 spaces), and take 3 Stress.',
   },
-  { name: 'Two-Hand', text: 'Requires 2 hands to use.' },
+  { name: 'Two-Hand', text: 'Requires two hands to use. Takes up 2 on hand slots.' },
   {
     name: 'Unstable',
-    text: 'When you Critical Hit, or reload, you and 1 enemy within Close Range lose 1 Armor, and you take 2D6 Stress damage.',
+    text: 'When you Critical Hit, or reload, you and 1 enemy within Close Range lose 1 Stamina die and 1 Armor.',
   },
   {
     name: 'Versatile',
-    text: 'Can be used with either 1 or 2 hands. With 2 hands it is treated as Two-Hand.',
+    text: 'Can be used with either 1 or 2 hands, taking up that many on hand slots. Treated as a Two-Hand weapon when used with 2 hands.',
   },
 ]
 
+// ---------------------------------------------------------------- Ammo
+
+export const AMMO_RULES = [
+  'The cost of ammo is for a bundle of 3 scenes (ranged weapons) or 3 reloads (guns).',
+  'Each unique ammo takes up 1 item space regardless of how many scenes or reloads of it you carry. The same ammo of a different ammo type counts as unique.',
+  'Basic ammo can be bought in any type; special ammo has a specific type.',
+  'Flux Cells: All, Round, Cartridge, and Shell type ammo can be bought as Flux cells. Instead of 3 reloads you buy 3 Flux Cells, which take up 2 item space (not 1) and can be used in any gun with Flux load.',
+]
+
 export const BASIC_AMMO: Ammo[] = [
-  { id: 'poor_quality', name: 'Poor Quality', damage: '-2', cost: 30 },
-  { id: 'regular', name: 'Regular', damage: '+0', cost: 60 },
-  { id: 'masterwork', name: 'Masterwork', damage: '+1D4', cost: 120 },
-  { id: 'hunter', name: 'Hunter', damage: '+3', cost: 200 },
+  { id: 'poor_quality', name: 'Poor Quality', damage: '-2', cost: 6 },
+  { id: 'regular', name: 'Regular', damage: '+0', cost: 12 },
+  { id: 'high_quality', name: 'High Quality', damage: '+1D4', cost: 24 },
+  { id: 'hunter', name: 'Hunter', damage: '+3', cost: 60 },
+  { id: 'masterwork', name: 'Masterwork', damage: '+3D4', cost: 240 },
 ]
 
 export const AMMO_TYPES = [
@@ -796,9 +753,148 @@ export const AMMO_TYPES = [
   { weapon: 'Shotgun', ammo: 'Shells', bundle: '3 reloads' },
 ]
 
+type SpecialAmmoRow = [string, string, string, string, number]
+export const SPECIAL_AMMO: SpecialAmmo[] = (
+  [
+    ['Accelerating', 'Arrow', '+1', '-2 to hit, Accelerate', 75],
+    ['Accurate Cartridge', 'Cartridge', '+2', '+1 to hit', 75],
+    ['Assassin', 'All', '+1D4 Poison', '+2 to hit', 175],
+    ['Blessed', 'Round', '+1D6 Holy', '+1D6 to hit, Blessing', 425],
+    ['Bloodthirsty', 'Bolt', '+3', 'Hunger 3', 90],
+    ['Crystal', 'Stone', '+2', 'Shatter', 75],
+    ['Demon Cartridge', 'Cartridge', '+0', 'Demonic', 175],
+    ['Dwarven', 'Bolt', '+5', '-2 to hit, Giant Hunter', 125],
+    ['Elven', 'Arrow', '+3', '+1 to hit, Giant Hunter', 125],
+    ['Explosive', 'Shell', '+2 Sonic', 'Area 2', 125],
+    ['Fairy', 'Arrow', '+1D6 Sonic', 'Teleport', 125],
+    ['Fey Flower', 'Stone', '+1D6 Cold', 'Garden', 125],
+    ['Gnome', 'Stone', '+1D6 Arcane', 'Teleport', 125],
+    ['Goliath', 'Bolt', '+3', 'Slam 2', 125],
+    ['Heavy', 'Bolt', '+3 Stone', 'Heavy', 175],
+    ['Hellfire', 'Shell', '+2 Fire', 'Furnace', 75],
+    ['Hollow', 'Round', '+2D4 + 4', '-3 to hit', 175],
+    ['Ignition', 'Stone', '+1 Fire', 'Fire Starter', 75],
+    ['Lightning', 'Round', '+2 Electric', 'Arcing', 75],
+    ['Medic', 'Stone', '+3 Acid', 'Restorative Mist', 125],
+    ['Old Tech', 'All', '+4 Stone', 'Eternal', 2400],
+    ['Oversized', 'Bolt', '-4', 'Oversized', 175],
+    ['Pressure', 'Round', '+2D8 + 4', 'Reckless 6', 175],
+    ['Queen’s Guard', 'Shell', '+3', 'Guardian', 525],
+    ['Rock Salt', 'Shell', '-6 Stone', 'Long Range', 125],
+    ['Rubber Cartridge', 'Cartridge', '-4', 'Knockout', 90],
+    ['Silvered', 'All', '+3', 'Ignore all Immunity and Resistance', 1000],
+    ['Slug', 'Shell', '+0', '+3 to hit, Slam 1', 90],
+    ['Spiral Cartridge', 'Cartridge', '+2D4 + 1 Piercing', 'Hunger 3', 125],
+    ['Spread', 'Shell', '-2', 'Widespread', 125],
+    ['Starmetal', 'All', '+1D12 + 4 Stone', 'Star Touched', 4000],
+    ['Tracer', 'All', '+1', 'Tracking', 75],
+    ['Trick Shot', 'Arrow', '+2', 'Trick Shot', 90],
+    ['Vampire', 'Round', '+0', 'Vamp', 525],
+    ['Wild Shot', 'All', '+1D4', 'Cluster', 90],
+    ['Wizard Shot', 'All', '+2 Arcane', 'Wizard', 125],
+  ] as SpecialAmmoRow[]
+).map(([name, type, damage, property, cost]) => ({
+  id: id(name),
+  name,
+  type,
+  damage,
+  property,
+  cost,
+}))
+
+export const AMMO_PROPERTIES: Property[] = [
+  { name: 'Accelerate', text: 'Add half the spaces between you and the target to hit and damage.' },
+  {
+    name: 'Arcing',
+    text: 'On a Critical Hit deal 2D6 Electric to up to 2 other targets in the scene.',
+  },
+  {
+    name: 'Area X',
+    text: 'On a hit, everyone within X spaces (X*5 feet) of the target also takes the damage and effects of the attack. On a miss they only take half damage instead.',
+  },
+  {
+    name: 'Blessing',
+    text: 'If you roll a 6 on one or more damage dice, add +2D6 Holy to the attack.',
+  },
+  {
+    name: 'Cluster',
+    text: '+2D4 Critical Hit damage. On a Critical Hit increase this bonus by +1D4 until the end of the scene.',
+  },
+  {
+    name: 'Demonic',
+    text: 'If you roll max on one or more damage dice, the target loses 1 Stamina die.',
+  },
+  {
+    name: 'Eternal',
+    text: 'This ammo is indestructible, can be reused, and is assumed to be retrieved at the end of every scene it was spent if possible.',
+  },
+  {
+    name: 'Fire Starter',
+    text: 'The space below the target becomes Difficult Terrain until the end of the scene. If anyone takes Fire damage in that space, it becomes Deadly Terrain that deals 1D6 Fire until the end of the scene.',
+  },
+  {
+    name: 'Furnace',
+    text: 'On a Critical Hit in Close Range deal 3D6 Fire to all enemies in Close Range.',
+  },
+  {
+    name: 'Garden',
+    text: 'On a miss grow a massive Fey flower in an unoccupied space in the scene. It takes up 1 space, is 10 feet tall, and provides Cover to all adjacent until the end of the scene. You can always choose to miss on purpose.',
+  },
+  { name: 'Giant Hunter', text: 'On any attack you may take a -1 to hit to add +1D4 to damage.' },
+  { name: 'Guardian', text: 'On a Critical Hit restore 1 Armor to an ally in the scene.' },
+  { name: 'Heavy', text: 'Range is cut in half. On a Critical Hit grant the attack +1 success.' },
+  {
+    name: 'Hunger X',
+    text: 'When you attack someone at half Resolve or less, gain +X to hit and damage.',
+  },
+  {
+    name: 'Knockout',
+    text: 'On a Critical Hit target is knocked Prone. If already Prone instead add +1D6 to the Critical Hit damage.',
+  },
+  { name: 'Long Range', text: '+15 ft to Close Range and Range.' },
+  {
+    name: 'Oversized',
+    text: 'Attack cannot Critical Hit. Target spends 1 Stamina die when hit by an attack (before choosing to Dodge).',
+  },
+  { name: 'Reckless X', text: 'Take X Stress when you attack.' },
+  {
+    name: 'Restorative Mist',
+    text: 'On a miss heal an ally in the scene 1D8 Resolve (you can always choose to miss on purpose). Cracked open outside of combat, spend 1 scene or reload of it to heal yourself and all nearby allies 2D8 Resolve.',
+  },
+  {
+    name: 'Shatter',
+    text: 'On a miss, deal 0 damage and all effects of the attack or ability to the target and everyone within 5 feet (1 space) of them.',
+  },
+  { name: 'Slam X', text: 'On hit push the target X spaces (X*5 feet).' },
+  {
+    name: 'Star Touched',
+    text: 'On a Critical Hit the attack loses all damage types and becomes Chaos type damage instead (ignores Armor).',
+  },
+  {
+    name: 'Teleport',
+    text: 'This teleports directly to the target. The attack ignores Cover, and you don’t need unbroken line of sight to hit.',
+  },
+  {
+    name: 'Tracking',
+    text: 'On hit the target can’t make Stealth checks, and if Invisible can still be targeted until the end of the scene.',
+  },
+  {
+    name: 'Trick Shot',
+    text: 'On 1 success, or a miss, the attack also hits another target of your choice within 15 feet (3 spaces) of the original target.',
+  },
+  { name: 'Vamp', text: 'Attacks you make that are not Dodged heal you 1D4 Resolve per success.' },
+  { name: 'Widespread', text: 'Using Dodge against this attack costs +1 Stamina die per success.' },
+  {
+    name: 'Wizard',
+    text: 'On a Critical Hit restore 3D6 MP to yourself or anyone else in the scene.',
+  },
+]
+
+/** Clothes (p. 131). Wearing clothes or no armor gives 3D10 Stamina. */
 export const CLOTHES = [
-  { name: 'Simple clothes', cost: '12s' },
-  { name: 'Comfortable/well made clothes', cost: '20s' },
-  { name: 'Fashionable clothes', cost: '24 + 2D12s' },
-  { name: 'High fashion/noble clothes', cost: '64s' },
+  { name: 'Simple clothes', cost: '2s' },
+  { name: 'Comfortable / well made clothes', cost: '4s' },
+  { name: 'Fashionable clothes', cost: '8 + 1D6s' },
+  { name: 'High fashion clothes', cost: '20s' },
+  { name: 'Noble / old world clothes', cost: '40s' },
 ]

@@ -66,10 +66,10 @@
   }
 
   const gunRanks = [
-    { key: 'pistol', label: 'P', title: 'Pistol' },
-    { key: 'rifle', label: 'R', title: 'Rifle' },
-    { key: 'shotgun', label: 'S', title: 'Shotgun' },
-    { key: 'mastery', label: '5', title: 'Mastery (all four: roll 2 dice)' },
+    { key: 'pistol', label: 'P', title: 'Pistol (+1 to hit)' },
+    { key: 'rifle', label: 'R', title: 'Rifle (+1 to hit)' },
+    { key: 'shotgun', label: 'S', title: 'Shotgun (+1 to hit)' },
+    { key: 'mastery', label: '5', title: 'Rank 5 (after P, R and S): roll 2 dice, gun bonuses' },
   ] as const
 
   function gunsStep(delta: number) {
@@ -265,6 +265,11 @@
                       :variant="c.guns[g.key] ? 'flat' : 'outlined'"
                       size="small"
                       min-width="36"
+                      :disabled="
+                        g.key === 'mastery' &&
+                        !c.guns.mastery &&
+                        !(c.guns.pistol && c.guns.rifle && c.guns.shotgun)
+                      "
                       @click="c.guns[g.key] = !c.guns[g.key]"
                     >
                       {{ g.label }}

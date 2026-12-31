@@ -39,13 +39,13 @@
     toggle(id, true)
   }
 
-  const stamina = (a: Ancestry) =>
-    a.stamina.dice ? `${a.stamina.flat} + ${a.stamina.dice}` : `${a.stamina.flat}`
+  const resolve = (a: Ancestry) =>
+    a.resolve.dice ? `${a.resolve.flat} + ${a.resolve.dice}` : `${a.resolve.flat}`
   const speedText = (a: Ancestry) => (a.speed == null ? 'Varies' : feet(a.speed))
 
   const attrValue = (a: Ancestry, key: CoreAttribute) =>
-    key === 'stamina'
-      ? stamina(a)
+    key === 'resolve'
+      ? resolve(a)
       : key === 'speed'
         ? speedText(a)
         : key === 'health'
@@ -136,7 +136,7 @@
               size="small"
               prepend-icon="mdi-heart-outline"
             >
-              Stamina {{ stamina(a) }}
+              Resolve {{ resolve(a) }}
             </v-chip>
             <v-chip
               size="small"
@@ -192,7 +192,7 @@
                 "
                 v-model="c.ancestryChoices['off_world.speed']"
                 type="number"
-                label="Custom speed in spaces (max 6)"
+                label="Custom speed in spaces (5 ft each, max 6)"
                 class="mt-2"
                 style="max-width: 260px"
               />

@@ -1,13 +1,13 @@
 import type { CombatAction, DamageType, StatusEffect } from './types'
 
 /** The rulebook version this app's data comes from. Update when the data is refreshed. */
-export const RULES_VERSION = 'Beta 3'
+export const RULES_VERSION = 'Beta 4.2'
 
-// Inversion RPG Beta 3, Getting Started (p. 9) and Chapter 2: Rules (pp. 98-107).
+// Inversion RPG Beta 4.2, Chapter 2: Core Rules (pp. 134-153).
 
-/** Successes for a total roll: every five points is one success. */
+/** Successes for a total roll: every five points is one success, with no cap. */
 export const SUCCESS_TABLE = [
-  { min: 20, successes: 4, label: '20 or higher' },
+  { min: 20, successes: 4, label: '20 or higher (+1 per 5 more)' },
   { min: 15, successes: 3, label: '15 or higher' },
   { min: 10, successes: 2, label: '10 or higher' },
   { min: 5, successes: 1, label: '5 or higher' },
@@ -18,66 +18,94 @@ export const SUCCESS_TABLE = [
 export const LEVEL_TABLE = [25, 5, 5, 5, 8, 8, 8, 8, 12, 12, 12, 12]
 export const MAX_LEVEL = 12
 
+/** Dice sizes from largest to smallest: the "die steps" (p. 135). */
+export const DIE_STEPS = [12, 10, 8, 6, 4] as const
+
 export const STATUS_EFFECTS: StatusEffect[] = [
-  {
-    name: 'Afflicted',
-    effect: 'Take 1D6 damage at the start of your turn until end of scene. Stacks.',
-  },
   { name: 'Blind', effect: '-3 to all skill checks.' },
-  { name: 'Cover', effect: 'Half damage taken from all ranged attacks (apply before armor).' },
+  {
+    name: 'Cover',
+    effect:
+      'Half damage taken from all ranged attacks (apply before Armor). Granted by effects that grant Cover, and any large and sturdy terrain or objects.',
+  },
   {
     name: 'Deadly',
-    effect: 'Entering or starting a turn in this space deals damage specified by ability/effect.',
+    effect:
+      'Terrain effect. Entering or starting your turn in this space deals damage specified by the ability or effect.',
   },
   {
     name: 'Difficult',
-    effect: 'Entering difficult terrain costs 2 spaces of movement instead of 1.',
+    effect:
+      'Terrain effect. Entering difficult terrain costs 10 ft (2 spaces) of movement instead of 5 ft.',
+  },
+  { name: 'Disoriented', effect: 'Bonus to all skill checks becomes +0 and can’t be increased.' },
+  {
+    name: 'Entangled',
+    effect:
+      'Can’t move or be moved out of your space except by what is entangling you. Can be broken with a 2 success action skill check.',
   },
   { name: 'Fatigue', effect: 'Decrease the size of dice rolled for skill checks by 1. Stacks.' },
-  {
-    name: 'Grappled',
-    effect: 'Grappled targets move when either does, and ignore each other’s Dodge.',
-  },
+  { name: 'Haste', effect: '+1 Action on your turn. Stacks.' },
   {
     name: 'Immobile',
-    effect: 'Can’t swift attack, Dodge, Brace Armor, or leave your current space.',
+    effect: 'Can’t Brace Armor, Dodge, make Swift Attacks, or move out of your space.',
   },
   {
     name: 'Prone',
-    effect: 'Knocked down. Can’t use Dodge or leave your space. 1 Action to stand.',
+    effect:
+      'Knocked down. Can’t Dodge, and are Slow until you stand up. Lasts until you stand up. Costs 1 Action to stand.',
   },
   {
     name: 'Slow',
-    effect: 'Speed is cut in half. 2 stacks of Slow removes Slow and grants Immobile.',
+    effect:
+      'Speed is cut in half. If already Slow, gaining Slow again grants you Immobile instead.',
   },
-  { name: 'Stun', effect: 'Lose 1 Action on your turn. Stacks.' },
-  { name: 'Vigor', effect: '+1 Actions during your turn. Stacks.' },
+  {
+    name: 'Start of Turn',
+    effect:
+      'Any effect that deals ongoing damage at the start of someone’s turn. Lasts until the end of the scene, and ignores Armor. Stacks.',
+  },
+  {
+    name: 'Stun',
+    effect:
+      '-1 Action on your turn. Stacks. Stacks of Stun are removed after the turn it removes an action.',
+  },
 ]
 
 /** Statuses that a character sheet tracks as stacking counters. */
-export const STACKING_STATUSES = ['Afflicted', 'Fatigue', 'Stun', 'Vigor', 'Slow']
+export const STACKING_STATUSES = ['Fatigue', 'Haste', 'Start of Turn', 'Stun']
 
 export const DAMAGE_TYPES: DamageType[] = [
-  { name: 'Arcane', sources: 'Magic, Fey, and some old world tech.' },
+  {
+    name: 'Acid',
+    sources: 'Corrosive fluid, old world fuel rods, Fey cursed waters, and destructive chemicals.',
+  },
+  { name: 'Arcane', sources: 'Magic, Fey, old world tech, and relics.' },
   {
     name: 'Chaos',
-    sources: 'Abyss born creatures, powerful abilities, and old world tech.',
+    sources: 'Abyss creatures, powerful abilities, old world tech, and the eldritch.',
     ignoresArmor: true,
   },
-  { name: 'Cold', sources: 'Water, ice, and extreme cold weather.' },
-  { name: 'Crushing', sources: 'Weapons, blunt objects, strong forces.' },
-  { name: 'Electric', sources: 'Energy, electricity, and violent storms.' },
-  { name: 'Fire', sources: 'Fire, extreme heat, and burning land.' },
-  { name: 'Holy', sources: 'Divine, angelic, and radiant power.' },
-  { name: 'Necrotic', sources: 'Demonic, death, and shadow power.' },
-  { name: 'Piercing', sources: 'Weapons, pointed objects, sharp forces.' },
-  { name: 'Poison', sources: 'Toxins, monsters, and plants.' },
-  { name: 'Slashing', sources: 'Weapons, sharp objects, slicing forces.' },
-  { name: 'Sonic', sources: 'Sound, wind, and force based abilities.' },
-  { name: 'Stone', sources: 'Rocks, metal, and old world tech.' },
+  { name: 'Cold', sources: 'Water, ice, weather, and elementals.' },
+  { name: 'Crushing', sources: 'Weapons, blunt objects, strong forces, and the environment.' },
+  { name: 'Electric', sources: 'Energy, tech, storms, and elementals.' },
+  { name: 'Fire', sources: 'Fire, heat, lava, and elementals.' },
+  {
+    name: 'Holy',
+    sources: 'Divine entities, radiant powers, angels, and prayer and ritual blessed objects.',
+  },
+  {
+    name: 'Necrotic',
+    sources: 'Demonic entities, dead powers, undead, and worship and ritual cursed objects.',
+  },
+  { name: 'Piercing', sources: 'Weapons, pointed objects, sharp forces, and the environment.' },
+  { name: 'Poison', sources: 'Animals, toxins, plants, and monsters.' },
+  { name: 'Slashing', sources: 'Weapons, bladed objects, slicing forces, and the environment.' },
+  { name: 'Sonic', sources: 'Sound, wind, pressures, and elementals.' },
+  { name: 'Stone', sources: 'Rocks, metals, tech, and elementals.' },
   {
     name: 'Stress',
-    sources: 'Social skills, pressure, exploration, and some old world tech.',
+    sources: 'Social skills, exploration, mental forces, and old world tech.',
     ignoresArmor: true,
   },
 ]
@@ -86,66 +114,71 @@ export const COMBAT_ACTIONS: CombatAction[] = [
   {
     name: 'Basic Attack',
     cost: '1 Action',
-    description: 'Roll a combat skill check to hit. If you hit roll damage.',
+    description: 'Roll a combat skill check to hit. If you hit, roll damage.',
   },
   {
     name: 'Brace Armor',
-    cost: 'Free',
+    cost: 'Armor',
     description:
-      'After damage dice are rolled, reduce your Armor by 1 until the end of the scene to set all damage dice of the attack to 1.',
+      'After damage dice are rolled, reduce your Armor by 1 until the end of the scene and set all damage dice to their lowest possible side. Your remaining Armor still reduces the damage.',
   },
   {
     name: 'Change Gear',
     cost: '1 Action',
-    description: 'Change what you have on hand or pull things from a container.',
-  },
-  {
-    name: 'Diplomacy',
-    cost: '2 Actions',
-    description:
-      'Ignores Dodge. Roll a social skill check and deal Stress damage equal to the total roll to one target in the scene per success on the skill check.',
+    description: 'Change what you have on hand or pull something from a nearby container.',
   },
   {
     name: 'Delay',
     cost: '2 Actions',
     description:
-      'Choose a combat action or ability that costs 2 Actions or less. You can use it anytime before your next turn without paying its Action cost.',
+      'Choose an action or ability that costs 1 Action or less. You can use it anytime before your next turn on other people’s turns.',
+  },
+  {
+    name: 'Diplomacy',
+    cost: '2 Actions',
+    description:
+      'Can’t be Dodged. Roll a social skill check, and deal Stress damage equal to the total roll to one target in the scene per success.',
+  },
+  {
+    name: 'Dodge',
+    cost: 'Stamina Dice',
+    description:
+      'When you are hit, you may spend 2 Stamina dice per success on an incoming attack to Dodge the attack, causing it to miss you. You don’t roll the dice you spend.',
   },
   {
     name: 'Grapple',
     cost: '1 Action',
     description:
-      'Make an action skill check to grapple. While grappled both of you take up the same space, ignore Dodge, are Slow, and move when either moves.',
+      'Roll an action skill check. On 2+ successes you give someone within 5 ft the Entangled status effect. They move with you when you move.',
   },
   {
     name: 'Move',
     cost: '1 Action',
-    description:
-      'Move up to your Speed spaces. You may take other actions during the movement (ex: Move 2 spaces, attack, move 2 more).',
-  },
-  {
-    name: 'Run',
-    cost: '2 Actions',
-    description:
-      'Move up to three times your Speed spaces. Until the start of your next turn you miss all attacks, and do not trigger Swift Attacks.',
+    description: 'Move up to your Speed. You may take other actions during the movement.',
   },
   {
     name: 'Scene Attack',
     cost: 'N/A',
     description:
-      'Bonus damage to any attack that uses part of the scene to your advantage. +1D8 damage to the attack. If a skill check is required then instead +2D6 damage per success on the skill check.',
+      'Bonus damage to any attack or ability that uses the scene to your advantage: +2D4 damage, or +2D6 damage per success if a skill check is required. It still rolls to hit. Flanking counts.',
   },
   {
-    name: 'Skill Check',
+    name: 'Skill Check & Interact',
     cost: '1 Action',
     description:
-      'If a specific task or challenge requires a skill check, it costs 1 Action to make that roll. Does not apply to Scene Attacks.',
+      'Make a skill check in combat (not for Scene Attacks), interact with something, or perform any simple action that isn’t specified.',
+  },
+  {
+    name: 'Sprint',
+    cost: '2 Actions',
+    description:
+      'Move up to twice your Speed. Until the start of your next turn, you miss with all attacks and do not trigger Swift Attacks.',
   },
   {
     name: 'Swift Attack',
-    cost: 'Free Action',
+    cost: 'N/A',
     description:
-      'When someone makes a ranged attack in melee reach, or leaves your melee reach, you get a free basic melee attack against them.',
+      'When someone makes a ranged attack in your melee reach, or fully leaves your melee reach, you get a free 1 success basic melee attack against them.',
   },
 ]
 
@@ -157,206 +190,343 @@ export interface RuleSection {
 
 export const CORE_RULES: RuleSection[] = [
   {
-    title: 'Dice Rolls',
-    page: 99,
+    title: 'Skill Checks',
+    page: 135,
     points: [
-      'When you try something that has a meaningful consequence or chance of failure, roll 1D12 and add a bonus based on your skills.',
-      'Every five points of the total is one Success. The harder the challenge the more successes it needs. Successes add up until the challenge is overcome.',
-      'A roll of 1 on the die is a failure regardless of bonus, and -1 Success (if applicable).',
-      'Rounding: always round down unless told otherwise. Doubling or multiplying increases the dice rolled unless increasing a flat number.',
+      'When you try something with a chance of failure, roll 1D12 and add a bonus based on your skills. Every five points of the total is one success.',
+      'A roll of 1 is a failure regardless of bonus, and -1 success (if applicable). Successes from multiple rolls add up until the challenge is overcome.',
+      'Rounding: always round down. Doubling or multiplying doubles the dice rolled unless told otherwise.',
+      'Die steps go D12 > D10 > D8 > D6 > D4 (max D12, min D4).',
     ],
   },
   {
     title: 'Failing Skill Checks',
-    page: 99,
+    page: 135,
     points: [
-      'When you fail a skill check, the same roll cannot be attempted again until the situation changes, a short or long rest is taken, or you take 1 stack of Fatigue to attempt the roll one more time and add to your current successes.',
-    ],
-  },
-  {
-    title: 'Help',
-    page: 99,
-    points: [
-      'Allies can Help with a skill check if it’s a challenge other people can assist with. For physical tasks they must also be close.',
-      'An ally can only Help if they have the same or higher rank in the skill than you do. When an ally Helps, double your bonus to the roll.',
+      'A failed challenge can’t be attempted again until the situation, challenge, or your tools change, a long rest is taken, or you take 1 Fatigue to attempt the roll one last time (once per challenge).',
+      'You can always choose to fail any skill check or roll, and treat it as rolling 1 on all dice.',
     ],
   },
   {
     title: 'Scenes & Initiative',
-    page: 99,
+    page: 135,
     points: [
       'A scene is a complete encounter of fighting, talking, or exploring.',
-      'High stakes or complex scenes use Initiative: a Volition skill check. Turns go in groups by number of successes, highest first. In a group all enemies go first, then players.',
+      'If a scene has high stakes, involves combat, is complex, or is time sensitive, roll Initiative: a Volition skill check. Highest successes go first; on ties enemies go first.',
     ],
   },
   {
-    title: 'Short Rest',
-    page: 100,
+    title: 'Resolve',
+    page: 136,
     points: [
-      'Half an hour where your group slows down and composes themselves. You can take two short rests in a day.',
-      'You may spend Skill Points during any rest. “Per rest” abilities reset on a short or long rest.',
-      'Taking a rest in a dangerous place increases the difficulty of challenges in the area by +1 success needed.',
+      'Resolve is how much you can shrug off or ignore. Damage you take reduces your Resolve, which can’t go below 0.',
+      '0 Resolve is not death: you’re exhausted and your turn in combat is skipped. If you’re healed from 0, you can take your turn this round. Your space counts as unoccupied Difficult terrain.',
+      'If your Resolve was ever 0 during combat, gain 1 Fatigue after combat ends.',
+      'Dying: while at 0 Resolve, if you take damage on 3 separate rounds in combat (or 3 separate times out of combat), you die. The count resets every time you heal.',
     ],
   },
   {
-    title: 'Long Rest',
-    page: 100,
+    title: 'Stamina',
+    page: 137,
     points: [
-      'Eight hours of rest. A long rest heals your Stamina to full and resets “per day” abilities.',
-      'All Fatigue is removed with a long rest that includes a meal and drinks (Filling Rations and Restful Sleep or better).',
+      'Stamina is a pool of dice. At the start of the day put dice in front of you equal to your Stamina. The Recover Strength rest action, or a long rest, refills it.',
+      'Spend 1 Stamina die to add it to any roll you make (once per roll), even after the roll if nothing else has happened.',
+      'After spending a die, reduce it by 1 step (D12 > D10 > D8 > D6 > D4) and return it to your pool. A spent D4 is removed until the pool is refilled.',
+      'If Stamina is ever negative, attacks and skill checks against you gain +1 success per point of negative Stamina.',
+    ],
+  },
+  {
+    title: 'Helping',
+    page: 137,
+    points: [
+      'When someone Helps, they spend one of their Stamina dice and add it to the roll. Both people must be able to perform the action, and both pay any cost or consequence.',
     ],
   },
   {
     title: 'Fatigue',
-    page: 100,
+    page: 137,
     points: [
-      'Fatigue reduces the dice you roll for a skill check to one size smaller (D12 to D10, D10 to D8, etc). Minimum D4.',
-      'Gain Fatigue for every 3 hours of exploration without a rest, for each long rest without water or food that day, and for resting in dangerous or intense weather.',
+      'Fatigue reduces the dice you roll for skill checks by one size per stack (minimum D4). It is only removed by a full and hearty meal and a restful sleep.',
+      'Gain Fatigue for dropping to 0 Resolve in combat, a full day without food or drink, skipping sleep on a long rest (2), every three exploration scenes without a rest, and each scene in dangerous conditions without protection.',
     ],
   },
   {
     title: 'Social Scenes',
-    page: 100,
+    page: 138,
     points: [
-      'The main skills are Bluff, Charm, Intimidate, and Negotiate. Most social checks need some amount of successes to convince the person.',
-      'Some people have an Attitude that makes some skills grant bonus or negative successes, and a set amount of Patience.',
+      'Social checks need some amount of successes to convince the person.',
+      'Attitude changes how people respond to skills; Patience is how long they listen; Reputation is what factions have heard about the group.',
+    ],
+  },
+  {
+    title: 'Carry Load & Coins',
+    page: 139,
+    points: [
+      'You start with a carry load of 10 item space. Over your carry load you are Slow. You can drag twice your carry load, and are Immobile dragging more.',
+      'Clothes and one-handed things take 1 item space. Armor and two-handed things take 2. Everything else takes 1 unless it says otherwise.',
+      'You can have two things on hand. Every 500 coins take up 1 item space (round down).',
+      '12 copper = 1 silver. 1 gold = 100 silver. Traders buy equipment for a tenth of its listed cost.',
     ],
   },
   {
     title: 'Exploration',
-    page: 100,
+    page: 140,
     points: [
-      'Without a Swim or Fly speed you swim at half your Speed and can’t fly.',
-      'Falling deals 1D6 Stress damage per 10 feet. Unspecified hazards deal 1D6 damage.',
-      'Traveling unprotected through dangerous areas deals 1D6 Stress damage every 10 minutes or check outside of combat.',
+      'Falling deals 1D6 Stress per 10 ft. Unspecified hazards deal 2D6 Stress. Being knocked into a wall deals 2D6 Stress.',
+      'Hostile sites have a Site Rank, added to successes needed for skill checks and to Treasure Rolls.',
+      'Dim light and darkness count as Blind (-3). You swim at half Speed and can’t fly without a Fly Speed.',
     ],
   },
   {
-    title: 'Carry Load',
-    page: 101,
+    title: 'Sleep & Rest Quality',
+    page: 140,
     points: [
-      'You start with a carry load of 10 item space, increased by Brawn and equipment.',
-      'Clothes and things that take one hand take 1 item space. Armor and two-handed things take 2. Everything else takes 1 unless it says otherwise.',
-      'What you have on hand and anything you’re wearing counts. Every 1,000 coins take up 1 item space.',
-      'You can drag twice as much as you can carry. Over your carry load you become Slow; over what you can drag you become Immobile.',
+      'No Rest (skip sleep on a long rest): 2 Fatigue. Poor Rest: 1 Fatigue. Normal Rest: no effect.',
+      'Restful Sleep: clears all Fatigue with a hearty meal. Enhanced Sleep: +1 to skill checks until the end of the day, and clears all Fatigue with a hearty meal.',
     ],
   },
   {
-    title: 'Food & Sleep',
-    page: 101,
+    title: 'Short Rest',
+    page: 142,
     points: [
-      'No Food: +1 Fatigue. Basic Rations: no bonus. Filling Rations: 1 reroll until your next rest. Extravagant Rations: 2 rerolls until your next rest.',
-      'Poor Sleep: +1 Fatigue. Normal Sleep: no bonus. Restful Sleep: 1 reroll at the start of every scene today. Enhanced Sleep: 2 rerolls at the start of every scene today.',
+      'Half an hour of light work, a meal break, or sitting down to recover. You can take two short rests in a day.',
+      'Take one rest action. Eat a ration to take more: Rations +1, Filling +2, Extravagant +3.',
+      'Skill Points can be spent during any rest. Armor restores to full.',
     ],
   },
   {
-    title: 'Travel Actions',
-    page: 101,
+    title: 'Long Rest',
+    page: 142,
     points: [
-      'Once a day when traveling, each player chooses one travel action. Players choosing the same action add their successes together.',
-      'Push On, Scout (Perception), Hunt (combat), Relax, Pore Over Maps (History), Search (knowledge: 2D12 silver per success), Study Trinket, Prepare, Perform, Practice, Bottle Magics (Arcana), Talk (social).',
+      'Ten hours. Take three rest actions. Taking a long rest ends the day.',
+      'Fully restores your Resolve, Stamina, MP, and all uses of “per rest” and “per day” abilities.',
+      'A long rest in a Hostile Site raises the difficulty of challenges in the area by +1 success needed.',
     ],
+  },
+]
+
+export interface RestAction {
+  name: string
+  effect: string
+}
+
+export const REST_ACTIONS: RestAction[] = [
+  {
+    name: 'Recover Abilities',
+    effect: 'Restore all uses of your “per rest” abilities and effects.',
+  },
+  {
+    name: 'Recover Resolve',
+    effect: 'Roll a Medicine check and heal Resolve equal to the total roll to anyone in the rest.',
+  },
+  {
+    name: 'Recover Strength',
+    effect:
+      'Refill your Stamina pool to max. If you have MP also roll an Arcana check and restore MP equal to twice the total roll.',
+  },
+  {
+    name: 'Tinker With',
+    effect:
+      'Change the effect, target, or other part of an item, ability, or effect you have that says it can be changed during a rest.',
+  },
+  {
+    name: 'Prepare for Battle',
+    effect:
+      'Add a D4 to your Stamina pool in your next combat today. Roll a combat skill check and increase the dice size once per success.',
+  },
+  {
+    name: 'Motivate Others',
+    effect:
+      'Roll a social skill check. For each success someone else in the rest adds +1D6 to all rolls they make during this rest.',
+  },
+  {
+    name: 'Fill a Book',
+    effect:
+      'Roll a knowledge skill check and increase the silver value of a book or datapad by twice the total roll. It gives +1 to a knowledge check of your choice per 100 silver value.',
+  },
+  {
+    name: 'Study an Item',
+    effect:
+      'If you have a Magic or Tech Item, make a skill check to figure it out, and add your successes to the total needed.',
+  },
+  {
+    name: 'Pick Locks',
+    effect:
+      'Apply your Finesse rank to the total successes on all locks or lockpicking checks in the room or area you are resting in.',
+  },
+  {
+    name: 'Uplift Others',
+    effect:
+      'Roll a Perform check. For each success someone else in the rest repeats the effects of one rest action they have already taken.',
+  },
+  {
+    name: 'Care for Mount',
+    effect:
+      'Restore your mount’s Loyalty to full (costs 1 ration), or repair a vehicle (30 silver per point of durability).',
+  },
+  {
+    name: 'Steel Yourself',
+    effect:
+      'Roll a Volition check. Gain 2 rerolls per success, usable on any roll until your next short or long rest.',
+  },
+]
+
+export const TRAVEL_ACTIONS: RestAction[] = [
+  {
+    name: 'Push On',
+    effect:
+      'Skip taking a break and push forward. Roll an extra time for travel today. Counts as everyone taking only this action.',
+  },
+  { name: 'Prepare', effect: 'Your next travel action is treated as rolling double.' },
+  {
+    name: 'Relax',
+    effect: 'Gain the benefit of 3 rest actions of your choice (not Study an Item).',
+  },
+  {
+    name: 'Scout',
+    effect: 'Roll a Perception check. All other travel actions today gain +1D6 per success.',
+  },
+  {
+    name: 'Hunt',
+    effect:
+      'Roll a combat skill check and gain 1 basic ration per success, or 1 filling ration per 2 successes.',
+  },
+  {
+    name: 'Talk',
+    effect:
+      'Share a story, rumor, or details about yourself. Roll a social skill check and grant everyone +1D6 max Resolve per success until the end of this adventure.',
+  },
+  {
+    name: 'Search',
+    effect:
+      'Roll a knowledge skill check and gain 4D6 silver per success, or search for a safe place to rest (2 successes, 3 in dangerous areas).',
+  },
+  {
+    name: 'Study an Item',
+    effect: 'Make a skill check to figure out a Magic or Tech Item.',
+  },
+  {
+    name: 'Bottle Magic',
+    effect:
+      'Roll an Arcana check and create a Simple Mana Potion that restores 2D6 MP per success.',
+  },
+  {
+    name: 'Study Maps',
+    effect:
+      'If you have maps of the area, roll a History check and gain +1 travel rolls per success.',
+  },
+  {
+    name: 'Practice',
+    effect:
+      'Roll an action skill check of your choice, and gain +1 to that skill until the end of the day.',
+  },
+  {
+    name: 'Perform',
+    effect: 'Roll a Perform check and grant anyone in the rest +1 travel action per success.',
   },
 ]
 
 export const COMBAT_RULES: RuleSection[] = [
   {
-    title: 'Actions & Rounds',
-    page: 103,
+    title: 'Initiative, Actions & Rounds',
+    page: 148,
     points: [
-      'Each player and enemy has 1 turn per round in initiative order. Players have 2 Actions on their turn.',
-      'A round is when everyone in the scene has taken a turn, roughly 10 seconds of in-game time.',
+      'Initiative is a Volition skill check, grouped by successes. Players with the same successes choose their order.',
+      'A round is when everyone has taken a turn (about 10 seconds). Players have 2 Actions on their turn.',
     ],
   },
   {
-    title: 'Stamina',
-    page: 103,
+    title: 'Grid Spaces & Size',
+    page: 148,
     points: [
-      'Stamina represents the wounds you can shrug off and stress you can handle. 0 Stamina is not death: you’re exhausted and unable to take actions.',
-      'Your turn in combat is skipped while at 0 Stamina. If you hit 0 during combat, after combat ends you are set to 0 regardless of later healing in that fight.',
-      'While at 0 Stamina, if you take damage on three separate rounds during a combat scene (or three different times out of combat), you die. The count resets every time you are healed.',
+      'Each grid space is 5 ft. Small and Medium occupy 1 space. Large occupy 2 to 4 (often 2x2). Giant occupy 5 to 9 (often 3x3). Anything larger is Monstrous.',
+      'Small creatures can share a space with 1 Medium or larger creature, or 2 other Small creatures, and can occupy enemies’ spaces.',
+      'Large creatures may gain Stun to take up 1 space instead. Giants may gain Stun to take up 2x2.',
+    ],
+  },
+  {
+    title: 'Push & Pull',
+    page: 149,
+    points: [
+      'Forced movement does not trigger Swift Attacks. Knocked into a wall or a person, the target takes 2D6 Stress and the movement ends (allies take no damage).',
     ],
   },
   {
     title: 'Attacking',
-    page: 103,
+    page: 150,
     points: [
-      'Roll a combat skill check (Offense, Defense, Health, or Guns). One or more successes is a hit.',
-      'Melee attacks hit an adjacent space or your own space. Reach increases melee range by +1 (stacks). Ranged attacks specify a max range in spaces.',
-      'A roll of 12 on the die when rolling to hit is a Critical Hit. Critical Hit Threshold lowers the number needed (12 to 11+, etc). It stacks.',
-      'If an ability hits multiple people or an area, everyone chooses to Dodge separately. Abilities which ignore Dodge do not roll to hit unless they have “per success” effects.',
+      'Roll a combat skill check. One or more successes is a hit. Melee reaches 5 ft; Reach adds +5 ft (stacks). Ranged attacks need line of sight.',
+      'Rays cover their range in a straight line. Cones widen by 1 space for every space out.',
+      'A 12 on the die to hit is a Critical Hit. Critical Threshold lowers the number needed (12 to 11+, etc) and stacks.',
     ],
   },
   {
     title: 'Dodge',
-    page: 104,
+    page: 153,
     points: [
-      'After a roll to hit, before damage is rolled, spend 1 Dodge per success rolled to cause the attack to miss. Then reduce your max Dodge by 1 until the end of the scene.',
-      'At the start of your turn your Dodge refills to max. If Dodge is ever negative, attacks against it gain +1 success per negative point.',
+      'When you are hit, you may spend 2 Stamina dice per success on the attack to Dodge it, causing it to miss. You don’t roll the dice you spend.',
+      'Dodge after the roll to hit, but before any damage is rolled.',
+      'The rules on p. 150 instead say Dodge costs 1 + the total successes in Stamina dice. This app follows pp. 152–153 (2 per success).',
     ],
   },
   {
-    title: 'Armor',
-    page: 104,
+    title: 'Armor & Brace Armor',
+    page: 150,
     points: [
-      'When you take damage, subtract your Armor. If Armor reduces the damage to 0 or less, you instead take 1 damage.',
-      'At the end of combat your Armor refills to max. If Armor is ever negative, attacks against it gain +3 damage per negative point.',
-      'Brace Armor: after damage dice are rolled, reduce your Armor by 1 until the end of the combat scene to set all damage dice of the attack to 1.',
-    ],
-  },
-  {
-    title: 'Combat Spaces',
-    page: 104,
-    points: [
-      'Combat takes place on a grid of 5 foot spaces. A space holds 1 creature or object.',
-      'Small and Medium occupy 1 space. Large occupy 2 to 4 (often 2x2). Giant occupy 5 to 9 (often 3x3). Anything larger is Monstrous: both a creature and terrain.',
+      'When you take damage, subtract your current Armor. Armor restores to full at the end of each combat scene, short rest, and long rest. Start of turn damage ignores Armor.',
+      'If Armor is ever negative, attacks against you gain +1D6 damage per negative Armor.',
+      'Brace Armor: after damage dice are rolled, spend 1 Armor (until the end of the scene) to set all damage dice to their lowest side. Your remaining Armor still applies.',
     ],
   },
   {
     title: 'Resistance, Immunity & Vulnerable',
-    page: 105,
+    page: 151,
     points: [
-      'Resistance: half damage from that type (after Armor). Immunity: no damage from that type. You need it for all damage types of an attack.',
-      'Vulnerable: double damage from that type (after Armor). You only need to be Vulnerable to one type of an attack.',
-      'Vulnerable and Resistance to the same type cancel out. Vulnerable reduces Immunity to Resistance. None of these stack.',
-      'All damage that happens at the start of someone’s turn ignores their Armor.',
+      'Resistance: half damage from that type (after Armor). Immunity: no damage. You need it for all damage types of an attack; partial Immunity counts as Resistance.',
+      'Vulnerable: double damage from that type (after Armor). One type is enough.',
+      'Vulnerable and Resistance cancel out. Vulnerable reduces Immunity to Resistance. None of these stack.',
     ],
   },
 ]
 
 export const COMBAT_RESOURCES = [
   {
-    name: 'Ability Points (AP)',
-    formula: 'Volition rank x 3',
-    text: 'Only available in a combat scene. Start full; refill to full after every full round you don’t use or spend AP.',
+    name: 'Stamina',
+    formula: 'Dice from your armor and shield',
+    text: 'A pool of dice that fills at the start of the day. Spend dice to add to rolls, Help, and Dodge. Refills with Recover Strength or a long rest.',
   },
   {
     name: 'Deft & Brutal Ire',
     formula: 'Acrobatics rank = max Deft Ire; Brawn rank = max Brutal Ire',
-    text: 'Only available in a combat scene. Start at 0 and reset to 0 at the end of every scene. Two separate pools.',
+    text: 'Only available in a combat scene. Both start at 0 and reset to 0 at the end. Two separate pools.',
   },
   {
-    name: 'Dice Pool',
+    name: 'Focus Points (FP)',
+    formula: 'Volition rank x 3',
+    text: 'Only available in a combat scene. Starts empty, and refills to full after every full round in combat you don’t spend FP.',
+  },
+  {
+    name: 'Influence',
     formula: 'Perform rank x 2',
-    text: 'Only available in a combat scene. Starts empty. When full, adding a die may instead increase 1 die in the pool by 1 size (max D12). Each style uses a different Perform skill.',
+    text: 'Only available in a combat scene. A pool of dice that starts empty and resets at the end. When full, adding a die may instead grow one die by a size (max D12). Each style uses a different Perform skill.',
   },
   {
     name: 'Magic Points (MP)',
     formula: 'Arcana rank x 10',
-    text: 'Start full at the start of the day, spent by abilities. Restore during short rests with an Arcana skill check (2x the total roll); a long rest restores all.',
+    text: 'Tracked in and out of combat. Starts full at the start of the day. Restore during rests with Recover Strength (an Arcana check, twice the total roll); a long rest restores all.',
   },
 ]
 
-/** Base starting silver. Updated to 300 for the current rules (Beta 3 printed 1,200). */
+/** Base starting silver (p. 130). */
 export const STARTING_SILVER = 300
 
 export const STARTING_WEALTH_RULES = [
   'You start with 300 silver. Gain +1D6 silver for each unspent Skill Point you have.',
-  'Gain 1D6 x 10 silver for every Background you have, and every rank you have in History, Streetwise, and Wilderness.',
-  'Gain 2D6 x 10 silver for every skill you have at rank 3 or higher, every rank you have in Perform, every Perform skill at rank 1 or higher, and every rank you have in Ride.',
-  'Gain 200 silver for: having rank 3 in 1 or more knowledge skills; every language known past the first 3; having at least rank 1 in 8 different skills; not having any skills at rank 4 or higher.',
-  'During character creation only, you can spend Skill Points to gain silver directly: 1,000 silver per Skill Point. Skill Points spent this way cannot be recovered.',
-  'You start with a free set of Simple clothes. All clothes grant 3 Dodge and 0 Armor.',
+  'Gain 1D6 x 5 silver for every Background you have, and every rank you have in History, Streetwise, and Wilderness.',
+  'Gain 2D6 x 5 silver for every skill at rank 3 or higher, every rank in Perform, every Perform skill at rank 1 or higher, and every rank in Ride.',
+  'Gain 100 silver for each: rank 3 in any knowledge skill; every language known past the first 2; rank 1 in 8 or more skills; no skill at rank 4 or higher.',
+  'Gain 150 silver when you share your story with the group.',
+  'You start with Simple clothes. Wearing clothes or no armor gives 3D10 Stamina and 0 Armor.',
 ]
 
 export const CURRENCY = { copperPerSilver: 12, silverPerGold: 100 }

@@ -2,309 +2,751 @@
   {
     "id": "backpack",
     "name": "Backpack",
+    "category": "Adventure Gear",
     "carry": 1,
-    "cost": 50,
-    "costText": "50s"
-  },
-  {
-    "id": "implement_orb_rod_spellbook",
-    "name": "Implement (Orb, Rod, Spellbook)",
-    "carry": 1,
-    "cost": 300,
-    "costText": "300s"
+    "summary": "Container with 6 carry load. Pulling things out of it costs 2 Actions.",
+    "description": "A simple bag to carry things. Container with 6 carry load. Takes up 1 item space when empty or worn; otherwise takes up as much space as what it's holding +1.\nPulling anything out of it during combat with the Change Gear action costs 2 Actions.\nYou can only wear one backpack at a time.",
+    "cost": 25,
+    "costText": "25s"
   },
   {
     "id": "backpack_haulers",
     "name": "Backpack, Haulers",
-    "carry": 2,
-    "cost": 250,
-    "costText": "250s"
-  },
-  {
-    "id": "implement_enchanted",
-    "name": "Implement, Enchanted",
-    "carry": 1,
-    "cost": null,
-    "costText": "Var."
-  },
-  {
-    "id": "barbed_wire_per_10_feet",
-    "name": "Barbed Wire (per 10 feet)",
-    "carry": 2,
-    "cost": 100,
-    "costText": "100s"
-  },
-  {
-    "id": "ink_per_1_bottle",
-    "name": "Ink (per 1 bottle)",
-    "carry": 1,
-    "cost": 10,
-    "costText": "10s"
-  },
-  {
-    "id": "barrel_crate",
-    "name": "Barrel / Crate",
+    "category": "Adventure Gear",
     "carry": 3,
-    "cost": 100,
-    "costText": "100s"
-  },
-  {
-    "id": "ladder_per_10_feet",
-    "name": "Ladder (per 10 feet)",
-    "carry": 3,
-    "cost": 20,
-    "costText": "20s"
-  },
-  {
-    "id": "bedroll",
-    "name": "Bedroll",
-    "carry": 1,
-    "cost": 25,
-    "costText": "25s"
-  },
-  {
-    "id": "locks",
-    "name": "Locks",
-    "carry": 1,
-    "cost": null,
-    "costText": "Var."
-  },
-  {
-    "id": "binoculars",
-    "name": "Binoculars",
-    "carry": 1,
-    "cost": 300,
-    "costText": "300s"
-  },
-  {
-    "id": "musical_instrument_small",
-    "name": "Musical Instrument, Small",
-    "carry": 1,
-    "cost": 300,
-    "costText": "300s"
-  },
-  {
-    "id": "bolt_cutters",
-    "name": "Bolt Cutters",
-    "carry": 1,
-    "cost": 60,
-    "costText": "60s"
-  },
-  {
-    "id": "musical_instrument_large",
-    "name": "Musical Instrument, Large",
-    "carry": 2,
-    "cost": 450,
-    "costText": "450s"
-  },
-  {
-    "id": "book_blank_100_pages",
-    "name": "Book, Blank (100 pages)",
-    "carry": 1,
-    "cost": 25,
-    "costText": "25s"
-  },
-  {
-    "id": "pickaxe",
-    "name": "Pickaxe",
-    "carry": 1,
+    "summary": "Container with 12 carry load. Pulling things out of it costs 2 Actions.",
+    "description": "A large bag with straps and extra packs to carry additional tools.\nContainer with 12 carry load. Takes up 3 item space when empty or worn; otherwise takes up as much space as what it's holding +3.\n-10 feet to Speed while carried or worn.\nPulling anything out of it during combat with the Change Gear action costs 2 Actions.\nYou can only wear one backpack at a time.",
     "cost": 75,
     "costText": "75s"
   },
   {
-    "id": "book_false",
-    "name": "Book, False",
+    "id": "bandolier",
+    "name": "Bandolier",
+    "category": "Adventure Gear",
     "carry": 1,
-    "cost": 50,
-    "costText": "50s"
+    "summary": "Allows you to use different ammo types in the same reload.",
+    "description": "A sash for holding ammo. Sometimes worn as a belt.\nWhile wearing this, reloading a gun costs twice as many reloads of ammo, and requires two different types of ammo.\nWhile wearing this, when you attack, you can choose the effects of any ammo you are carrying for the attack.",
+    "cost": 530,
+    "costText": "530s"
   },
   {
-    "id": "portable_ram",
-    "name": "Portable Ram",
+    "id": "bedroll",
+    "name": "Bedroll",
+    "category": "Adventure Gear",
     "carry": 1,
-    "cost": 250,
-    "costText": "250s"
-  },
-  {
-    "id": "candle_per_10_candles",
-    "name": "Candle (per 10 candles)",
-    "carry": 1,
-    "cost": 10,
-    "costText": "10s"
-  },
-  {
-    "id": "rations_basic_per_10_rests",
-    "name": "Rations, Basic (per 10 rests)",
-    "carry": 3,
+    "summary": "Counts as a normal rest in calm weather.",
+    "description": "A sleeping bag that's more comfortable than sleeping on the ground or dirt.\nCounts as normal rest in calm weather. No effect if exposed to harsh weather conditions.",
     "cost": 40,
     "costText": "40s"
-  },
-  {
-    "id": "chain_per_30_feet",
-    "name": "Chain (per 30 feet)",
-    "carry": 1,
-    "cost": 120,
-    "costText": "120s"
-  },
-  {
-    "id": "rations_filling_per_5_rests",
-    "name": "Rations, Filling (per 5 rests)",
-    "carry": 2,
-    "cost": 100,
-    "costText": "100s"
-  },
-  {
-    "id": "chalk_per_10_pieces",
-    "name": "Chalk (per 10 pieces)",
-    "carry": 1,
-    "cost": 10,
-    "costText": "10s"
-  },
-  {
-    "id": "rations_extravagant_per_1_rest",
-    "name": "Rations, Extravagant (per 1 rest)",
-    "carry": 1,
-    "cost": 240,
-    "costText": "240s"
   },
   {
     "id": "cooking_set",
     "name": "Cooking Set",
+    "category": "Adventure Gear",
     "carry": 3,
-    "cost": 175,
-    "costText": "175s"
+    "summary": "Tools for cooking. Cooked rations also heal +2D6 Resolve.",
+    "description": "Pots, pans, knives, and tools for cooking and preparing food.\nRations or food cooked with this heal 2D6 Resolve in addition to their normal effects.\nUsing the cooking set makes the food count as a hearty meal.\nIf you have a cooking related Perform skill, add +1 to the heal per success on a skill check.",
+    "cost": 55,
+    "costText": "55s"
   },
   {
-    "id": "rope_dwarven_per_60_feet",
-    "name": "Rope, Dwarven (per 60 feet)",
-    "carry": 3,
-    "cost": 100,
-    "costText": "100s"
-  },
-  {
-    "id": "crowbar",
-    "name": "Crowbar",
+    "id": "enchanters_tome",
+    "name": "Enchanter's Tome",
+    "category": "Adventure Gear",
     "carry": 1,
-    "cost": 30,
-    "costText": "30s"
+    "summary": "Doubles successes when trying to understand a magic item.",
+    "description": "A guide to how magic and spells interacts with objects and relics.\nWhen taking the Study an Item rest action or travel action, doubles the successes you roll if the item is a Magic Item.",
+    "cost": 425,
+    "costText": "425s"
   },
   {
-    "id": "rope_elven_per_60_feet",
-    "name": "Rope, Elven (per 60 feet)",
+    "id": "implement",
+    "name": "Implement",
+    "category": "Adventure Gear",
+    "carry": 1,
+    "summary": "Basic implement that has a single magic ability.",
+    "description": "A magic infused item. Covers orbs, rods, and spellbooks.\nAn implement takes 1 hand to use, and gives +20 maximum MP while on hand.\nImplements come in three types:\nOrb Orb Orb Sight Rod Rod Rod Roar Spellbook Spellbook Spellbook Step",
+    "cost": 90,
+    "costText": "90s"
+  },
+  {
+    "id": "implement_enchanted",
+    "name": "Implement, Enchanted",
+    "category": "Adventure Gear",
+    "carry": 1,
+    "summary": "Advanced implement that has an additional magic ability.",
+    "description": "A specialized implement that carries a more powerful enchantment.\nAn enchanted implement takes 1 hand to use, and gives +20 maximum MP while on hand.\nThere are multiple enchanted implements:\nOrb Sight, Diviner's Orb Orb Orb Foresight Orb Sight, Patient Sphere Orb Orb Mind Orb Sight, Resolute Crystal Orb Orb Body Rod Roar, Earth Rod Rod Earth Bind Rod Roar, Magus Rod Rod Magus Implosion Rod Roar, Storm Rod Rod Storm Bolt Spellbook Step, Gladiator's Tome Spellbook Spellbook Tackle Spellbook Step, Sage's Spellbook Spellbook Spellbook Wisdom Spellbook Step, Sorcerer's Book Spellbook Spellbook Sorcery",
+    "cost": 315,
+    "costText": "315s"
+  },
+  {
+    "id": "implement_mystic",
+    "name": "Implement, Mystic",
+    "category": "Adventure Gear",
     "carry": 2,
-    "cost": 200,
-    "costText": "200s"
+    "summary": "Expert's implement that can record magic abilities from other items.",
+    "description": "Infused with magic this enchanted object has infinite potential.\nA mystic implement takes 1 hand to use, and gives +20 maximum MP while on hand.\nThis can copy the abilities of other items of their type. Copying is a Tinker With rest action, and adds all copied abilities to the list of abilities this item provides.\nMystic implements come in three types:\nMystic Orb Orb Mystic Insight Mystic Rod Rod Mystic Missiles Mystic Spellbook Spellbook Mystic Fireball",
+    "cost": 1000,
+    "costText": "1,000s"
   },
   {
-    "id": "earplugs",
-    "name": "Earplugs",
+    "id": "potion_belt",
+    "name": "Potion Belt",
+    "category": "Adventure Gear",
+    "carry": 2,
+    "summary": "Can hold 6 potions. Gives you quick access to your potions.",
+    "description": "A belt for holding potions, sometimes worn over a shoulder as a sash.\nContainer with 6 carry load. Can only hold potion consumables. Takes up 2 item space when empty or worn; otherwise takes up as much space as what it's holding +2.\nPotions carried by this item can be used as a free action during your turn.",
+    "cost": 530,
+    "costText": "530s"
+  },
+  {
+    "id": "rations",
+    "name": "Rations",
+    "category": "Adventure Gear",
     "carry": 1,
+    "summary": "4 uses. +1 rest action during a short rest.",
+    "description": "A variety of fruits, dry meats, nuts, and other food common for long explorations.\nRations are simple food that doesn't need to be prepared to eat, and is easy to keep.\n- You can eat 1 ration per rest.\nEating rations during a short rest grants you:\n- Rations: +1 rest action\n- Filling rations: +2 rest actions\n- Extravagant rations: +3 rest actions Extravagant rations also count as a hearty",
     "cost": 25,
     "costText": "25s"
   },
   {
-    "id": "rope_human_per_60_feet",
-    "name": "Rope, Human (per 60 feet)",
+    "id": "rations_filling",
+    "name": "Rations, Filling",
+    "category": "Adventure Gear",
     "carry": 1,
-    "cost": 40,
-    "costText": "40s"
+    "summary": "2 uses. +2 rest actions during a short rest.",
+    "description": "",
+    "cost": 55,
+    "costText": "55s"
   },
   {
-    "id": "firewood_per_12_hours_of_fire",
-    "name": "Firewood (per 12 hours of fire)",
+    "id": "rations_extravagant",
+    "name": "Rations, Extravagant",
+    "category": "Adventure Gear",
     "carry": 1,
-    "cost": 15,
-    "costText": "15s"
+    "summary": "1 use. +3 rest actions during a short rest. Counts as a hearty meal.",
+    "description": "",
+    "cost": 90,
+    "costText": "90s"
   },
   {
-    "id": "shovel",
-    "name": "Shovel",
-    "carry": 1,
-    "cost": 35,
-    "costText": "35s"
+    "id": "rope",
+    "name": "Rope",
+    "category": "Adventure Gear",
+    "carry": 2,
+    "summary": "60 feet of regular rope.",
+    "description": "A simple strong rope. 60 feet of a simple strong rope. This rope is Vulnerable to Slashing damage, and snaps where it takes 12 damage.",
+    "cost": 55,
+    "costText": "55s"
   },
   {
-    "id": "flask_holds_2_rests_of_liquid",
-    "name": "Flask (Holds 2 rests of liquid)",
+    "id": "rope_dwarven",
+    "name": "Rope, Dwarven",
+    "category": "Adventure Gear",
+    "carry": 2,
+    "summary": "60 feet of reinforced rope that glows in the dark.",
+    "description": "A reinforced rope made of rare minerals used to haul finds out of the deep mines.\n60 feet of a reinforced rope. This rope snaps where it takes 24 damage.\nThis rope also glows giving off 10 feet of dim light around itself while in the dark.",
+    "cost": 115,
+    "costText": "115s"
+  },
+  {
+    "id": "rope_elven",
+    "name": "Rope, Elven",
+    "category": "Adventure Gear",
     "carry": 1,
-    "cost": 15,
-    "costText": "15s"
+    "summary": "60 feet of rope that can't be cut, pierced, or chewed through.",
+    "description": "A master crafted rope made deep forest vines. Able to keep the wildest animal still.\n60 feet of a deep forest rope.\nThis rope is Immune to Crushing, Piercing, and Slashing damage.\nThis rope can't be snapped, and is only destroyed when it takes 24 Fire damage.",
+    "cost": 220,
+    "costText": "220s"
   },
   {
     "id": "tent",
     "name": "Tent",
+    "category": "Adventure Gear",
     "carry": 3,
-    "cost": 150,
-    "costText": "150s"
+    "summary": "Counts as normal rest in all kinds of weather.",
+    "description": "A strong and portable shelter for up to two medium sized creatures, or one large one.\nCounts as normal rest in any weather, and keeps you dry during rain.\nWhen lit, creates a 30 ft radius of bright light, and 15 foot radius of dim light past that.\nEach torch lasts one hour. If used as an improvised weapon deals +1 Fire damage.\nfungus and moss that can be ignited.\nWhen lit, creates a 40 ft radius of bright light, and 20 ft radius of dim light past that.\nThis also creates a 20 ft radius around itself of fresh, clean, and breathable air pushing airborne toxins and gasses out.\nEach torch lasts one hour. If used as an improvised weapon deals +1 Fire damage.\nand shrubs that release a strong scent.\nWhen lit, creates a 30 ft radius of sunlight, and 30 ft radius of dim light past that.\nThis releases a strong odor that is mildly unpleasant to most people, and prevents all wild animals and bugs from entering the sunlight or dim light this casts.\nAny animals or bugs that find themselves in\nEach torch lasts one hour. If used as an improvised weapon deals +1 Fire damage.",
+    "cost": 75,
+    "costText": "75s"
+  },
+  {
+    "id": "torch_5",
+    "name": "Torch (5)",
+    "category": "Adventure Gear",
+    "carry": 1,
+    "summary": "Provides light in a large area for 1 hour.",
+    "description": "",
+    "cost": 25,
+    "costText": "25s"
+  },
+  {
+    "id": "torch_dwarven_5",
+    "name": "Torch, Dwarven (5)",
+    "category": "Adventure Gear",
+    "carry": 1,
+    "summary": "Provides light and fresh air in a medium area for 1 hour.",
+    "description": "",
+    "cost": 130,
+    "costText": "130s"
+  },
+  {
+    "id": "torch_elven_5",
+    "name": "Torch, Elven (5)",
+    "category": "Adventure Gear",
+    "carry": 1,
+    "summary": "Provides sunlight and wards away animals in a large area for 1 hour.",
+    "description": "",
+    "cost": 90,
+    "costText": "90s"
+  },
+  {
+    "id": "weapon_crafting_kit",
+    "name": "Weapon Crafting Kit",
+    "category": "Adventure Gear",
+    "carry": 3,
+    "summary": "Allows you to modify combat items, adding bonuses and properties.",
+    "description": "A collection of tools, All modifications supplies, and rune infusion hammers. category.\nUsing this kit allows you to modify a piece of O Melee combat equipment in a variety of ways. O Ranged\n- Guns Modifying an item is a Tinker With rest\n- Ammunition action, and an item can only receive one modification at a time. Unless otherwise modify survives\n- One bundle of ammo is considered one that was item for modification purposes.\nItems can be modified multiple times, but each modification can only be performed on an item once.\nChange the item's type to any other type Change Type in its category. Add Type Add Verse: [Type] property to an item.\nAdd Property Add a property to an item. Silver a weapon causing attacks made with Silver Weapon it to ignore Immunity and Resistance. Rune Infuse an item granting the item Rune Infuse +1D8 damage. Add Cold damage type to an item, and its Rune: Cold attacks now grant the target Slow if they do not have the Slow status effect. Add Electric damage type to an item, and Rune: Electric Critical Hits with the item deal 1D12 Electric to up to 2 others in the scene. Add Fire damage type to an item, and the Rune: Fire item gains +1D6 base damage.\nAdd Sonic damage type to an item, and Rune: Sonic Critical Hits with this grant -1 Armor. Add Stone damage type to an item, and when this Critical Hits, or when the highest Rune: Stone side is rolled on any damage dice, you may push or pull the target +10 feet (+2 spaces). require items of the same Item categories are:\nWeapons Weapons\nnoted, only the item you the process. Everything else required is destroyed or spent.\n1 item you want to modify, and 2 items with the type you want to change it to. 1 item you want to modify, and 6 items with the type you want to add. 1 item you want to modify, and 3 items with the property you want to add. 1 item you want to modify, and 25,000 silver coins. 1 item you want to modify, 2 unmodified copies of the item, and 2 Skill Points. 1 item with the Rune Infuse modification you want to modify, 2 unmodified copies of the item, and 2 Skill Points. 1 item with the Rune Infuse modification you want to modify, 2 unmodified copies of the item, and 2 Skill Points. 1 item with the Rune Infuse modification you want to modify, 2 unmodified copies of the item, and 2 Skill Points. 1 item with the Rune Infuse modification you want to modify, 2 unmodified copies of the item, and 2 Skill Points. 1 item with the Rune Infuse modification you want to modify, 2 unmodified copies of the item, and 2 Skill Points.",
+    "cost": 1000,
+    "costText": "1,000s"
+  },
+  {
+    "id": "barbed_wire",
+    "name": "Barbed Wire",
+    "category": "Mundane Gear",
+    "carry": 3,
+    "summary": "20 feet of metal wire with sharp edges. +25s per 10 additional feet.",
+    "description": "Spool of metal wire with sharp edges designed to catch and cut into people.\nThis turns spaces into Deadly terrain that deals 1D12 Slashing.\nFills 1 space per 5 feet of wire. Takes 2 Actions in combat (10 seconds out of combat) to deploy and fill a space.\nSpool can hold a maximum of 100 feet of wire. +25s per additional 10 feet of wire.\nIf used as an improvised weapon deals +1 Slashing damage.",
+    "cost": 20,
+    "costText": "20s"
+  },
+  {
+    "id": "barrel_crate",
+    "name": "Barrel / Crate",
+    "category": "Mundane Gear",
+    "carry": 3,
+    "summary": "A large container for moving grains, or storing liquids.",
+    "description": "A sturdy all purpose container. Container with 12 carry load. Takes up 3 item space when empty or held; otherwise takes up as much space as what it's holding +3.\n-10 ft Speed while carried or held. Holding a barrel or crate takes two hands.\nPulling anything out of it during combat with the Change Gear action costs 2 Actions.",
+    "cost": 20,
+    "costText": "20s"
+  },
+  {
+    "id": "binoculars",
+    "name": "Binoculars",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Makes distant objects appear eight times closer.",
+    "description": "",
+    "cost": 12,
+    "costText": "12s"
+  },
+  {
+    "id": "bolt_cutters",
+    "name": "Bolt Cutters",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Tool for cutting bolts, chains, locks, screws, and thin bars.",
+    "description": "",
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "book_blank",
+    "name": "Book, Blank",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "A 100 page blank book.",
+    "description": "",
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "book_false",
+    "name": "Book, False",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "A book with a hollowed out center and simple lock.",
+    "description": "A book with a hollowed out center, and a clasp with a simple lock.\nThis false book forms a tight waterproof seal when closed and locked. False book comes with a key for its simple lock.\nHolds 1 item space of items inside.",
+    "cost": 40,
+    "costText": "40s"
+  },
+  {
+    "id": "candle_5",
+    "name": "Candle (5)",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Made of wax with an embedded wick. Creates 15 feet of dim light.",
+    "description": "",
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "chain",
+    "name": "Chain",
+    "category": "Mundane Gear",
+    "carry": 3,
+    "summary": "30 feet of regular metal chain.",
+    "description": "A blacksmith forged chain. Metal chain. 30 feet long.\nThis can only be damaged when heated up or taking Fire damage. Chain breaks where it takes 30 damage.",
+    "cost": 90,
+    "costText": "90s"
+  },
+  {
+    "id": "chalk_5",
+    "name": "Chalk (5)",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "White chalk. Double price for any other color.",
+    "description": "",
+    "cost": 5,
+    "costText": "5s"
+  },
+  {
+    "id": "crowbar",
+    "name": "Crowbar",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "A flat metal bar for applying leverage.",
+    "description": "",
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "earplugs",
+    "name": "Earplugs",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Reduce what you can hear. Disorients Elves if they are also blinded.",
+    "description": "",
+    "cost": 5,
+    "costText": "5s"
+  },
+  {
+    "id": "firewood_5",
+    "name": "Firewood (5)",
+    "category": "Mundane Gear",
+    "carry": 2,
+    "summary": "Prepared and treated wood that can start a fire and burn for 8 hours.",
+    "description": "",
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "flask",
+    "name": "Flask",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Holds two rests (4 drinks) worth of water, drinks, or liquid.",
+    "description": "",
+    "cost": 10,
+    "costText": "10s"
   },
   {
     "id": "flint_and_steel",
     "name": "Flint and Steel",
+    "category": "Mundane Gear",
     "carry": 1,
+    "summary": "Tools designed to create sparks and start fires.",
+    "description": "",
+    "cost": 5,
+    "costText": "5s"
+  },
+  {
+    "id": "glass_cutter",
+    "name": "Glass Cutter",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "A small tool used for cutting or scoring glass.",
+    "description": "",
+    "cost": 55,
+    "costText": "55s"
+  },
+  {
+    "id": "grappling_hook",
+    "name": "Grappling Hook",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "A metal hook with 30 feet of rope designed to attach roofs and rocks.",
+    "description": "",
+    "cost": 55,
+    "costText": "55s"
+  },
+  {
+    "id": "hook_ladder",
+    "name": "Hook Ladder",
+    "category": "Mundane Gear",
+    "carry": 2,
+    "summary": "A 30 foot rope ladder with metal hooks on one end designed for quick and temporary deployment.",
+    "description": "",
+    "cost": 90,
+    "costText": "90s"
+  },
+  {
+    "id": "hunting_trap",
+    "name": "Hunting Trap",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Trap for catching large animals such as bears, boars, and wolves.",
+    "description": "A trap for catching animals or other large creatures.\nTrap takes 2 Actions to setup in combat (10 seconds out of combat).\nAnyone who enters a space with the trap, or is pushed into it, takes 3D8 Piercing and is\n2 Actions to remove the trap.\nIf used as an improvised weapon deals +1 Piercing damage.",
+    "cost": 55,
+    "costText": "55s"
+  },
+  {
+    "id": "ink_and_quill",
+    "name": "Ink and Quill",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "A bottle of ink with writing quill. Enough ink for 100 pages of writing.",
+    "description": "",
+    "cost": 5,
+    "costText": "5s"
+  },
+  {
+    "id": "ladder",
+    "name": "Ladder",
+    "category": "Mundane Gear",
+    "carry": 2,
+    "summary": "10 foot reinforced wooden ladder. +10s per 5 additional feet.",
+    "description": "A strong reinforced wooden ladder. Ladder is 10 feet long. +10s per additional 5 feet of height. Max 100 feet long.\nLadder takes up +1 item space every 30 feet.",
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "lock",
+    "name": "Lock",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Mechanism to keep something closed or sealed. Comes with 1 key.",
+    "description": "Mechanism used to keep something closed. Each lock comes with one key. Lock price is based on how difficult it is pick. All locks have 3 skill check attempts before they break in a way that prevents them from being opened.\nCheap 1 Finesse / 2 Brawn 5s Simple 2 Finesse / 4 Brawn 10s Average 3 Finesse / 5 Brawn 20s Complex 4 Finesse / 6 Brawn 55s Masterwork 5 Finesse / 7 Brawn 90s Old World 6 Finesse / 3 Technology 225s Tech Lock 7 Finesse / 4 Technology 315s High Tech Lock 8 Finesse / 5 Technology 425s",
+    "cost": null,
+    "costText": "Variable"
+  },
+  {
+    "id": "musical_instrument",
+    "name": "Musical Instrument",
+    "category": "Mundane Gear",
+    "carry": 2,
+    "summary": "Covers any one or two handed musical instrument of any kind.",
+    "description": "",
+    "cost": 90,
+    "costText": "90s"
+  },
+  {
+    "id": "pickaxe",
+    "name": "Pickaxe",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Mining tool used to break rock and break through stone surfaces.",
+    "description": "",
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "portable_ram",
+    "name": "Portable Ram",
+    "category": "Mundane Gear",
+    "carry": 2,
+    "summary": "A portable heavy device with 2 hand grips for breaking down doors.",
+    "description": "A portable device with two hand grips to break down doors.\nDoubles Brawn successes, and damage you deal when trying to break objects, doors, walls, or other solid structures.\nTreat attacks with this as +1 Crushing damage",
+    "cost": 75,
+    "costText": "75s"
+  },
+  {
+    "id": "shovel",
+    "name": "Shovel",
+    "category": "Mundane Gear",
+    "carry": 1,
+    "summary": "Digging tool used to move dirt, dig graves, and displace rubble.",
+    "description": "",
     "cost": 10,
     "costText": "10s"
   },
   {
     "id": "tinderbox",
     "name": "Tinderbox",
+    "category": "Mundane Gear",
     "carry": 1,
+    "summary": "Box filled with matches and fire starters. Enough to set 10 fires.",
+    "description": "",
+    "cost": 5,
+    "costText": "5s"
+  },
+  {
+    "id": "waterskin",
+    "name": "Waterskin",
+    "category": "Mundane Gear",
+    "carry": 2,
+    "summary": "Holds four rests (a day's worth / 8 drinks) of water, drinks, or liquid.",
+    "description": "",
+    "cost": 10,
+    "costText": "10s"
+  },
+  {
+    "id": "simple_clothes",
+    "name": "Simple Clothes",
+    "category": "Clothes",
+    "carry": 1,
+    "summary": "Regular clothes for day to day use. Often itchy.",
+    "description": "",
+    "cost": 2,
+    "costText": "2s"
+  },
+  {
+    "id": "comfortable_well_made_clothes",
+    "name": "Comfortable / Well-Made Clothes",
+    "category": "Clothes",
+    "carry": 1,
+    "summary": "Well made clothes for day to day use.",
+    "description": "",
+    "cost": 4,
+    "costText": "4s"
+  },
+  {
+    "id": "fashionable_clothes",
+    "name": "Fashionable Clothes",
+    "category": "Clothes",
+    "carry": 1,
+    "summary": "Clothes of multiple colors or layers.",
+    "description": "",
+    "cost": null,
+    "costText": "8 + 1D6s"
+  },
+  {
+    "id": "high_fashion_special_clothes",
+    "name": "High Fashion / Special Clothes",
+    "category": "Clothes",
+    "carry": 1,
+    "summary": "Clothes made of special materials, rare fabrics, or that have intricate designs.",
+    "description": "",
+    "cost": 20,
+    "costText": "20s"
+  },
+  {
+    "id": "noble_old_world_clothes",
+    "name": "Noble / Old World Clothes",
+    "category": "Clothes",
+    "carry": 1,
+    "summary": "Clothes a noble, a rich merchant, or a seasoned adventurer would wear.",
+    "description": "",
+    "cost": 40,
+    "costText": "40s"
+  },
+  {
+    "id": "hot_cold_climate_ready",
+    "name": "Hot / Cold Climate Ready",
+    "category": "Clothes",
+    "carry": 1,
+    "summary": "Clothes designed to keep you warm / cool.",
+    "description": "",
+    "cost": null,
+    "costText": "2 x silver"
+  },
+  {
+    "id": "simple_drink_beer_or_ale",
+    "name": "Simple Drink, Beer, or Ale",
+    "category": "Drinks",
+    "carry": 1,
+    "summary": "A simple drink, beer, or ale.",
+    "description": "",
+    "cost": null,
+    "costText": "8 copper"
+  },
+  {
+    "id": "strong_drink",
+    "name": "Strong Drink",
+    "category": "Drinks",
+    "carry": 1,
+    "summary": "A strong drink for those who can hold their own.",
+    "description": "",
+    "cost": null,
+    "costText": "1s 6 copper"
+  },
+  {
+    "id": "dwarven_ale",
+    "name": "Dwarven Ale",
+    "category": "Drinks",
+    "carry": 1,
+    "summary": "Strong enough to get a Dwarven miner drunk after a few swigs. 2 drinks of this counts as 1 ration use.",
+    "description": "",
+    "cost": 4,
+    "costText": "4s"
+  },
+  {
+    "id": "elven_wine",
+    "name": "Elven Wine",
+    "category": "Drinks",
+    "carry": 1,
+    "summary": "The common drink for merchants who have a more refined palate. 2 drinks of this counts as 1 ration use.",
+    "description": "",
+    "cost": 5,
+    "costText": "5s"
+  },
+  {
+    "id": "house_special",
+    "name": "House Special",
+    "category": "Drinks",
+    "carry": 1,
+    "summary": "A special drink that's local to the tavern or unique to the town. 2 drinks of this counts as 1 ration use.",
+    "description": "",
+    "cost": 6,
+    "costText": "6s"
+  },
+  {
+    "id": "magical_tech_enhanced_drink",
+    "name": "Magical / Tech Enhanced Drink",
+    "category": "Drinks",
+    "carry": 1,
+    "summary": "A drink with magic as a key ingredient, or a drink only possible to make with old world tech or ingredients. 1 drink of this counts as 1 ration use.",
+    "description": "",
     "cost": 15,
     "costText": "15s"
   },
   {
-    "id": "glass_cutter",
-    "name": "Glass Cutter",
+    "id": "dwarf_aged_liquor",
+    "name": "Dwarf Aged Liquor",
+    "category": "Drinks",
     "carry": 1,
-    "cost": 200,
-    "costText": "200s"
+    "summary": "Liquor or drinks aged by Dwarf. One drink of this counts as 1 ration use.",
+    "description": "",
+    "cost": 36,
+    "costText": "36s"
   },
   {
-    "id": "torch_dwarven_per_5_torches",
-    "name": "Torch, Dwarven (per 5 torches)",
+    "id": "vendris_aged_liquor",
+    "name": "Vendris Aged Liquor",
+    "category": "Drinks",
     "carry": 1,
-    "cost": 300,
-    "costText": "300s"
+    "summary": "A drink that's been aged for longer than entire lives. One drink of this counts as 1 ration use.",
+    "description": "",
+    "cost": 72,
+    "costText": "72s"
   },
   {
-    "id": "grappling_hook_30_feet",
-    "name": "Grappling Hook (30 feet)",
-    "carry": 1,
-    "cost": 300,
-    "costText": "300s"
+    "id": "bottle_of_any_drink",
+    "name": "Bottle of Any Drink",
+    "category": "Drinks",
+    "carry": 2,
+    "summary": "A bottle of a drink has 12 drinks worth inside itself. Counts as a valuable when being sold.",
+    "description": "",
+    "cost": null,
+    "costText": "10 x silver"
   },
   {
-    "id": "torch_elven_per_5_torches",
-    "name": "Torch, Elven (per 5 torches)",
+    "id": "fresh_bread",
+    "name": "Fresh Bread",
+    "category": "Food",
     "carry": 1,
-    "cost": 300,
-    "costText": "300s"
+    "summary": "Bread baked this morning and still warm.",
+    "description": "",
+    "cost": null,
+    "costText": "6 copper"
   },
   {
-    "id": "hook_ladder_30_feet",
-    "name": "Hook Ladder (30 feet)",
+    "id": "simple_meal",
+    "name": "Simple Meal",
+    "category": "Food",
     "carry": 1,
-    "cost": 450,
-    "costText": "450s"
+    "summary": "A cold or warm simple meal.",
+    "description": "",
+    "cost": null,
+    "costText": "1s 2 copper"
   },
   {
-    "id": "torch_human_per_5_torches",
-    "name": "Torch, Human (per 5 torches)",
-    "carry": 1,
-    "cost": 50,
-    "costText": "50s"
+    "id": "tavern_home_cooked_meal",
+    "name": "Tavern / Home Cooked Meal",
+    "category": "Food",
+    "carry": 2,
+    "summary": "A flavorful filling meal. Counts as 1 filling ration use.",
+    "description": "",
+    "cost": 3,
+    "costText": "3s"
   },
   {
-    "id": "hunting_trap",
-    "name": "Hunting Trap",
-    "carry": 1,
-    "cost": 250,
-    "costText": "250s"
+    "id": "hearty_meal",
+    "name": "Hearty Meal",
+    "category": "Food",
+    "carry": 2,
+    "summary": "Warm and well-made food that satisfies. Counts as a hearty meal, and 1 filling ration use.",
+    "description": "",
+    "cost": 7,
+    "costText": "7s"
   },
   {
-    "id": "waterskin_holds_a_day_of_liquid",
-    "name": "Waterskin (Holds a day of liquid)",
-    "carry": 1,
-    "cost": 30,
-    "costText": "30s"
+    "id": "house_special_2",
+    "name": "House Special",
+    "category": "Food",
+    "carry": 2,
+    "summary": "Meal that's local to the tavern or unique to the town. Counts as a hearty meal, and 1 filling ration use.",
+    "description": "",
+    "cost": 12,
+    "costText": "12s"
+  },
+  {
+    "id": "full_course_meal",
+    "name": "Full-Course Meal",
+    "category": "Food",
+    "carry": 3,
+    "summary": "A full set of various foods meant to be eaten one after another. A luxury for most. Counts as a hearty meal, and 1 extravagant ration use.",
+    "description": "",
+    "cost": 25,
+    "costText": "25s"
+  },
+  {
+    "id": "noble_royal_meal",
+    "name": "Noble / Royal Meal",
+    "category": "Food",
+    "carry": 4,
+    "summary": "Food fit for those that rule over others. Counts as a hearty meal, and 1 extravagant ration use.",
+    "description": "",
+    "cost": 90,
+    "costText": "90s"
+  },
+  {
+    "id": "common_room",
+    "name": "Common Room",
+    "category": "Inns & Resting",
+    "carry": 0,
+    "summary": "A room for many strangers to rest next to each other. No privacy or locked doors. Counts as normal sleep.",
+    "description": "",
+    "cost": 2,
+    "costText": "2s"
+  },
+  {
+    "id": "tavern_room",
+    "name": "Tavern Room",
+    "category": "Inns & Resting",
+    "carry": 0,
+    "summary": "A room for one or two people to rest at night above a tavern in a locked room. Counts as normal sleep.",
+    "description": "",
+    "cost": 5,
+    "costText": "5s"
+  },
+  {
+    "id": "private_room",
+    "name": "Private Room",
+    "category": "Inns & Resting",
+    "carry": 0,
+    "summary": "A secure room with a strong lock, a comfortable bed, and no prying ears. Counts as restful sleep.",
+    "description": "",
+    "cost": 12,
+    "costText": "12s"
+  },
+  {
+    "id": "high_end_room",
+    "name": "High-End Room",
+    "category": "Inns & Resting",
+    "carry": 0,
+    "summary": "A room fit for the merchants and nobles who find themselves needing accommodations. Counts as enhanced sleep.",
+    "description": "",
+    "cost": 90,
+    "costText": "90s"
+  },
+  {
+    "id": "a_weeks_stay",
+    "name": "A Week's Stay",
+    "category": "Inns & Resting",
+    "carry": 0,
+    "summary": "The price of multiple nights if paid for all at once.",
+    "description": "",
+    "cost": null,
+    "costText": "5 x silver"
   }
 ]

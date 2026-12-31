@@ -67,6 +67,13 @@
     if (techPick.value) c.value.techItems.push(techPick.value)
     techPick.value = null
   }
+
+  const TIER_LABELS: Record<string, string> = {
+    '1': 'Tier 1 · core talent, needs the skill ranks above',
+    '2': 'Tier 2 · needs the Tier 1 talent',
+    '3': 'Tier 3 · needs four Tier 2 talents',
+    '?': 'Tier unknown',
+  }
 </script>
 
 <template>
@@ -135,8 +142,16 @@
             >
               {{ style.specialRequirements }}
             </v-alert>
-            <div class="text-subtitle-2 mt-3 mb-1">Specializations</div>
-            <ul class="pl-4">
+            <div
+              v-if="style.specializations.length"
+              class="text-subtitle-2 mt-3 mb-1"
+            >
+              Tier 1 choice (pick one)
+            </div>
+            <ul
+              v-if="style.specializations.length"
+              class="pl-4"
+            >
               <li
                 v-for="sp in style.specializations"
                 :key="sp.name"
@@ -162,7 +177,7 @@
           :key="tier"
           class="mb-4"
         >
-          <div class="text-overline">{{ tier === '?' ? 'Tier unknown' : `Tier ${tier}` }}</div>
+          <div class="text-overline">{{ TIER_LABELS[tier] ?? `Tier ${tier}` }}</div>
           <v-row dense>
             <v-col
               v-for="t in talents"
@@ -416,9 +431,15 @@
       <v-card
         v-if="openTalent"
         :title="openTalent.name"
-        :subtitle="`${style.name} · ${openTalent.cost} SP · tier ${openTalent.tier ?? '?'}`"
+        :subtitle="`${style.name} · ${openTalent.cost} SP · Tier ${openTalent.tier ?? '?'}`"
       >
         <v-card-text>
+          <div
+            v-if="openTalent.requires"
+            class="text-caption mb-2"
+          >
+            Requires: {{ openTalent.requires }}
+          </div>
           <div
             v-if="openTalent.links"
             class="text-caption mb-2"

@@ -1,6 +1,6 @@
 import type { SkillId } from '@/data/types'
 
-export const CHARACTER_SCHEMA = 2
+export const CHARACTER_SCHEMA = 3
 
 export interface RumorEntry {
   text: string
@@ -54,21 +54,31 @@ export interface StoredRoll {
 }
 
 export interface CurrentState {
-  stamina: number | null
-  dodge: number | null
+  /** Current Resolve (hit points); null = full. */
+  resolve: number | null
+  /** Die sizes left in the Stamina pool; null = full pool. */
+  stamina: number[] | null
+  /** Current Armor; null = full. */
   armor: number | null
   mp: number | null
-  ap: number | null
+  fp: number | null
   deftIre: number
   brutalIre: number
-  dicePool: number[]
+  /** Influence dice (sizes). */
+  influence: number[]
   statuses: Record<string, number>
+  /** Rounds you took damage while at 0 Resolve. */
+  dying: number
+  /** Brace Armor actions used this scene (for Fortify). */
+  braces: number
+  /** Short rests taken today (two per day). */
+  shortRests: number
 }
 
 /** Which ancestry each core attribute comes from (Unique Ancestry lets you mix them). */
-export type CoreAttribute = 'stamina' | 'speed' | 'health' | 'size' | 'silver'
+export type CoreAttribute = 'resolve' | 'speed' | 'health' | 'size' | 'silver'
 export const CORE_ATTRIBUTES: { key: CoreAttribute; label: string }[] = [
-  { key: 'stamina', label: 'Base Stamina' },
+  { key: 'resolve', label: 'Base Resolve' },
   { key: 'speed', label: 'Speed' },
   { key: 'health', label: 'Health dice' },
   { key: 'size', label: 'Size' },
@@ -77,19 +87,18 @@ export const CORE_ATTRIBUTES: { key: CoreAttribute; label: string }[] = [
 
 /** Stats a player can set by hand on a finished sheet. */
 export type OverridableStat =
-  | 'stamina'
+  | 'resolve'
   | 'speed'
-  | 'dodge'
   | 'armor'
   | 'mp'
-  | 'ap'
+  | 'fp'
   | 'carry'
   | 'deftIre'
   | 'brutalIre'
-  | 'dicePool'
+  | 'influence'
 
 /** Trackers that can be shown or hidden on the sheet; null = automatic. */
-export type TrackerKey = 'mp' | 'ap' | 'ire' | 'dicePool'
+export type TrackerKey = 'mp' | 'fp' | 'ire' | 'influence'
 
 export interface CustomBackground {
   id: string
@@ -121,7 +130,7 @@ export interface Character {
   /** Background ids; Gunslinger, Knight and Teacher may repeat. */
   backgrounds: string[]
   ancestries: string[]
-  /** Which ancestry provides Stamina, Speed and Health dice when there are several. */
+  /** Which ancestry provides Resolve, Speed and Health dice when there are several. */
   coreAncestry: string | null
   /** Per-attribute source ancestry; falls back to coreAncestry, then the first ancestry. */
   coreFrom: Partial<Record<CoreAttribute, string>>
@@ -142,10 +151,12 @@ export interface Character {
   weapons: WeaponEntry[]
   inventory: InventoryEntry[]
   coins: Coins
-  /** Skill Points spent on silver at creation (1,000s each). */
-  spToSilver: number
+  /** Took the shared story step of starting wealth (+150s). */
+  sharedStory: boolean
   rolls: Record<string, StoredRoll>
   overrides: Partial<Record<OverridableStat, number>>
+  /** Stamina pool set by hand, e.g. "4D6 + 1D8"; null = from armor and shield. */
+  staminaOverride: string | null
   trackers: Partial<Record<TrackerKey, boolean>>
   /** Purchases made while over the Skill Point budget, oldest first. */
   budgetLog: BudgetLogEntry[]
@@ -193,15 +204,18 @@ export function emptySkills(): Record<SkillId, number> {
 
 export function newCurrent(): CurrentState {
   return {
+    resolve: null,
     stamina: null,
-    dodge: null,
     armor: null,
     mp: null,
-    ap: null,
+    fp: null,
     deftIre: 0,
     brutalIre: 0,
-    dicePool: [],
+    influence: [],
     statuses: {},
+    dying: 0,
+    braces: 0,
+    shortRests: 0,
   }
 }
 
@@ -238,9 +252,10 @@ export function newCharacter(name = 'New Character'): Character {
     weapons: [],
     inventory: [{ name: 'Simple clothes', qty: 1, carry: 1, note: 'Free at character creation' }],
     coins: { gold: 0, silver: 0, copper: 0 },
-    spToSilver: 0,
+    sharedStory: true,
     rolls: {},
     overrides: {},
+    staminaOverride: null,
     trackers: {},
     budgetLog: [],
     current: newCurrent(),
@@ -251,16 +266,70 @@ export function newCharacter(name = 'New Character'): Character {
   }
 }
 
+type Loose = Record<string, unknown>
+const rename = (o: unknown, from: string, to: string) => {
+  if (!o || typeof o !== 'object') return
+  const r = o as Loose
+  if (from in r) {
+    if (!(to in r)) r[to] = r[from]
+    delete r[from]
+  }
+}
+
+/**
+ * Schema 2 (Beta 3) to 3 (Beta 4.2): Stamina became Resolve, AP became Focus
+ * Points, the Dice Pool became Influence, Dodge is now spent from the Stamina
+ * dice pool, and Skill Points can no longer be traded for silver.
+ */
+function migrateToBeta42(c: Loose) {
+  const cur = (c.current ?? {}) as Loose
+  if ('stamina' in cur && !Array.isArray(cur.stamina) && !('resolve' in cur)) {
+    cur.resolve = cur.stamina
+    delete cur.stamina
+  }
+  rename(cur, 'ap', 'fp')
+  rename(cur, 'dicePool', 'influence')
+  delete cur.dodge
+  c.current = cur
+  for (const k of ['overrides', 'trackers'] as const) {
+    rename(c[k], 'stamina', 'resolve')
+    rename(c[k], 'ap', 'fp')
+    rename(c[k], 'dicePool', 'influence')
+    if (c[k] && typeof c[k] === 'object') delete (c[k] as Loose).dodge
+  }
+  rename(c.coreFrom, 'stamina', 'resolve')
+  if (c.rolls && typeof c.rolls === 'object') {
+    const rolls = { ...(c.rolls as Loose) }
+    for (const k of Object.keys(rolls))
+      if (k.startsWith('stamina:')) {
+        rolls[`resolve:${k.slice(8)}`] = rolls[k]
+        delete rolls[k]
+      }
+    c.rolls = rolls
+  }
+  delete c.spToSilver
+}
+
 /** Fill in any missing fields (older saves, hand-edited imports). */
 export function normalizeCharacter(raw: unknown): Character {
   const base = newCharacter()
-  const c = (raw && typeof raw === 'object' ? raw : {}) as Partial<Character>
+  const c = (raw && typeof raw === 'object' ? { ...(raw as Loose) } : {}) as Partial<Character>
+  if (typeof c.schema !== 'number' || c.schema < 3) {
+    const loose = c as Loose
+    for (const k of ['current', 'overrides', 'trackers', 'coreFrom'])
+      if (loose[k] && typeof loose[k] === 'object') loose[k] = { ...(loose[k] as Loose) }
+    migrateToBeta42(loose)
+  }
   const out: Character = { ...base, ...c, schema: CHARACTER_SCHEMA } as Character
   out.id = typeof c.id === 'string' && c.id ? c.id : base.id
   out.skills = { ...emptySkills(), ...(c.skills ?? {}) }
   out.guns = { ...base.guns, ...(c.guns ?? {}) }
   out.current = { ...newCurrent(), ...(c.current ?? {}) }
   out.current.statuses = { ...(c.current?.statuses ?? {}) }
+  if (!Array.isArray(out.current.influence)) out.current.influence = []
+  if (out.current.stamina != null && !Array.isArray(out.current.stamina)) out.current.stamina = null
+  if (typeof out.staminaOverride !== 'string') out.staminaOverride = null
+  if (typeof out.sharedStory !== 'boolean') out.sharedStory = true
   out.coins = { ...base.coins, ...(c.coins ?? {}) }
   for (const k of [
     'rumors',

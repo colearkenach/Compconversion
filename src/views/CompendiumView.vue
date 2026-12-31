@@ -29,6 +29,7 @@
   import EntryList from '@/components/compendium/EntryList.vue'
   import EquipmentSection from '@/components/compendium/EquipmentSection.vue'
   import { levelSkillPoints } from '@/rules/budget'
+  import { feet } from '@/rules/stats'
 
   const props = defineProps<{ section?: string }>()
   const router = useRouter()
@@ -283,9 +284,9 @@
               <p class="mb-2">{{ a.summary }}</p>
               <div class="d-flex flex-wrap gap-2 mb-3">
                 <v-chip size="small">
-                  Stamina {{ a.stamina.flat }}{{ a.stamina.dice ? ' + ' + a.stamina.dice : '' }}
+                  Resolve {{ a.resolve.flat }}{{ a.resolve.dice ? ' + ' + a.resolve.dice : '' }}
                 </v-chip>
-                <v-chip size="small">Speed {{ a.speed ?? 'varies' }}</v-chip>
+                <v-chip size="small">Speed {{ a.speed == null ? 'varies' : feet(a.speed) }}</v-chip>
                 <v-chip size="small">Health {{ a.healthDice }}</v-chip>
                 <v-chip size="small">{{ a.size }}</v-chip>
                 <v-chip size="small">+{{ a.startingSilver }}s</v-chip>
@@ -542,8 +543,16 @@
               >
                 {{ s.specialRequirements }}
               </v-alert>
-              <div class="text-subtitle-2">Specializations</div>
-              <ul class="pl-4 mb-3">
+              <div
+                v-if="s.specializations.length"
+                class="text-subtitle-2"
+              >
+                Tier 1 choice (pick one)
+              </div>
+              <ul
+                v-if="s.specializations.length"
+                class="pl-4 mb-3"
+              >
                 <li
                   v-for="sp in s.specializations"
                   :key="sp.name"
@@ -573,14 +582,14 @@
                 <v-expansion-panel
                   v-for="t in s.talents"
                   :key="t.id"
-                  :title="`${t.name} · ${t.cost} SP · tier ${t.tier ?? '?'}`"
+                  :title="`${t.name} · ${t.cost} SP · Tier ${t.tier ?? '?'}`"
                 >
                   <v-expansion-panel-text>
                     <div
-                      v-if="t.links"
+                      v-if="t.requires"
                       class="text-caption mb-2"
                     >
-                      Linked talents: {{ t.links }}
+                      Requires: {{ t.requires }}
                     </div>
                     <RichText :text="t.description" />
                   </v-expansion-panel-text>

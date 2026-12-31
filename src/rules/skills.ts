@@ -24,10 +24,9 @@ export function gunsCost(c: Pick<Character, 'guns'>): number {
 
 /** Fixed modifiers to skill checks granted by backgrounds. */
 export const BACKGROUND_SKILL_MODS: Record<string, Partial<Record<SkillId, number>>> = {
-  archaeologist: { history: 1, technology: 1 },
   farmer: { wilderness: 2 },
   knight: { ride: 2 },
-  shopkeeper: { negotiate: 1, perception: -1, stealth: -1 },
+  shopkeeper: { negotiate: 1, perception: -1 },
   thief: { finesse: 1, stealth: 1 },
   traveling_artist: { perform: 1 },
 }
@@ -35,7 +34,7 @@ export const BACKGROUND_SKILL_MODS: Record<string, Partial<Record<SkillId, numbe
 export interface SkillBonus {
   /** Total flat bonus to add to the die. */
   bonus: number
-  /** Dice rolled (keep one): 2 at rank 4+, or with all four Guns ranks. */
+  /** Dice rolled (keep one): 2 at rank 4+, or at Guns rank 5. */
   dice: number
   parts: { label: string; value: number }[]
 }
@@ -58,11 +57,12 @@ function perfectionist(c: Character, rank: number) {
 
 export function skillBonus(c: Character, skill: SkillId): SkillBonus {
   if (skill === 'guns') {
-    // Guns always rolls at +0; all four ranks rolls 2 dice.
+    // Each of the P, R and S ranks gives +1 to hit; rank 5 rolls 2 dice.
+    const prs = [c.guns.pistol, c.guns.rifle, c.guns.shotgun].filter(Boolean).length
     return {
-      bonus: 0,
-      dice: gunsRankCount(c) === 4 ? 2 : 1,
-      parts: [{ label: 'Guns roll at +0', value: 0 }],
+      bonus: prs,
+      dice: c.guns.mastery ? 2 : 1,
+      parts: [{ label: `Guns ranks P/R/S (${prs})`, value: prs }],
     }
   }
   if (skill === 'perform') {

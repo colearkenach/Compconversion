@@ -4,7 +4,6 @@
     ADVENTURING_GEAR,
     ARMOR,
     CONSUMABLES,
-    GEAR_KITS,
     GUNS,
     MELEE_WEAPONS,
     MOUNTS,
@@ -19,11 +18,13 @@
   const c = computed(() => props.character)
   const stats = computed(() => derivedStats(c.value))
 
+  const ftChange = (v: number) => (v ? `${v > 0 ? '+' : ''}${v} ft` : '—')
+
   const armorItems = computed(() =>
     ARMOR.map(a => ({
       ...a,
       title: `${a.name} (${a.type})`,
-      subtitle: `DO ${a.dodge} · AR ${a.armor} · SP ${a.speed >= 0 ? '+' : ''}${a.speed}${a.property ? ' · ' + a.property : ''}${a.cost ? ` · ${a.cost}s` : ''}`,
+      subtitle: `Stamina ${a.stamina || '+0'} · Armor ${a.armor} · Speed ${ftChange(a.speed)}${a.property ? ' · ' + a.property : ''}${a.cost ? ` · ${a.cost}s` : ''}`,
       props: { disabled: false },
       usable: canUseArmor(c.value, a.type),
     }))
@@ -33,7 +34,7 @@
     ...SHIELDS.map(s => ({
       ...s,
       title: `${s.name} (${s.type})`,
-      subtitle: `DO ${s.dodge} · AR ${s.armor} · SP ${s.speed}${s.property ? ' · ' + s.property : ''} · ${s.cost}s`,
+      subtitle: `Stamina ${s.stamina || '+0'} · Armor ${s.armor} · Speed ${ftChange(s.speed)}${s.property ? ' · ' + s.property : ''} · ${s.cost}s`,
       usable: canUseShield(c.value, s.type),
     })),
   ])
@@ -110,16 +111,9 @@
     ...ADVENTURING_GEAR.map(g => ({
       id: g.id,
       title: g.name,
-      subtitle: `Adventuring gear · carry ${g.carry} · ${g.costText}`,
+      subtitle: `${g.category} · carry ${g.carry} · ${g.costText}${g.summary ? ' · ' + g.summary : ''}`,
       carry: g.carry,
       group: 'gear',
-    })),
-    ...GEAR_KITS.map(g => ({
-      id: g.id,
-      title: g.name,
-      subtitle: `Kit · ${g.summary}${g.cost ? ` · ${g.cost}s` : ''}`,
-      carry: 1,
-      group: 'kit',
     })),
     ...CONSUMABLES.map(g => ({
       id: g.id,
@@ -131,7 +125,7 @@
     ...MOUNTS.map(m => ({
       id: m.id,
       title: m.name,
-      subtitle: `Mount · ${m.size} · speed ${m.speed} · ${m.properties}`,
+      subtitle: `Mount · Ride ${m.ride} · ${m.size} · ${m.speed} ft · carry ${m.carry}`,
       carry: 0,
       group: 'mount',
     })),

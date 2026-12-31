@@ -2,19 +2,10 @@
 import adventuringGear from './generated/adventuring_gear.json'
 import consumables from './generated/consumables.json'
 import developments from './generated/developments.json'
-import gearKits from './generated/gear_kits.json'
 import magicItems from './generated/magic_items.json'
 import mounts from './generated/mounts.json'
 import techItems from './generated/tech_items.json'
-import type {
-  AdventuringGear,
-  Consumable,
-  Development,
-  GearKit,
-  MagicItem,
-  Mount,
-  TechItem,
-} from './types'
+import type { AdventuringGear, Consumable, Development, MagicItem, Mount, TechItem } from './types'
 
 export * from './ancestries'
 export * from './equipment'
@@ -28,7 +19,6 @@ export const DEVELOPMENTS = developments as Development[]
 export const MAGIC_ITEMS = magicItems as MagicItem[]
 export const TECH_ITEMS = techItems as TechItem[]
 export const CONSUMABLES = consumables as Consumable[]
-export const GEAR_KITS = gearKits as GearKit[]
 export const ADVENTURING_GEAR = adventuringGear as AdventuringGear[]
 export const MOUNTS = mounts as Mount[]
 

@@ -43,7 +43,16 @@ export function talentsOwnedIn(c: Character, styleId: string): number {
   return c.talents.filter(t => t.styleId === styleId).length
 }
 
-/** Whether a talent can be bought now (tier = number of other talents owned in the tree). */
+/** Talents owned in a style at a given tier. */
+export function tierOwned(c: Character, style: FightingStyle, tier: number): number {
+  const ids = new Set(style.talents.filter(t => t.tier === tier).map(t => t.id))
+  return c.talents.filter(t => t.styleId === style.id && ids.has(t.talentId)).length
+}
+
+/**
+ * Whether a talent can be bought now. Tier 1 needs the style's skill ranks; Tier 2 needs the
+ * Tier 1 talent; Tier 3 needs four Tier 2 talents (Beta 4.2, p. 247).
+ */
 export function talentAvailable(
   c: Character,
   style: FightingStyle,
@@ -52,8 +61,10 @@ export function talentAvailable(
   if (!meetsStyle(c, style)) return { ok: false, reason: 'Style requirements not met' }
   if (c.talents.some(t => t.styleId === style.id && t.talentId === talent.id))
     return { ok: false, reason: 'Already taken' }
-  if (talent.tier != null && talentsOwnedIn(c, style.id) < talent.tier)
-    return { ok: false, reason: `Needs ${talent.tier} other talents in this tree` }
+  if ((talent.tier ?? 1) >= 2 && tierOwned(c, style, 1) < 1)
+    return { ok: false, reason: 'Needs the Tier 1 talent' }
+  if (talent.tier === 3 && tierOwned(c, style, 2) < 4)
+    return { ok: false, reason: 'Needs four Tier 2 talents' }
   return { ok: true }
 }
 

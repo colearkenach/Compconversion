@@ -34,13 +34,12 @@
       <v-card-subtitle>Roll each step, then take the total.</v-card-subtitle>
     </v-card-item>
     <v-card-text>
-      <v-text-field
-        v-model.number="c.spToSilver"
-        type="number"
-        min="0"
-        label="Skill Points to turn into silver (1,000s each, can't be recovered)"
-        class="mb-4"
-        style="max-width: 480px"
+      <v-checkbox
+        v-model="c.sharedStory"
+        density="compact"
+        hide-details
+        class="mb-2"
+        label="Shared a story with another character (+150 silver each)"
       />
 
       <div

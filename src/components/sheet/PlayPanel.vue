@@ -10,10 +10,11 @@
     MELEE_WEAPONS,
     RANGED_WEAPONS,
     GUNS,
+    REST_ACTIONS,
   } from '@/data'
   import type { SkillId } from '@/data/types'
   import type { Character, TrackerKey } from '@/rules/character'
-  import { derivedStats, trackerVisible } from '@/rules/stats'
+  import { derivedStats, describeDice, trackerVisible } from '@/rules/stats'
   import { performBonus, skillAbilities, skillBonus } from '@/rules/skills'
   import { checkDie } from '@/rules/dice'
   import { useRoller } from '@/composables/roller'
@@ -25,11 +26,11 @@
   const roller = useRoller()
   const fatigue = computed(() => c.value.current.statuses.Fatigue ?? 0)
 
-  type TrackKey = 'stamina' | 'armor' | 'mp' | 'ap'
+  type TrackKey = 'resolve' | 'armor' | 'mp' | 'fp'
   const show = (k: TrackerKey) => trackerVisible(c.value, k, s.value)
   const trackers = computed(() =>
     [
-      { key: 'stamina' as TrackKey, label: 'Stamina', max: s.value.stamina.value, color: 'error' },
+      { key: 'resolve' as TrackKey, label: 'Resolve', max: s.value.resolve.value, color: 'error' },
       { key: 'armor' as TrackKey, label: 'Armor', max: s.value.armor.value, color: 'primary' },
       show('mp') && {
         key: 'mp' as TrackKey,
@@ -37,15 +38,15 @@
         max: s.value.mp.value,
         color: 'secondary',
       },
-      show('ap') && { key: 'ap' as TrackKey, label: 'AP', max: s.value.ap.value, color: 'success' },
+      show('fp') && { key: 'fp' as TrackKey, label: 'FP', max: s.value.fp.value, color: 'success' },
     ].filter(t => !!t)
   )
 
   const TRACKER_TOGGLES: { key: TrackerKey; label: string }[] = [
-    { key: 'mp', label: 'Mana Points (MP)' },
-    { key: 'ap', label: 'Action Points (AP)' },
-    { key: 'ire', label: 'Ire' },
-    { key: 'dicePool', label: 'Dice Pool' },
+    { key: 'mp', label: 'Magic Points (MP)' },
+    { key: 'fp', label: 'Focus Points (FP)' },
+    { key: 'ire', label: 'Deft & Brutal Ire' },
+    { key: 'influence', label: 'Influence' },
   ]
   function setShown(k: TrackerKey, v: boolean | null) {
     c.value.trackers[k] = !!v
@@ -55,41 +56,119 @@
   }
 
   const cur = (k: TrackKey, max: number) => c.value.current[k] ?? max
+  function setCurrent(k: TrackKey, n: number) {
+    // Healing from 0 Resolve resets the count of damage taken while dying.
+    if (k === 'resolve' && n > 0 && cur('resolve', s.value.resolve.value) <= 0)
+      c.value.current.dying = 0
+    c.value.current[k] = n
+  }
   function adjust(k: TrackKey, max: number, delta: number) {
-    // Stamina, MP and AP can't go above max; Armor may be pushed past max by effects.
+    // Resolve, MP and FP can't go above max; Armor can go negative (+1D6 damage per point).
     const next = cur(k, max) + delta
-    c.value.current[k] = k === 'armor' ? Math.max(-99, next) : Math.min(max, Math.max(0, next))
+    setCurrent(k, k === 'armor' ? Math.max(-99, next) : Math.min(max, Math.max(0, next)))
   }
   function setValue(k: TrackKey, v: string) {
     const n = Number(v)
-    if (!Number.isNaN(n)) c.value.current[k] = n
+    if (!Number.isNaN(n)) setCurrent(k, n)
   }
 
-  // Dodge: one pip per point. Click a lit pip to spend one, an empty one to recover one.
-  const dodgeMax = computed(() => Math.max(0, s.value.dodge.value))
-  const dodgeLeft = computed(() =>
-    Math.min(dodgeMax.value, c.value.current.dodge ?? dodgeMax.value)
+  // ---- Stamina dice pool: spend a die, it shrinks one size and returns; a spent D4 is gone.
+  const pool = computed<number[]>(() => c.value.current.stamina ?? [...s.value.stamina.dice])
+  const shrink = (d: number) => (d <= 4 ? 0 : d - 2)
+  function spendDice(indexes: number[]) {
+    const next = [...pool.value]
+    for (const i of indexes) next[i] = shrink(next[i])
+    c.value.current.stamina = next.filter(d => d > 0).sort((a, b) => b - a)
+  }
+  function spendDie(i: number) {
+    const d = pool.value[i]
+    roller.roll(`${c.value.name}: Stamina D${d}`, `1D${d}`)
+    spendDice([i])
+  }
+  function refillStamina() {
+    c.value.current.stamina = null
+  }
+  // Dodge: spend 2 Stamina dice per success on the attack (pp. 152-153). Dice aren't rolled.
+  // The smallest dice are spent so the big ones stay for rolls.
+  function dodge(successes: number) {
+    const need = successes * 2
+    if (pool.value.length < need) return
+    const idx = pool.value.map((d, i) => ({ d, i })).sort((a, b) => a.d - b.d)
+    spendDice(idx.slice(0, need).map(x => x.i))
+  }
+
+  // ---- Brace Armor: reduce Armor by 1 until end of scene (free for the first Fortify braces).
+  const freeBracesLeft = computed(() =>
+    Math.max(0, s.value.freeBraces.value - (c.value.current.braces ?? 0))
   )
-  function clickPip(i: number) {
-    const left = dodgeLeft.value
-    c.value.current.dodge = i < left ? left - 1 : Math.min(dodgeMax.value, left + 1)
+  const armorNow = computed(() => cur('armor', s.value.armor.value))
+  const canBrace = computed(
+    () => freeBracesLeft.value > 0 || armorNow.value > 0 || c.value.ancestries.includes('colossus')
+  )
+  function brace() {
+    if (!canBrace.value) return
+    if (freeBracesLeft.value <= 0) setCurrent('armor', armorNow.value - 1)
+    c.value.current.braces = (c.value.current.braces ?? 0) + 1
   }
 
-  function longRest() {
-    const cs = c.value.current
-    cs.stamina = cs.mp = cs.dodge = cs.armor = cs.ap = null
-    cs.deftIre = cs.brutalIre = 0
-    cs.dicePool = []
-    cs.statuses = {}
+  // ---- Dying: at 0 Resolve, taking damage on 3 separate rounds kills you (5 with Health 5).
+  const deathAt = computed(() => ((c.value.skills.health ?? 0) >= 5 ? 5 : 3))
+  const atZero = computed(() => cur('resolve', s.value.resolve.value) <= 0)
+
+  // ---- FP and Influence (combat only).
+  function refillFp() {
+    c.value.current.fp = null
   }
-  // End of scene: Armor resets, Ire and the Dice Pool empty, statuses (except Fatigue) end.
-  // Dodge, MP and AP do not come back until a rest.
-  function endScene() {
+
+  function clearScene() {
     const cs = c.value.current
     cs.armor = null
+    cs.braces = 0
     cs.deftIre = cs.brutalIre = 0
-    cs.dicePool = []
+    cs.influence = []
+    cs.fp = 0
+  }
+  // End of a combat scene: Armor restores; Ire, FP and Influence empty; statuses (except
+  // Fatigue) end. Being at 0 Resolve in the fight gives 1 Fatigue. Stamina and MP stay spent.
+  function endScene() {
+    const cs = c.value.current
+    if (atZero.value || cs.dying) cs.statuses.Fatigue = (cs.statuses.Fatigue ?? 0) + 1
+    clearScene()
     for (const k of Object.keys(cs.statuses)) if (k !== 'Fatigue') delete cs.statuses[k]
+  }
+  // Short rest: 1 rest action (two short rests a day). Restores Armor.
+  const shortRestsLeft = computed(() => Math.max(0, 2 - (c.value.current.shortRests ?? 0)))
+  function shortRest(action: string) {
+    const cs = c.value.current
+    cs.shortRests = (cs.shortRests ?? 0) + 1
+    clearScene()
+    if (action === 'Recover Strength') {
+      refillStamina()
+      if (s.value.mp.value > 0) {
+        const b = skillBonus(c.value, 'arcana')
+        roller.check(`${c.value.name}: Arcana (restore 2× total MP)`, {
+          bonus: b.bonus,
+          dice: b.dice,
+          fatigue: fatigue.value,
+        })
+      }
+    } else if (action === 'Recover Resolve') {
+      const b = skillBonus(c.value, 'medicine')
+      roller.check(`${c.value.name}: Medicine (heal Resolve equal to total)`, {
+        bonus: b.bonus,
+        dice: b.dice,
+        fatigue: fatigue.value,
+      })
+    }
+  }
+  // Long rest: 3 rest actions; full Resolve, Stamina, MP and per rest / per day uses.
+  function longRest() {
+    const cs = c.value.current
+    clearScene()
+    cs.resolve = cs.stamina = cs.mp = cs.fp = null
+    cs.dying = 0
+    cs.shortRests = 0
+    cs.statuses = {}
   }
 
   function statusCount(name: string) {
@@ -103,13 +182,13 @@
   }
 
   function addDie(size: number) {
-    if (c.value.current.dicePool.length < s.value.dicePool.value)
-      c.value.current.dicePool.push(size)
+    if (c.value.current.influence.length < s.value.influence.value)
+      c.value.current.influence.push(size)
   }
   function rollPool() {
-    if (!c.value.current.dicePool.length) return
-    const expr = c.value.current.dicePool.map(d => `1D${d}`).join('+')
-    roller.roll(`${c.value.name}: Dice Pool`, expr)
+    if (!c.value.current.influence.length) return
+    const expr = c.value.current.influence.map(d => `1D${d}`).join('+')
+    roller.roll(`${c.value.name}: Influence`, expr)
   }
 
   const skillRows = computed(() =>
@@ -295,7 +374,7 @@
               </v-card>
             </v-menu>
             <v-tooltip
-              text="Armor resets; Ire, Dice Pool and statuses (except Fatigue) clear. Dodge, MP and AP stay spent."
+              text="End of a combat scene: Armor restores; Ire, FP and Influence empty; statuses (except Fatigue) end. 0 Resolve in the fight gives 1 Fatigue. Stamina and MP stay spent."
             >
               <template #activator="{ props: p }">
                 <v-btn
@@ -309,14 +388,49 @@
                 </v-btn>
               </template>
             </v-tooltip>
-            <v-btn
-              size="small"
-              variant="tonal"
-              color="primary"
-              @click="longRest"
+            <v-menu>
+              <template #activator="{ props: p }">
+                <v-btn
+                  v-bind="p"
+                  size="small"
+                  variant="tonal"
+                  class="mr-2"
+                  :disabled="!shortRestsLeft"
+                  append-icon="mdi-menu-down"
+                >
+                  Short rest ({{ shortRestsLeft }}/2)
+                </v-btn>
+              </template>
+              <v-list
+                density="compact"
+                max-width="420"
+              >
+                <v-list-subheader>Take 1 rest action. Restores Armor.</v-list-subheader>
+                <v-list-item
+                  v-for="a in REST_ACTIONS"
+                  :key="a.name"
+                  :title="a.name"
+                  :subtitle="a.effect"
+                  lines="two"
+                  @click="shortRest(a.name)"
+                />
+              </v-list>
+            </v-menu>
+            <v-tooltip
+              text="3 rest actions. Fully restores Resolve, Stamina, MP, and per rest and per day uses."
             >
-              Long rest
-            </v-btn>
+              <template #activator="{ props: p }">
+                <v-btn
+                  v-bind="p"
+                  size="small"
+                  variant="tonal"
+                  color="primary"
+                  @click="longRest"
+                >
+                  Long rest
+                </v-btn>
+              </template>
+            </v-tooltip>
           </template>
         </v-card-item>
         <v-card-text>
@@ -369,36 +483,137 @@
               / {{ t.max }}
             </div>
           </div>
+          <div
+            v-if="atZero"
+            class="d-flex flex-wrap align-center gap-2 mb-2"
+          >
+            <v-chip
+              color="error"
+              variant="flat"
+              prepend-icon="mdi-skull-outline"
+            >
+              Dying: damage taken {{ c.current.dying }}/{{ deathAt }}
+            </v-chip>
+            <v-btn
+              icon="mdi-minus"
+              size="x-small"
+              variant="tonal"
+              aria-label="Decrease damage taken while dying"
+              @click="c.current.dying = Math.max(0, c.current.dying - 1)"
+            />
+            <v-btn
+              icon="mdi-plus"
+              size="x-small"
+              variant="tonal"
+              aria-label="Increase damage taken while dying"
+              @click="c.current.dying = Math.min(deathAt, c.current.dying + 1)"
+            />
+            <span class="text-caption text-medium-emphasis">
+              At 0 Resolve your turn is skipped. Healing resets the count.
+            </span>
+          </div>
           <div class="d-flex flex-wrap align-center gap-2 mt-3">
             <div
               class="text-subtitle-2"
               style="width: 70px"
             >
-              Dodge
+              Stamina
             </div>
-            <v-btn
-              v-for="i in dodgeMax"
-              :key="i"
-              :icon="i - 1 < dodgeLeft ? 'mdi-shield' : 'mdi-shield-outline'"
-              :color="i - 1 < dodgeLeft ? 'secondary' : undefined"
-              size="small"
-              variant="text"
-              density="comfortable"
-              :aria-label="i - 1 < dodgeLeft ? `Spend Dodge ${i}` : `Recover Dodge ${i}`"
-              @click="clickPip(i - 1)"
-            />
+            <v-tooltip
+              v-for="(d, i) in pool"
+              :key="`${i}-${d}`"
+              :text="
+                d > 4
+                  ? `Spend: roll D${d}, it returns as D${d - 2}`
+                  : 'Spend: roll D4, it is gone until refilled'
+              "
+              location="top"
+            >
+              <template #activator="{ props: p }">
+                <v-chip
+                  v-bind="p"
+                  color="secondary"
+                  variant="flat"
+                  class="die-chip"
+                  :aria-label="`Spend Stamina D${d}`"
+                  @click="spendDie(i)"
+                >
+                  D{{ d }}
+                </v-chip>
+              </template>
+            </v-tooltip>
             <span
-              v-if="!dodgeMax"
+              v-if="!pool.length"
               class="text-caption text-medium-emphasis"
             >
-              No Dodge
+              Empty
             </span>
-            <span
-              v-else
-              class="text-caption"
+            <v-menu>
+              <template #activator="{ props: p }">
+                <v-btn
+                  v-bind="p"
+                  size="small"
+                  variant="tonal"
+                  prepend-icon="mdi-shield-half-full"
+                  :disabled="pool.length < 2"
+                >
+                  Dodge
+                </v-btn>
+              </template>
+              <v-list density="compact">
+                <v-list-subheader>2 Stamina dice per success on the attack</v-list-subheader>
+                <v-list-item
+                  v-for="n in Math.floor(pool.length / 2)"
+                  :key="n"
+                  :title="`${n} success${n > 1 ? 'es' : ''} (spend ${n * 2} dice)`"
+                  @click="dodge(n)"
+                />
+              </v-list>
+            </v-menu>
+            <v-tooltip
+              :text="`Reduce Armor by 1 until end of scene; set damage dice to their lowest side.${s.freeBraces.value ? ` First ${s.freeBraces.value} per scene free (${freeBracesLeft} left).` : ''}`"
             >
-              {{ dodgeLeft }}/{{ dodgeMax }}
+              <template #activator="{ props: p }">
+                <v-btn
+                  v-bind="p"
+                  size="small"
+                  variant="tonal"
+                  prepend-icon="mdi-shield-outline"
+                  :disabled="!canBrace"
+                  @click="brace"
+                >
+                  Brace armor{{ freeBracesLeft ? ` (${freeBracesLeft} free)` : '' }}
+                </v-btn>
+              </template>
+            </v-tooltip>
+            <v-btn
+              size="small"
+              variant="text"
+              :disabled="c.current.stamina == null"
+              @click="refillStamina"
+            >
+              Refill
+            </v-btn>
+            <span class="text-caption text-medium-emphasis">
+              Full: {{ describeDice(s.stamina.dice) }}
             </span>
+          </div>
+          <div
+            v-if="show('fp')"
+            class="d-flex flex-wrap align-center gap-2 mt-3"
+          >
+            <div
+              class="text-subtitle-2"
+              style="width: 70px"
+            />
+            <v-btn
+              size="small"
+              variant="text"
+              prepend-icon="mdi-refresh"
+              @click="refillFp"
+            >
+              Refill FP (full round without spending)
+            </v-btn>
           </div>
           <div
             v-if="show('ire')"
@@ -442,32 +657,34 @@
             />
           </div>
           <div
-            v-if="show('dicePool')"
+            v-if="show('influence')"
             class="d-flex flex-wrap align-center gap-2 mt-3"
           >
             <div
               class="text-subtitle-2"
               style="width: 70px"
             >
-              Dice Pool
+              Influence
             </div>
             <v-chip
-              v-for="(d, i) in c.current.dicePool"
+              v-for="(d, i) in c.current.influence"
               :key="i"
               closable
-              @click:close="c.current.dicePool.splice(i, 1)"
-              @click="c.current.dicePool[i] = Math.min(12, d + 2)"
+              @click:close="c.current.influence.splice(i, 1)"
+              @click="c.current.influence[i] = Math.min(12, d + 2)"
             >
               D{{ d }}
             </v-chip>
-            <span class="text-caption">{{ c.current.dicePool.length }}/{{ s.dicePool.value }}</span>
+            <span class="text-caption">
+              {{ c.current.influence.length }}/{{ s.influence.value }}
+            </span>
             <v-menu>
               <template #activator="{ props: p }">
                 <v-btn
                   v-bind="p"
                   size="small"
                   variant="tonal"
-                  :disabled="c.current.dicePool.length >= s.dicePool.value"
+                  :disabled="c.current.influence.length >= s.influence.value"
                 >
                   Add die
                 </v-btn>
@@ -484,7 +701,7 @@
             <v-btn
               size="small"
               variant="tonal"
-              :disabled="!c.current.dicePool.length"
+              :disabled="!c.current.influence.length"
               @click="rollPool"
             >
               Roll pool

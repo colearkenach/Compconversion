@@ -1,6 +1,6 @@
 import { ANCESTRIES } from '@/data/ancestries'
 import { BACKGROUNDS } from '@/data/origins'
-import { SKILLS, SKILL_CATEGORIES, RANK_COSTS, GUNS_RANK_COST } from '@/data/skills'
+import { SKILLS, RANK_COSTS } from '@/data/skills'
 import type { SkillId } from '@/data/types'
 import type { Character } from './character'
 import { skillPointBudget } from './budget'
@@ -30,40 +30,64 @@ export interface RandomSkillStep {
   cost: number
 }
 
+const KNOWLEDGE_ROLL: SkillId[] = ['arcana', 'history', 'streetwise', 'technology', 'wilderness']
+const ACTION_ROLL: SkillId[] = [
+  'acrobatics',
+  'brawn',
+  'finesse',
+  'mechanics',
+  'medicine',
+  'perception',
+  'perform',
+  'ride',
+  'stealth',
+  'volition',
+]
+const WELL_ROUNDED_BASE: SkillId[] = [
+  'offense',
+  'defense',
+  'health',
+  'bluff',
+  'charm',
+  'intimidate',
+  'negotiate',
+]
+
+/** Roll on the quick start skill table (p. 74): D10 1-5 knowledge, 6-10 action, then a D10. */
+export function rollQuickStartSkill(rng: Rng = Math.random): SkillId {
+  const d10 = () => 1 + Math.floor(rng() * 10)
+  return d10() <= 5 ? KNOWLEDGE_ROLL[Math.ceil(d10() / 2) - 1] : ACTION_ROLL[d10() - 1]
+}
+
 /**
- * Quick start option 7, "Random": roll 1D4 for a skill category, then a skill in it, and take
- * its next rank. Repeat until out of Skill Points or the next rank of the rolled skill can't be
- * afforded. Perform is rerolled (it needs a name). Mutates the character; returns the steps taken.
+ * Quick start "Well Rounded" (p. 74): spend 1 Skill Point on Offense, Defense, Health and each
+ * social skill, then roll on the skill table and spend 3 Skill Points on the rolled skill.
+ * Repeat until out of Skill Points. Perform is rerolled (it needs a name). Mutates the
+ * character; returns the ranks bought.
  */
 export function randomSkills(c: Character, rng: Rng = Math.random): RandomSkillStep[] {
   const steps: RandomSkillStep[] = []
-  for (let guard = 0; guard < 500; guard++) {
-    const remaining = skillPointBudget(c).remaining
-    if (remaining <= 0) break
-    const cat = pick(SKILL_CATEGORIES, rng)
-    const skill = pick(
-      SKILLS.filter(s => s.category === cat.id),
-      rng
-    )
-    if (skill.id === 'perform') continue
-    if (skill.id === 'guns') {
-      const next = (['pistol', 'rifle', 'shotgun', 'mastery'] as const).find(k => !c.guns[k])
-      if (!next || GUNS_RANK_COST > remaining) break
-      c.guns[next] = true
-      steps.push({
-        skill: 'Guns',
-        rank: Object.values(c.guns).filter(Boolean).length,
-        cost: GUNS_RANK_COST,
-      })
-      continue
-    }
-    const id = skill.id as SkillId
+  const name = (id: SkillId) => SKILLS.find(s => s.id === id)?.name ?? id
+  const buy = (id: SkillId): number => {
     const rank = c.skills[id] ?? 0
-    if (rank >= 5) continue
+    if (rank >= 5) return 0
     const cost = RANK_COSTS[rank]
-    if (cost > remaining) break
+    if (cost > skillPointBudget(c).remaining) return 0
     c.skills[id] = rank + 1
-    steps.push({ skill: skill.name, rank: rank + 1, cost })
+    steps.push({ skill: name(id), rank: rank + 1, cost })
+    return cost
+  }
+  for (const id of WELL_ROUNDED_BASE) if ((c.skills[id] ?? 0) === 0) buy(id)
+  for (let guard = 0; guard < 500 && skillPointBudget(c).remaining > 0; guard++) {
+    const id = rollQuickStartSkill(rng)
+    if (id === 'perform' || (c.skills[id] ?? 0) >= 5) continue
+    let spent = 0
+    while (spent < 3) {
+      const cost = buy(id)
+      if (!cost) break
+      spent += cost
+    }
+    if (!spent && skillPointBudget(c).remaining < 3) break
   }
   return steps
 }

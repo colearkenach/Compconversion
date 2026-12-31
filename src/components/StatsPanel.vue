@@ -2,13 +2,22 @@
   import { computed, ref } from 'vue'
   import type { Character, OverridableStat } from '@/rules/character'
   import { rollDice } from '@/rules/dice'
-  import { derivedStats, feet, trackerVisible, type OverStat } from '@/rules/stats'
+  import {
+    derivedStats,
+    describeDice,
+    diceList,
+    feet,
+    trackerVisible,
+    type OverStat,
+  } from '@/rules/stats'
 
   // `editable`: on the finished sheet, let the player set maximums by hand.
   const props = defineProps<{ character: Character; editable?: boolean }>()
   const c = computed(() => props.character)
   const s = computed(() => derivedStats(c.value))
+  const showResolve = ref(false)
   const showStamina = ref(false)
+  const staminaDraft = ref('')
   const editing = ref<{ key: OverridableStat; label: string; stat: OverStat } | null>(null)
   const draft = ref<number | null>(null)
 
@@ -22,7 +31,7 @@
 
   const tiles = computed<Tile[]>(() => {
     const out: Tile[] = [
-      { key: 'stamina', label: 'Max Stamina', icon: 'mdi-heart-outline', stat: s.value.stamina },
+      { key: 'resolve', label: 'Max Resolve', icon: 'mdi-heart-outline', stat: s.value.resolve },
       {
         key: 'speed',
         label: 'Speed',
@@ -30,7 +39,6 @@
         stat: s.value.speed,
         text: feet(s.value.speed.value),
       },
-      { key: 'dodge', label: 'Dodge', icon: 'mdi-shield-half-full', stat: s.value.dodge },
       { key: 'armor', label: 'Armor', icon: 'mdi-shield-outline', stat: s.value.armor },
       {
         key: 'carry',
@@ -41,25 +49,25 @@
     ]
     if (trackerVisible(c.value, 'mp', s.value))
       out.push({ key: 'mp', label: 'Max MP', icon: 'mdi-auto-fix', stat: s.value.mp })
-    if (trackerVisible(c.value, 'ap', s.value))
-      out.push({ key: 'ap', label: 'Max AP', icon: 'mdi-flash-outline', stat: s.value.ap })
+    if (trackerVisible(c.value, 'fp', s.value))
+      out.push({ key: 'fp', label: 'Max FP', icon: 'mdi-flash-outline', stat: s.value.fp })
     if (trackerVisible(c.value, 'ire', s.value)) {
       out.push({ key: 'deftIre', label: 'Deft Ire', icon: 'mdi-fire', stat: s.value.deftIre })
       out.push({ key: 'brutalIre', label: 'Brutal Ire', icon: 'mdi-fire', stat: s.value.brutalIre })
     }
-    if (trackerVisible(c.value, 'dicePool', s.value))
+    if (trackerVisible(c.value, 'influence', s.value))
       out.push({
-        key: 'dicePool',
-        label: 'Dice Pool',
+        key: 'influence',
+        label: 'Influence dice',
         icon: 'mdi-dice-multiple-outline',
-        stat: s.value.dicePool,
+        stat: s.value.influence,
       })
     return out
   })
 
   function open(t: Tile) {
-    if (t.key === 'stamina' && !props.editable) {
-      showStamina.value = true
+    if (t.key === 'resolve' && !props.editable) {
+      showResolve.value = true
       return
     }
     if (!props.editable) return
@@ -81,19 +89,80 @@
     editing.value = null
   }
 
-  function rollStamina(onlyMissing: boolean) {
-    for (const d of s.value.stamina.dice) {
+  function rollResolve(onlyMissing: boolean) {
+    for (const d of s.value.resolve.dice) {
       if (onlyMissing && d.rolled) continue
       c.value.rolls[d.key] = { dice: d.dice, total: rollDice(d.dice).total }
     }
   }
 
-  const unrolled = computed(() => s.value.stamina.dice.filter(d => !d.rolled).length)
+  const unrolled = computed(() => s.value.resolve.dice.filter(d => !d.rolled).length)
+
+  function openStamina() {
+    staminaDraft.value = c.value.staminaOverride ?? ''
+    showStamina.value = true
+  }
+  const staminaDraftValid = computed(
+    () => !staminaDraft.value.trim() || diceList(staminaDraft.value).length > 0
+  )
+  function saveStamina() {
+    if (!staminaDraftValid.value) return
+    const v = staminaDraft.value.trim()
+    c.value.staminaOverride = v ? v : null
+    c.value.current.stamina = null
+    showStamina.value = false
+  }
 </script>
 
 <template>
   <div>
     <v-row dense>
+      <v-col
+        cols="12"
+        sm="8"
+        md="6"
+        lg="4"
+      >
+        <v-tooltip location="bottom">
+          <template #activator="{ props: p }">
+            <v-card
+              v-bind="p"
+              class="pa-3 text-center"
+              height="100%"
+              :aria-label="`Stamina dice ${describeDice(s.stamina.dice)}, click for details`"
+              @click="openStamina"
+            >
+              <v-icon
+                icon="mdi-dice-multiple"
+                size="small"
+                color="secondary"
+                class="mb-1"
+              />
+              <div class="stat-value">{{ describeDice(s.stamina.dice) }}</div>
+              <div class="text-caption text-medium-emphasis">
+                Stamina dice
+                <v-icon
+                  v-if="s.stamina.overridden"
+                  icon="mdi-pencil"
+                  size="x-small"
+                  color="warning"
+                  aria-label="set by hand"
+                />
+              </div>
+            </v-card>
+          </template>
+          <div
+            v-for="l in s.stamina.lines"
+            :key="l.label"
+          >
+            {{ l.label }}: {{ l.dice }}
+          </div>
+          <div class="mt-1 font-italic">
+            Spend a die to add it to a roll. It shrinks one size and returns; a spent D4 is gone
+            until refilled.
+          </div>
+        </v-tooltip>
+      </v-col>
       <v-col
         v-for="t in tiles"
         :key="t.key"
@@ -129,7 +198,7 @@
                 />
               </div>
               <v-chip
-                v-if="t.key === 'stamina' && unrolled"
+                v-if="t.key === 'resolve' && unrolled"
                 size="x-small"
                 color="warning"
                 class="mt-1"
@@ -166,13 +235,19 @@
         Carrying {{ s.carried.value }}/{{ s.carry.value }}
       </v-chip>
       <v-chip
+        v-if="s.freeBraces.value"
+        size="small"
+      >
+        Free braces {{ s.freeBraces.value }}/scene
+      </v-chip>
+      <v-chip
         v-if="editable"
         size="small"
         variant="outlined"
-        prepend-icon="mdi-stairs"
-        @click="showStamina = true"
+        prepend-icon="mdi-dice-multiple-outline"
+        @click="showResolve = true"
       >
-        Stamina dice
+        Resolve dice
       </v-chip>
     </div>
 
@@ -222,8 +297,8 @@
       max-width="520"
     >
       <v-card
-        title="Maximum Stamina"
-        subtitle="Dice are rolled once and kept. Unrolled dice count as their average."
+        title="Stamina dice"
+        subtitle="From your armor (or clothes) and shield. Fills at the start of the day."
       >
         <v-card-text>
           <v-table density="compact">
@@ -233,11 +308,62 @@
                 :key="l.label"
               >
                 <td>{{ l.label }}</td>
+                <td class="text-right">{{ l.dice }}</td>
+              </tr>
+              <tr>
+                <td class="font-weight-bold">Pool</td>
+                <td class="text-right font-weight-bold">{{ describeDice(s.stamina.dice) }}</td>
+              </tr>
+            </tbody>
+          </v-table>
+          <v-text-field
+            v-if="editable"
+            v-model="staminaDraft"
+            class="mt-4"
+            label="Set the pool by hand (e.g. 4D6 + 1D8)"
+            hint="Leave empty to use your armor and shield."
+            persistent-hint
+            :error-messages="staminaDraftValid ? [] : ['Write dice like 4D6 + 1D8']"
+            @keydown.enter="saveStamina"
+          />
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer />
+          <v-btn @click="showStamina = false">Close</v-btn>
+          <v-btn
+            v-if="editable"
+            color="primary"
+            variant="flat"
+            :disabled="!staminaDraftValid"
+            @click="saveStamina"
+          >
+            Save
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+    <v-dialog
+      v-model="showResolve"
+      max-width="520"
+    >
+      <v-card
+        title="Maximum Resolve"
+        subtitle="Dice are rolled once and kept. Unrolled dice count as their average."
+      >
+        <v-card-text>
+          <v-table density="compact">
+            <tbody>
+              <tr
+                v-for="l in s.resolve.lines"
+                :key="l.label"
+              >
+                <td>{{ l.label }}</td>
                 <td class="text-right">{{ l.value }}</td>
               </tr>
               <tr>
                 <td class="font-weight-bold">Total</td>
-                <td class="text-right font-weight-bold">{{ s.stamina.value }}</td>
+                <td class="text-right font-weight-bold">{{ s.resolve.value }}</td>
               </tr>
             </tbody>
           </v-table>
@@ -247,18 +373,18 @@
             v-if="unrolled"
             color="primary"
             variant="flat"
-            @click="rollStamina(true)"
+            @click="rollResolve(true)"
           >
             Roll {{ unrolled }} unrolled
           </v-btn>
           <v-btn
             variant="tonal"
-            @click="rollStamina(false)"
+            @click="rollResolve(false)"
           >
             Reroll all
           </v-btn>
           <v-spacer />
-          <v-btn @click="showStamina = false">Close</v-btn>
+          <v-btn @click="showResolve = false">Close</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>

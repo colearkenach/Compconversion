@@ -20,6 +20,8 @@ export function freeLanguageSlots(c: Character): number {
   let n = 0
   for (const id of c.ancestries) n += ANCESTRY_BY_ID[id]?.languageChoices ?? 0
   n += c.backgrounds.filter(b => b === 'translator').length * 3
+  // History ranks 3 and 4 each grant a language of your choice.
+  n += Math.max(0, Math.min(4, c.skills.history ?? 0) - 2)
   return n
 }
 
@@ -92,7 +94,6 @@ export function spentSkillPoints(c: Character): BudgetLine[] {
     .filter(m => m.attuned)
     .reduce((s, m) => s + attuneCost(c, MAGIC_ITEMS.find(x => x.id === m.id)?.attune ?? null), 0)
   if (attune) lines.push({ label: 'Magic item attunement', value: attune })
-  if (c.spToSilver) lines.push({ label: 'Converted to silver', value: c.spToSilver })
   return lines
 }
 
@@ -158,7 +159,6 @@ export function costItems(c: Character): Record<string, BudgetLine> {
     if (m.attuned && item)
       add(`attune:${m.id}:${i}`, `Attuned: ${item.name}`, attuneCost(c, item.attune))
   })
-  add('silver', `${c.spToSilver} SP converted to silver`, c.spToSilver)
   return out
 }
 

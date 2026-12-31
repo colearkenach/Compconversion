@@ -9,8 +9,8 @@
   const c = computed(() => props.character)
 
   function rollRumor(i: number) {
-    // Rumor i rolls on table i+1 (three tables of 12).
-    const table = (i % 3) + 1
+    // Roll 1D12 twice: the first die picks the table (1-4, 5-8, 9-12), the second the row.
+    const table = Math.ceil(rollDie(12) / 4)
     const r = RUMORS.find(x => x.table === table && x.roll === rollDie(12))
     if (r) c.value.rumors[i].text = r.text
   }
