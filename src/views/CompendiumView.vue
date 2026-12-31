@@ -89,8 +89,8 @@
       <v-col
         cols="12"
         md="3"
-        lg="2"
         class="d-none d-md-block"
+        style="max-width: 250px"
       >
         <v-list
           nav
@@ -111,8 +111,8 @@
       </v-col>
       <v-col
         cols="12"
-        md="9"
-        lg="10"
+        md
+        style="min-width: 0"
       >
         <h1 class="text-h5 mb-4">{{ sections.find(s => s.id === current)?.title }}</h1>
 

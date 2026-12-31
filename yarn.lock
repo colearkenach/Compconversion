@@ -1428,17 +1428,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/crimson-pro@npm:^6.0.2":
+"@fontsource/libre-baskerville@npm:^6.0.2":
   version: 6.0.2
-  resolution: "@fontsource/crimson-pro@npm:6.0.2"
-  checksum: 10c0/c34d0fcd75eb31e33c33fee87ad9bf0e03e5eb4adcc03729c64b727643dfbc011cbeaa294f1cb7305c0e75da2776406ca44bc50d89d29734ec9c25144f05fce0
+  resolution: "@fontsource/libre-baskerville@npm:6.0.2"
+  checksum: 10c0/d352de1b3ea5f751b8c6dc3416e8adc4ac05748d06d448b9cc4261de138d55c3240e4d4aaa04ec7b187adf0467759ee16db2914f3e3d9a22d51cd034dbd20f3a
   languageName: node
   linkType: hard
 
-"@fontsource/girassol@npm:^6.0.0":
-  version: 6.0.0
-  resolution: "@fontsource/girassol@npm:6.0.0"
-  checksum: 10c0/28a3ba5354d248b50027252c0631992547c98cbf5a6b2f7a88d32ba41fc847c320a1aebbac9408fc74245680ba0f7de265ec266d8504d83b23acb33e10470064
+"@fontsource/saira@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "@fontsource/saira@npm:6.0.2"
+  checksum: 10c0/46adf67ba0928f24f07ba07618807066271f7c9c00c4651d2360d49ce4ec71054c5a0ce24dfb99d6f993b2ee1dfce3bda69855eb3a6b185ae38a341593b1ebcc
   languageName: node
   linkType: hard
 
@@ -4252,8 +4252,8 @@ __metadata:
   resolution: "inversion-companion@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
-    "@fontsource/crimson-pro": "npm:^6.0.2"
-    "@fontsource/girassol": "npm:^6.0.0"
+    "@fontsource/libre-baskerville": "npm:^6.0.2"
+    "@fontsource/saira": "npm:^6.0.2"
     "@mdi/font": "npm:7.4.47"
     "@pinia/testing": "npm:1.0.3"
     "@types/node": "npm:22.19.11"

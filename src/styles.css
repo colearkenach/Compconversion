@@ -1,82 +1,215 @@
-/* Typography and surfaces matched to the Inversion rulebook (Crimson Pro body, Girassol headings). */
+/* Typography and surfaces from inversionrpg.com and the Beta 4.2 book:
+   Saira for interface text (uppercase, tracked), Libre Baskerville for reading text,
+   Whisperleaf for display headings where it is installed (it is not bundled). */
+:root {
+  --inv-ink: #1d1d1b;
+  --inv-ink-soft: #252523;
+  --inv-bone: #faf5ef;
+  --inv-bone-deep: #e9eeec;
+  --inv-acid: #5582a0;
+  --inv-rust: #ee725d;
+  --inv-line: rgba(29, 29, 27, 0.22);
+  --inv-line-light: rgba(250, 245, 239, 0.24);
+  --inv-display: 'Whisperleaf', 'Libre Baskerville', Georgia, serif;
+  --inv-body: 'Libre Baskerville', Georgia, serif;
+  --inv-ui: 'Saira', 'Arial Narrow', Arial, sans-serif;
+}
 html {
   overflow-y: auto;
-  font-size: 17px;
+  font-size: 16px;
 }
 body,
 body .text-body-1,
 body .text-body-2,
+body input,
+body textarea,
+body .v-field,
+body .v-list-item-subtitle,
+body .v-card-subtitle {
+  font-family: var(--inv-body) !important;
+}
+body .text-body-1,
+body .text-body-2 {
+  line-height: 1.65;
+}
 body .text-caption,
 body .text-subtitle-1,
 body .text-subtitle-2,
+body .text-overline,
 body .v-btn,
 body .v-chip,
-body .v-field,
-body .v-list-item-title,
-body .v-list-item-subtitle,
 body .v-tab,
-body input,
-body textarea {
-  font-family: 'Crimson Pro', Georgia, serif !important;
+body .v-label,
+body .v-list-item-title,
+body .v-list-subheader,
+body .v-expansion-panel-title,
+body .v-field-label,
+body .v-alert-title,
+body .v-table thead th,
+body .stat-label {
+  font-family: var(--inv-ui) !important;
+}
+body .text-subtitle-1,
+body .text-subtitle-2,
+body .text-overline,
+body .v-btn,
+body .v-tab,
+body .v-list-subheader,
+body .v-table thead th {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+body .text-subtitle-2 {
+  color: var(--inv-acid);
+  font-size: 0.8rem;
+}
+body .text-overline {
+  color: var(--inv-acid);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
 }
 body h1,
 body h2,
 body h3,
+body .text-h3,
 body .text-h4,
 body .text-h5,
 body .text-h6,
 body .v-card-title,
 body .book-heading,
-body .v-toolbar-title {
-  font-family: 'Girassol', 'Crimson Pro', serif !important;
-  color: rgb(var(--v-theme-primary));
+body .v-toolbar-title,
+body .v-app-bar-title {
+  font-family: var(--inv-display) !important;
+  text-transform: uppercase;
   letter-spacing: 0.02em;
   font-weight: 400;
+  line-height: 1.15;
+}
+body .v-card-title {
+  font-size: 1.15rem;
 }
 body .v-btn {
-  text-transform: none;
-  letter-spacing: 0.01em;
+  font-size: 0.82rem;
+}
+body .v-chip {
   font-weight: 600;
-  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+body .v-list-item-title {
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 body .v-list-item-subtitle,
 body .v-card-subtitle {
-  opacity: 0.82;
+  opacity: 0.8;
 }
 .text-medium-emphasis {
-  color: rgba(var(--v-theme-on-surface), 0.78) !important;
+  color: rgba(var(--v-theme-on-surface), 0.74) !important;
 }
-/* Striped tables with teal small-caps headers, like the book's tables. */
+/* Square corners everywhere, as on the site. */
+.v-card,
+.v-sheet,
+.v-btn,
+.v-chip,
+.v-alert,
+.v-field,
+.v-overlay__content,
+.v-menu > .v-overlay__content,
+.v-expansion-panel,
+.v-expansion-panels,
+.v-list-item,
+.v-snackbar__wrapper,
+.v-btn-group,
+.v-tooltip > .v-overlay__content {
+  border-radius: 0 !important;
+}
+.v-tooltip > .v-overlay__content {
+  background: var(--inv-ink) !important;
+  color: var(--inv-bone) !important;
+  font-family: var(--inv-body);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+/* Tables: acid rules and dashed row dividers, like the site's reference tables. */
+.v-table {
+  background: transparent !important;
+}
 .v-table thead th {
-  color: rgb(var(--v-theme-primary)) !important;
-  font-variant: small-caps;
-  font-weight: 700 !important;
-  font-size: 1rem !important;
+  color: var(--inv-acid) !important;
+  font-size: 0.75rem !important;
+  border-top: 1px solid var(--inv-acid);
+  border-bottom: 1px solid var(--inv-acid) !important;
 }
-.v-table tbody tr:nth-child(odd) {
-  background: rgba(167, 204, 212, 0.16);
+.v-table tbody td {
+  border-bottom: 1px dashed var(--inv-line) !important;
+}
+.v-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--inv-acid) !important;
 }
 .v-expansion-panel {
-  border: 1px solid rgba(20, 93, 110, 0.18);
+  border: 1px solid var(--inv-line);
+  background: transparent !important;
 }
 .v-expansion-panel + .v-expansion-panel {
   border-top: 0;
 }
+.v-expansion-panel::after {
+  display: none;
+}
 .v-expansion-panel-title {
-  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.v-card {
+  border-color: var(--inv-line) !important;
+}
+.v-divider {
+  opacity: 1;
+  border-color: var(--inv-line) !important;
+}
+/* Dark ink bands for page headers, as the site alternates ink and bone sections. */
+.ink-band {
+  background: var(--inv-ink);
+  color: var(--inv-bone);
+}
+.ink-band .text-medium-emphasis {
+  color: rgba(250, 245, 239, 0.72) !important;
+}
+.kicker {
+  color: var(--inv-acid);
+  font-family: var(--inv-ui);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.wordmark {
+  font-family: var(--inv-display);
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.wordmark::after {
+  content: '.';
+  color: var(--inv-rust);
 }
 .selected-card {
   background: rgb(var(--v-theme-surface-light)) !important;
-  border-color: rgba(var(--v-theme-primary), 0.6) !important;
+  border-color: var(--inv-acid) !important;
+  box-shadow: inset 3px 0 0 var(--inv-acid);
 }
 .text-pre {
   white-space: pre-wrap;
 }
 .stat-value {
-  font-family: 'Girassol', serif;
-  color: rgb(var(--v-theme-primary));
-  font-size: 2rem;
+  font-family: var(--inv-ui);
+  font-weight: 600;
+  color: var(--inv-ink);
+  font-size: 1.9rem;
   line-height: 1.1;
+  letter-spacing: 0.02em;
 }
 .gap-1 {
   gap: 4px;
@@ -96,7 +229,11 @@ body .v-card-subtitle {
 }
 .rich-text h4 {
   margin: 0.6rem 0 0.2rem;
-  color: rgb(var(--v-theme-secondary));
+  color: var(--inv-acid);
+  font-family: var(--inv-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
 }
 /* Add/remove controls sit outside the item they act on. */
 .item-row {
@@ -119,8 +256,8 @@ body .v-card-subtitle {
   position: sticky;
   bottom: 0;
   z-index: 5;
-  background: rgba(248, 251, 251, 0.96);
-  border-top: 1px solid rgba(20, 93, 110, 0.2);
+  background: rgba(250, 245, 239, 0.96);
+  border-top: 1px solid var(--inv-line);
   backdrop-filter: blur(4px);
 }
 @media print {
@@ -132,4 +269,7 @@ body .v-card-subtitle {
   .v-main {
     padding: 0 !important;
   }
+}
+.v-card-subtitle {
+  white-space: normal;
 }

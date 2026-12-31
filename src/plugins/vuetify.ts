@@ -1,22 +1,29 @@
 import '@mdi/font/css/materialdesignicons.css'
-import '@fontsource/crimson-pro/400.css'
-import '@fontsource/crimson-pro/400-italic.css'
-import '@fontsource/crimson-pro/600.css'
-import '@fontsource/crimson-pro/700.css'
-import '@fontsource/girassol/400.css'
+import '@fontsource/saira/400.css'
+import '@fontsource/saira/500.css'
+import '@fontsource/saira/600.css'
+import '@fontsource/saira/700.css'
+import '@fontsource/libre-baskerville/400.css'
+import '@fontsource/libre-baskerville/400-italic.css'
+import '@fontsource/libre-baskerville/700.css'
 import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
 
-// Palette sampled from the Inversion rulebook: pale paper, deep teal headings, teal accents.
+// Palette from inversionrpg.com and the Beta 4.2 book: ink and bone, acid blue, rust.
 export const BOOK = {
-  paper: '#F8FBFB',
-  ink: '#2C292A',
-  inkSoft: '#4A4647',
-  teal: '#145D6E',
-  tealBright: '#0B778E',
-  tealMid: '#569AA8',
-  tealPale: '#A7CCD4',
-  tealWash: '#E7F1F3',
+  ink: '#1D1D1B',
+  inkSoft: '#252523',
+  inkRaised: '#30302D',
+  bone: '#FAF5EF',
+  boneDeep: '#E9EEEC',
+  ancestryTint: '#FDE5D8',
+  acid: '#5582A0',
+  acidDark: '#476E89',
+  rust: '#EE725D',
+  sky: '#5E91EF',
+  gold: '#D49624',
+  blood: '#CE3015',
+  script: '#4D0C0C',
 }
 
 export default createVuetify({
@@ -26,33 +33,54 @@ export default createVuetify({
       inversion: {
         dark: false,
         colors: {
-          background: BOOK.paper,
-          surface: '#FFFFFF',
+          background: BOOK.bone,
+          surface: BOOK.bone,
           'on-surface': BOOK.ink,
           'on-background': BOOK.ink,
-          'surface-variant': BOOK.teal,
-          'on-surface-variant': '#FFFFFF',
-          'surface-light': BOOK.tealWash,
-          primary: BOOK.teal,
-          secondary: BOOK.tealBright,
-          accent: BOOK.tealMid,
-          error: '#A8261B',
-          warning: '#8A5A00',
-          success: '#2D6E43',
-          info: BOOK.tealBright,
+          'surface-variant': BOOK.ink,
+          'on-surface-variant': BOOK.bone,
+          'surface-light': BOOK.boneDeep,
+          primary: BOOK.acid,
+          'on-primary': BOOK.bone,
+          secondary: BOOK.rust,
+          'on-secondary': BOOK.ink,
+          accent: BOOK.rust,
+          error: BOOK.blood,
+          warning: '#9A6A0E',
+          success: '#3F7A4E',
+          info: BOOK.acid,
         },
         variables: {
-          'border-color': BOOK.teal,
+          'border-color': BOOK.ink,
           'border-opacity': 0.22,
           'high-emphasis-opacity': 0.94,
-          'medium-emphasis-opacity': 0.78,
-          'disabled-opacity': 0.5,
+          'medium-emphasis-opacity': 0.74,
+          'disabled-opacity': 0.45,
+        },
+      },
+      // The site's dark sections: used for the navigation and headers.
+      ink: {
+        dark: true,
+        colors: {
+          background: BOOK.ink,
+          surface: BOOK.ink,
+          'on-surface': BOOK.bone,
+          'surface-variant': BOOK.inkRaised,
+          'on-surface-variant': BOOK.bone,
+          'surface-light': BOOK.inkSoft,
+          primary: BOOK.rust,
+          secondary: BOOK.acid,
+          error: BOOK.rust,
+        },
+        variables: {
+          'border-color': BOOK.bone,
+          'border-opacity': 0.24,
         },
       },
     },
   },
   defaults: {
-    VCard: { rounded: 'lg', border: true, elevation: 0 },
+    VCard: { rounded: 0, border: true, elevation: 0 },
     VExpansionPanels: { variant: 'accordion' },
     VExpansionPanel: { elevation: 0 },
     VTextField: {
@@ -70,7 +98,11 @@ export default createVuetify({
       color: 'primary',
     },
     VCheckbox: { color: 'primary', hideDetails: true, density: 'compact' },
-    VBtn: { rounded: 'lg' },
+    VBtn: { rounded: 0 },
+    VChip: { rounded: 0 },
+    VAlert: { rounded: 0 },
+    VField: { rounded: 0 },
+    VSheet: { rounded: 0 },
     VTooltip: { maxWidth: 360, openDelay: 150 },
   },
 })

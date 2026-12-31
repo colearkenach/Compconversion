@@ -339,100 +339,99 @@
       lg="7"
     >
       <v-card class="mb-4">
-        <v-card-item title="Trackers">
-          <template #append>
-            <v-menu :close-on-content-click="false">
-              <template #activator="{ props: p }">
+        <v-card-item title="Trackers" />
+        <div class="d-flex flex-wrap align-center gap-1 px-4 pb-2">
+          <v-menu :close-on-content-click="false">
+            <template #activator="{ props: p }">
+              <v-btn
+                v-bind="p"
+                size="small"
+                variant="text"
+                prepend-icon="mdi-eye-settings-outline"
+                class="mr-2"
+              >
+                Show
+              </v-btn>
+            </template>
+            <v-card min-width="240">
+              <v-card-text>
+                <v-checkbox
+                  v-for="t in TRACKER_TOGGLES"
+                  :key="t.key"
+                  :model-value="show(t.key)"
+                  :label="t.label"
+                  @update:model-value="setShown(t.key, $event)"
+                />
                 <v-btn
-                  v-bind="p"
                   size="small"
                   variant="text"
-                  prepend-icon="mdi-eye-settings-outline"
-                  class="mr-2"
+                  class="mt-2"
+                  @click="resetShown"
                 >
-                  Show
+                  Automatic
                 </v-btn>
-              </template>
-              <v-card min-width="240">
-                <v-card-text>
-                  <v-checkbox
-                    v-for="t in TRACKER_TOGGLES"
-                    :key="t.key"
-                    :model-value="show(t.key)"
-                    :label="t.label"
-                    @update:model-value="setShown(t.key, $event)"
-                  />
-                  <v-btn
-                    size="small"
-                    variant="text"
-                    class="mt-2"
-                    @click="resetShown"
-                  >
-                    Automatic
-                  </v-btn>
-                </v-card-text>
-              </v-card>
-            </v-menu>
-            <v-tooltip
-              text="End of a combat scene: Armor restores; Ire, FP and Influence empty; statuses (except Fatigue) end. 0 Resolve in the fight gives 1 Fatigue. Stamina and MP stay spent."
-            >
-              <template #activator="{ props: p }">
-                <v-btn
-                  v-bind="p"
-                  size="small"
-                  variant="tonal"
-                  class="mr-2"
-                  @click="endScene"
-                >
-                  End scene
-                </v-btn>
-              </template>
-            </v-tooltip>
-            <v-menu>
-              <template #activator="{ props: p }">
-                <v-btn
-                  v-bind="p"
-                  size="small"
-                  variant="tonal"
-                  class="mr-2"
-                  :disabled="!shortRestsLeft"
-                  append-icon="mdi-menu-down"
-                >
-                  Short rest ({{ shortRestsLeft }}/2)
-                </v-btn>
-              </template>
-              <v-list
-                density="compact"
-                max-width="420"
+              </v-card-text>
+            </v-card>
+          </v-menu>
+          <v-tooltip
+            text="End of a combat scene: Armor restores; Ire, FP and Influence empty; statuses (except Fatigue) end. 0 Resolve in the fight gives 1 Fatigue. Stamina and MP stay spent."
+          >
+            <template #activator="{ props: p }">
+              <v-btn
+                v-bind="p"
+                size="small"
+                variant="tonal"
+                class="mr-2"
+                @click="endScene"
               >
-                <v-list-subheader>Take 1 rest action. Restores Armor.</v-list-subheader>
-                <v-list-item
-                  v-for="a in REST_ACTIONS"
-                  :key="a.name"
-                  :title="a.name"
-                  :subtitle="a.effect"
-                  lines="two"
-                  @click="shortRest(a.name)"
-                />
-              </v-list>
-            </v-menu>
-            <v-tooltip
-              text="3 rest actions. Fully restores Resolve, Stamina, MP, and per rest and per day uses."
+                End scene
+              </v-btn>
+            </template>
+          </v-tooltip>
+          <v-menu>
+            <template #activator="{ props: p }">
+              <v-btn
+                v-bind="p"
+                size="small"
+                variant="tonal"
+                class="mr-2"
+                :disabled="!shortRestsLeft"
+                append-icon="mdi-menu-down"
+              >
+                Short rest ({{ shortRestsLeft }}/2)
+              </v-btn>
+            </template>
+            <v-list
+              density="compact"
+              max-width="420"
             >
-              <template #activator="{ props: p }">
-                <v-btn
-                  v-bind="p"
-                  size="small"
-                  variant="tonal"
-                  color="primary"
-                  @click="longRest"
-                >
-                  Long rest
-                </v-btn>
-              </template>
-            </v-tooltip>
-          </template>
-        </v-card-item>
+              <v-list-subheader>Take 1 rest action. Restores Armor.</v-list-subheader>
+              <v-list-item
+                v-for="a in REST_ACTIONS"
+                :key="a.name"
+                :title="a.name"
+                :subtitle="a.effect"
+                lines="two"
+                @click="shortRest(a.name)"
+              />
+            </v-list>
+          </v-menu>
+          <v-tooltip
+            text="3 rest actions. Fully restores Resolve, Stamina, MP, and per rest and per day uses."
+          >
+            <template #activator="{ props: p }">
+              <v-btn
+                v-bind="p"
+                size="small"
+                variant="tonal"
+                color="primary"
+                @click="longRest"
+              >
+                Long rest
+              </v-btn>
+            </template>
+          </v-tooltip>
+        </div>
         <v-card-text>
           <div
             v-for="t in trackers"
@@ -535,6 +534,7 @@
                   color="secondary"
                   variant="flat"
                   class="die-chip"
+                  tag="button"
                   :aria-label="`Spend Stamina D${d}`"
                   @click="spendDie(i)"
                 >
