@@ -24,6 +24,14 @@ import {
   successesFor,
   talentAvailable,
   timesDice,
+  feet,
+  trackerVisible,
+  costItems,
+  updateBudgetLog,
+  randomSkills,
+  randomBackground,
+  randomAncestry,
+  backgroundName,
 } from '.'
 
 const seq = (...values: number[]) => {
@@ -163,8 +171,8 @@ describe('starting wealth', () => {
     const labels = w.lines.map(l => l.label)
     expect(labels).toContain('No skill at rank 4 or higher')
     expect(labels).toContain('Shopkeeper')
-    // 1200 + 1D6x10 avg 30 + 200 + 250 + 1000
-    expect(w.total).toBe(1200 + 30 + 200 + 250 + 1000)
+    // 300 + 1D6x10 avg 30 + 200 + 250 + 1000
+    expect(w.total).toBe(300 + 30 + 200 + 250 + 1000)
   })
 })
 
@@ -239,5 +247,72 @@ describe('import / export', () => {
     expect(c.skills.defense).toBe(0)
     expect(c.skills.offense).toBe(2)
     expect(c.current.statuses).toEqual({})
+  })
+})
+
+describe('meeting-note changes', () => {
+  it('mixes core attributes from different ancestries', () => {
+    const c = newCharacter()
+    c.ancestries = ['dwarf', 'elf']
+    c.skills.health = 1
+    c.coreFrom = { speed: 'elf', health: 'elf' }
+    c.rolls['stamina:ancestry'] = { dice: '2D6', total: 7 }
+    c.rolls['stamina:health1'] = { dice: '1D8', total: 8 }
+    const s = derivedStats(c)
+    expect(s.speed.value).toBe(6) // elf speed
+    expect(s.stamina.value).toBe(25 + 7 + 8) // dwarf base stamina, elf health die
+  })
+  it('shows speed in feet with spaces in parentheses', () => {
+    expect(feet(6)).toBe('30 ft (6)')
+  })
+  it('lets a player override maximums', () => {
+    const c = newCharacter()
+    c.ancestries = ['human']
+    c.overrides = { stamina: 50, mp: 15 }
+    const s = derivedStats(c)
+    expect(s.stamina.value).toBe(50)
+    expect(s.stamina.overridden).toBe(true)
+    expect(s.mp.value).toBe(15)
+  })
+  it('hides MP/AP unless something grants them, unless toggled', () => {
+    const c = newCharacter()
+    expect(trackerVisible(c, 'mp', derivedStats(c))).toBe(false)
+    c.skills.arcana = 1
+    expect(trackerVisible(c, 'mp', derivedStats(c))).toBe(true)
+    expect(trackerVisible(c, 'ap', derivedStats(c))).toBe(false)
+    c.talents.push({ styleId: 'nomad', talentId: FIGHTING_STYLE_BY_ID.nomad.talents[0].id })
+    expect(trackerVisible(c, 'ap', derivedStats(c))).toBe(true)
+    c.trackers.ap = false
+    expect(trackerVisible(c, 'ap', derivedStats(c))).toBe(false)
+  })
+  it('logs purchases made while over budget and clears when back under', () => {
+    const c = newCharacter()
+    c.skills.offense = 5 // 12
+    c.skills.defense = 5 // 24
+    const before = costItems(c)
+    c.skills.brawn = 3 // 30 > 25
+    let log = updateBudgetLog([], before, costItems(c), skillPointBudget(c).remaining, 1)
+    expect(log).toEqual([{ at: 1, label: 'Brawn rank 3', sp: 6 }])
+    const mid = costItems(c)
+    c.skills.brawn = 0
+    log = updateBudgetLog(log, mid, costItems(c), skillPointBudget(c).remaining)
+    expect(log).toEqual([])
+  })
+  it('spends Skill Points randomly without overspending', () => {
+    const c = newCharacter()
+    const steps = randomSkills(c)
+    expect(steps.length).toBeGreaterThan(0)
+    expect(skillPointBudget(c).remaining).toBeGreaterThanOrEqual(0)
+  })
+  it('names custom backgrounds', () => {
+    const c = newCharacter()
+    c.customBackgrounds.push({ id: 'x', name: 'Smuggler', text: 'Knows the back roads.' })
+    c.backgrounds = ['custom:x']
+    expect(backgroundName(c, 'custom:x')).toBe('Smuggler')
+    expect(randomBackground(c)).toBeTruthy()
+    expect(randomAncestry(c)).toBeTruthy()
+  })
+  it('starts wealth at 300 silver', () => {
+    expect(startingWealth(newCharacter(), 0).lines[0].value).toBe(300)
   })
 })

@@ -3,6 +3,7 @@
   import { useDisplay } from 'vuetify'
   import RollSnackbar from '@/components/RollSnackbar.vue'
   import { useCharacterStore } from '@/stores/characters'
+  import { RULES_VERSION } from '@/data/rules'
 
   const store = useCharacterStore()
   const { mdAndUp } = useDisplay()
@@ -15,7 +16,7 @@
     { title: 'Home', icon: 'mdi-home-outline', to: '/' },
     { title: 'Characters', icon: 'mdi-account-group-outline', to: '/characters' },
     { title: 'Compendium', icon: 'mdi-book-open-page-variant-outline', to: '/compendium' },
-    { title: 'Dice', icon: 'mdi-dice-d10-outline', to: '/dice' },
+    { title: 'Dice', icon: 'mdi-dice-d12-outline', to: '/dice' },
   ]
 </script>
 
@@ -25,18 +26,21 @@
       v-model="drawer"
       :permanent="mdAndUp"
       width="220"
+      color="surface-light"
     >
       <v-list-item
         class="py-4"
-        title="Inversion"
-        subtitle="Companion"
         prepend-avatar="/icons/icon.svg"
         to="/"
-      />
+      >
+        <v-list-item-title class="book-heading text-h6">Inversion</v-list-item-title>
+        <v-list-item-subtitle>Companion</v-list-item-subtitle>
+      </v-list-item>
       <v-divider />
       <v-list
         nav
         density="comfortable"
+        color="primary"
       >
         <v-list-item
           v-for="n in nav"
@@ -49,7 +53,7 @@
       </v-list>
       <template #append>
         <div class="pa-3 text-caption text-medium-emphasis">
-          v{{ version }} · Inversion RPG Beta 3
+          v{{ version }} · Inversion RPG {{ RULES_VERSION }}
         </div>
       </template>
     </v-navigation-drawer>

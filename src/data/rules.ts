@@ -1,5 +1,8 @@
 import type { CombatAction, DamageType, StatusEffect } from './types'
 
+/** The rulebook version this app's data comes from. Update when the data is refreshed. */
+export const RULES_VERSION = 'Beta 3'
+
 // Inversion RPG Beta 3, Getting Started (p. 9) and Chapter 2: Rules (pp. 98-107).
 
 /** Successes for a total roll: every five points is one success. */
@@ -344,8 +347,11 @@ export const COMBAT_RESOURCES = [
   },
 ]
 
+/** Base starting silver. Updated to 300 for the current rules (Beta 3 printed 1,200). */
+export const STARTING_SILVER = 300
+
 export const STARTING_WEALTH_RULES = [
-  'You start with 1,200 silver. Gain +1D6 silver for each unspent Skill Point you have.',
+  'You start with 300 silver. Gain +1D6 silver for each unspent Skill Point you have.',
   'Gain 1D6 x 10 silver for every Background you have, and every rank you have in History, Streetwise, and Wilderness.',
   'Gain 2D6 x 10 silver for every skill you have at rank 3 or higher, every rank you have in Perform, every Perform skill at rank 1 or higher, and every rank you have in Ride.',
   'Gain 200 silver for: having rank 3 in 1 or more knowledge skills; every language known past the first 3; having at least rank 1 in 8 different skills; not having any skills at rank 4 or higher.',

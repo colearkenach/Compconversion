@@ -1,6 +1,6 @@
 import type { SkillId } from '@/data/types'
 
-export const CHARACTER_SCHEMA = 1
+export const CHARACTER_SCHEMA = 2
 
 export interface RumorEntry {
   text: string
@@ -65,6 +65,44 @@ export interface CurrentState {
   statuses: Record<string, number>
 }
 
+/** Which ancestry each core attribute comes from (Unique Ancestry lets you mix them). */
+export type CoreAttribute = 'stamina' | 'speed' | 'health' | 'size' | 'silver'
+export const CORE_ATTRIBUTES: { key: CoreAttribute; label: string }[] = [
+  { key: 'stamina', label: 'Base Stamina' },
+  { key: 'speed', label: 'Speed' },
+  { key: 'health', label: 'Health dice' },
+  { key: 'size', label: 'Size' },
+  { key: 'silver', label: 'Starting silver' },
+]
+
+/** Stats a player can set by hand on a finished sheet. */
+export type OverridableStat =
+  | 'stamina'
+  | 'speed'
+  | 'dodge'
+  | 'armor'
+  | 'mp'
+  | 'ap'
+  | 'carry'
+  | 'deftIre'
+  | 'brutalIre'
+  | 'dicePool'
+
+/** Trackers that can be shown or hidden on the sheet; null = automatic. */
+export type TrackerKey = 'mp' | 'ap' | 'ire' | 'dicePool'
+
+export interface CustomBackground {
+  id: string
+  name: string
+  text: string
+}
+
+export interface BudgetLogEntry {
+  at: number
+  label: string
+  sp: number
+}
+
 export interface Coins {
   gold: number
   silver: number
@@ -76,7 +114,8 @@ export interface Character {
   id: string
   name: string
   player: string
-  pronouns: string
+  /** Portrait as a data URL (resized before saving). */
+  portrait: string | null
   level: number
   rumors: RumorEntry[]
   /** Background ids; Gunslinger, Knight and Teacher may repeat. */
@@ -84,6 +123,9 @@ export interface Character {
   ancestries: string[]
   /** Which ancestry provides Stamina, Speed and Health dice when there are several. */
   coreAncestry: string | null
+  /** Per-attribute source ancestry; falls back to coreAncestry, then the first ancestry. */
+  coreFrom: Partial<Record<CoreAttribute, string>>
+  customBackgrounds: CustomBackground[]
   /** `${ancestryId}.${choiceId}` -> option id (or a number as text, for custom speed). */
   ancestryChoices: Record<string, string>
   skills: Record<SkillId, number>
@@ -103,6 +145,10 @@ export interface Character {
   /** Skill Points spent on silver at creation (1,000s each). */
   spToSilver: number
   rolls: Record<string, StoredRoll>
+  overrides: Partial<Record<OverridableStat, number>>
+  trackers: Partial<Record<TrackerKey, boolean>>
+  /** Purchases made while over the Skill Point budget, oldest first. */
+  budgetLog: BudgetLogEntry[]
   current: CurrentState
   notes: string
   appearance: string
@@ -166,7 +212,7 @@ export function newCharacter(name = 'New Character'): Character {
     id: uid(),
     name,
     player: '',
-    pronouns: '',
+    portrait: null,
     level: 1,
     rumors: [
       { text: '', isTrue: true },
@@ -176,6 +222,8 @@ export function newCharacter(name = 'New Character'): Character {
     backgrounds: [],
     ancestries: [],
     coreAncestry: null,
+    coreFrom: {},
+    customBackgrounds: [],
     ancestryChoices: {},
     skills: emptySkills(),
     guns: { pistol: false, rifle: false, shotgun: false, mastery: false },
@@ -192,6 +240,9 @@ export function newCharacter(name = 'New Character'): Character {
     coins: { gold: 0, silver: 0, copper: 0 },
     spToSilver: 0,
     rolls: {},
+    overrides: {},
+    trackers: {},
+    budgetLog: [],
     current: newCurrent(),
     notes: '',
     appearance: '',
@@ -223,9 +274,19 @@ export function normalizeCharacter(raw: unknown): Character {
     'techItems',
     'weapons',
     'inventory',
+    'customBackgrounds',
+    'budgetLog',
   ] as const) {
     if (!Array.isArray(out[k])) (out as unknown as Record<string, unknown>)[k] = base[k]
   }
+  for (const k of ['coreFrom', 'overrides', 'trackers', 'rolls'] as const) {
+    const v = out[k]
+    if (!v || typeof v !== 'object' || Array.isArray(v))
+      (out as unknown as Record<string, unknown>)[k] = {}
+  }
+  // Schema 1 had a pronouns field; it was dropped from the sheet.
+  delete (out as unknown as Record<string, unknown>).pronouns
+  if (typeof out.portrait !== 'string') out.portrait = null
   out.level = Math.min(12, Math.max(1, Number(out.level) || 1))
   return out
 }

@@ -1,13 +1,85 @@
+/* Typography and surfaces matched to the Inversion rulebook (Crimson Pro body, Girassol headings). */
 html {
   overflow-y: auto;
+  font-size: 17px;
+}
+body,
+body .text-body-1,
+body .text-body-2,
+body .text-caption,
+body .text-subtitle-1,
+body .text-subtitle-2,
+body .v-btn,
+body .v-chip,
+body .v-field,
+body .v-list-item-title,
+body .v-list-item-subtitle,
+body .v-tab,
+body input,
+body textarea {
+  font-family: 'Crimson Pro', Georgia, serif !important;
+}
+body h1,
+body h2,
+body h3,
+body .text-h4,
+body .text-h5,
+body .text-h6,
+body .v-card-title,
+body .book-heading,
+body .v-toolbar-title {
+  font-family: 'Girassol', 'Crimson Pro', serif !important;
+  color: rgb(var(--v-theme-primary));
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+body .v-btn {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  font-size: 1rem;
+}
+body .v-list-item-subtitle,
+body .v-card-subtitle {
+  opacity: 0.82;
+}
+.text-medium-emphasis {
+  color: rgba(var(--v-theme-on-surface), 0.78) !important;
+}
+/* Striped tables with teal small-caps headers, like the book's tables. */
+.v-table thead th {
+  color: rgb(var(--v-theme-primary)) !important;
+  font-variant: small-caps;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+}
+.v-table tbody tr:nth-child(odd) {
+  background: rgba(167, 204, 212, 0.16);
+}
+.v-expansion-panel {
+  border: 1px solid rgba(20, 93, 110, 0.18);
+}
+.v-expansion-panel + .v-expansion-panel {
+  border-top: 0;
+}
+.v-expansion-panel-title {
+  font-size: 1.05rem;
+}
+.selected-card {
+  background: rgb(var(--v-theme-surface-light)) !important;
+  border-color: rgba(var(--v-theme-primary), 0.6) !important;
 }
 .text-pre {
   white-space: pre-wrap;
 }
 .stat-value {
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-family: 'Girassol', serif;
+  color: rgb(var(--v-theme-primary));
+  font-size: 2rem;
   line-height: 1.1;
+}
+.gap-1 {
+  gap: 4px;
 }
 .gap-2 {
   gap: 8px;
@@ -25,6 +97,31 @@ html {
 .rich-text h4 {
   margin: 0.6rem 0 0.2rem;
   color: rgb(var(--v-theme-secondary));
+}
+/* Add/remove controls sit outside the item they act on. */
+.item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.item-row > .item-controls {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+}
+.item-row > .item-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sticky-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: rgba(248, 251, 251, 0.96);
+  border-top: 1px solid rgba(20, 93, 110, 0.2);
+  backdrop-filter: blur(4px);
 }
 @media print {
   .v-navigation-drawer,

@@ -355,7 +355,6 @@
                 v-for="b in BACKGROUNDS"
                 :key="b.id"
               >
-                <td class="text-no-wrap">{{ b.roll }}</td>
                 <td class="font-weight-bold text-no-wrap">{{ b.name }}</td>
                 <td>{{ b.text }}</td>
               </tr>

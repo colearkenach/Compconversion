@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { RULES_VERSION } from '@/data/rules'
   import { computed } from 'vue'
   import { useRouter } from 'vue-router'
   import { useCharacterStore } from '@/stores/characters'
@@ -30,7 +31,7 @@
     {
       title: 'Dice',
       text: 'D12 checks with successes, Fatigue and rank 4 advantage.',
-      icon: 'mdi-dice-d10-outline',
+      icon: 'mdi-dice-d12-outline',
       to: '/dice',
     },
   ]
@@ -51,7 +52,7 @@
       <div>
         <h1 class="text-h4">Inversion Companion</h1>
         <div class="text-medium-emphasis">
-          A character builder and reference for the Inversion RPG (Beta 3).
+          A character builder and reference for the Inversion RPG ({{ RULES_VERSION }}).
         </div>
       </div>
     </div>

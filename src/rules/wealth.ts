@@ -1,8 +1,9 @@
+import { STARTING_SILVER } from '@/data/rules'
 import type { SkillId } from '@/data/types'
 import type { Character } from './character'
 import { knownLanguages } from './budget'
 import { diceSource, type DiceSource } from './rolls'
-import { coreAncestry } from './stats'
+import { coreFor } from './stats'
 
 export interface WealthLine {
   label: string
@@ -19,7 +20,7 @@ export function startingWealth(
   c: Character,
   unspentSp: number
 ): { total: number; lines: WealthLine[] } {
-  const lines: WealthLine[] = [{ label: 'Starting silver', value: 1200 }]
+  const lines: WealthLine[] = [{ label: 'Starting silver', value: STARTING_SILVER }]
   const dice = (key: string, label: string, count: number, die: string, multiplier = 1) => {
     if (count <= 0) return
     const roll = diceSource(c, `wealth:${key}`, label, `${count}${die}`)
@@ -72,7 +73,7 @@ export function startingWealth(
       label: `Skill Points converted (${c.spToSilver} × 1,000)`,
       value: c.spToSilver * 1000,
     })
-  const core = coreAncestry(c)
+  const core = coreFor(c, 'silver')
   if (core?.startingSilver)
     lines.push({ label: `${core.name} ancestry`, value: core.startingSilver })
   if (

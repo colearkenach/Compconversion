@@ -8,8 +8,9 @@ import {
   GUNS,
 } from '@/data/equipment'
 import { TECH_ITEMS } from '@/data'
+import { FIGHTING_STYLE_BY_ID } from '@/data/fightingStyles'
 import type { Ancestry } from '@/data/types'
-import type { Character } from './character'
+import type { Character, CoreAttribute, OverridableStat, TrackerKey } from './character'
 import { diceSource, type DiceSource } from './rolls'
 
 export interface StatLine {
@@ -34,6 +35,17 @@ export function coreAncestry(c: Character): Ancestry | undefined {
   return id ? ANCESTRY_BY_ID[id] : undefined
 }
 
+/** The ancestry a core attribute comes from. With Unique Ancestry each one can differ. */
+export function coreFor(c: Character, attr: CoreAttribute): Ancestry | undefined {
+  const id = c.coreFrom?.[attr]
+  if (id && c.ancestries.includes(id)) return ANCESTRY_BY_ID[id]
+  return coreAncestry(c)
+}
+
+/** Grid spaces to feet: each space is 5 feet. */
+export const FEET_PER_SPACE = 5
+export const feet = (spaces: number) => `${spaces * FEET_PER_SPACE} ft (${spaces})`
+
 const choice = (c: Character, ancestry: string, id: string) =>
   c.ancestries.includes(ancestry) ? c.ancestryChoices[`${ancestry}.${id}`] : undefined
 
@@ -54,14 +66,15 @@ function bestBackpack(c: Character): 'backpack' | 'backpack_haulers' | null {
 
 /** Every dice roll that feeds maximum Stamina. */
 export function staminaDice(c: Character): DiceSource[] {
-  const core = coreAncestry(c)
+  const core = coreFor(c, 'stamina')
+  const healthFrom = coreFor(c, 'health')
   const out: DiceSource[] = []
   if (core?.stamina.dice)
     out.push(diceSource(c, 'stamina:ancestry', `${core.name} base`, core.stamina.dice))
   const health = c.skills.health ?? 0
-  if (core?.healthDice) {
+  if (healthFrom?.healthDice) {
     for (let i = 1; i <= health; i++)
-      out.push(diceSource(c, `stamina:health${i}`, `Health rank ${i}`, core.healthDice))
+      out.push(diceSource(c, `stamina:health${i}`, `Health rank ${i}`, healthFrom.healthDice))
   }
   if (c.backgrounds.includes('mysterious_past'))
     out.push(diceSource(c, 'stamina:mysterious_past', 'Mysterious Past', '2D4+4'))
@@ -75,7 +88,7 @@ export function staminaDice(c: Character): DiceSource[] {
 }
 
 export function maxStamina(c: Character): Stat & { dice: DiceSource[] } {
-  const core = coreAncestry(c)
+  const core = coreFor(c, 'stamina')
   const dice = staminaDice(c)
   const lines: StatLine[] = []
   if (core) lines.push({ label: `${core.name} (flat)`, value: core.stamina.flat })
@@ -94,7 +107,7 @@ export function maxStamina(c: Character): Stat & { dice: DiceSource[] } {
 }
 
 export function speed(c: Character): Stat {
-  const core = coreAncestry(c)
+  const core = coreFor(c, 'speed')
   const lines: StatLine[] = []
   if (core) {
     let base = core.speed ?? 5
@@ -207,17 +220,19 @@ export function meleeDamage(c: Character) {
   return MELEE_DAMAGE_BY_RANK[Math.min(5, c.skills.offense ?? 0)]
 }
 
+export type OverStat = Stat & { overridden: boolean; computed: number }
+
 export interface DerivedStats {
-  stamina: Stat & { dice: DiceSource[] }
-  speed: Stat
-  dodge: Stat
-  armor: Stat
-  mp: Stat
-  ap: number
-  deftIre: number
-  brutalIre: number
-  dicePool: number
-  carry: Stat
+  stamina: OverStat & { dice: DiceSource[] }
+  speed: OverStat
+  dodge: OverStat
+  armor: OverStat
+  mp: OverStat
+  ap: OverStat
+  deftIre: OverStat
+  brutalIre: OverStat
+  dicePool: OverStat
+  carry: OverStat
   carried: Stat
   techCapacity: number
   techUsed: number
@@ -225,24 +240,77 @@ export interface DerivedStats {
   size: string
 }
 
+/** Replace a computed stat with the player's own value, keeping the breakdown visible. */
+function override<T extends Stat>(
+  c: Character,
+  key: OverridableStat,
+  s: T
+): T & { overridden: boolean; computed: number } {
+  const v = c.overrides?.[key]
+  if (v == null || Number.isNaN(Number(v))) return { ...s, overridden: false, computed: s.value }
+  return {
+    ...s,
+    value: Number(v),
+    lines: [
+      ...s.lines,
+      { label: `Set by hand (calculated ${s.value})`, value: Number(v) - s.value },
+    ],
+    overridden: true,
+    computed: s.value,
+  }
+}
+
+const one = (label: string, value: number): Stat => ({ value, lines: [{ label, value }] })
+
+/** Which combat resources the character's talents use. */
+export function resourcesInUse(c: Character): Set<string> {
+  const used = new Set<string>()
+  for (const t of c.talents) {
+    const r = FIGHTING_STYLE_BY_ID[t.styleId]?.resource
+    if (r) used.add(r)
+  }
+  return used
+}
+
+/** Whether a tracker is shown: the player's choice, else automatic. */
+export function trackerVisible(c: Character, key: TrackerKey, s: DerivedStats): boolean {
+  const choiceMade = c.trackers?.[key]
+  if (choiceMade != null) return choiceMade
+  const used = resourcesInUse(c)
+  switch (key) {
+    case 'mp':
+      return s.mp.value > 0
+    case 'ap':
+      return used.has('AP')
+    case 'ire':
+      return used.has('Ire')
+    case 'dicePool':
+      return used.has('Dice Pool')
+  }
+}
+
 export function derivedStats(c: Character): DerivedStats {
-  const core = coreAncestry(c)
+  const core = coreFor(c, 'size')
   let size: string = core?.size ?? '—'
   const form = choice(c, 'off_world', 'form')
   if (core?.id === 'off_world')
     size =
       form === 'small' ? 'Small' : form === 'medium' ? 'Medium' : form === 'custom' ? 'Custom' : '—'
   return {
-    stamina: maxStamina(c),
-    speed: speed(c),
-    dodge: dodge(c),
-    armor: armor(c),
-    mp: maxMp(c),
-    ap: (c.skills.volition ?? 0) * 3,
-    deftIre: c.skills.acrobatics ?? 0,
-    brutalIre: c.skills.brawn ?? 0,
-    dicePool: Math.max(0, ...c.performs.map(p => p.rank)) * 2,
-    carry: carryLoad(c),
+    stamina: { ...override(c, 'stamina', maxStamina(c)), dice: staminaDice(c) },
+    speed: override(c, 'speed', speed(c)),
+    dodge: override(c, 'dodge', dodge(c)),
+    armor: override(c, 'armor', armor(c)),
+    mp: override(c, 'mp', maxMp(c)),
+    ap: override(c, 'ap', one('Volition × 3', (c.skills.volition ?? 0) * 3)),
+    deftIre: override(c, 'deftIre', one('Acrobatics rank', c.skills.acrobatics ?? 0)),
+    brutalIre: override(c, 'brutalIre', one('Brawn rank', c.skills.brawn ?? 0)),
+    dicePool: override(
+      c,
+      'dicePool',
+      one('Highest Perform rank × 2', Math.max(0, ...c.performs.map(p => p.rank)) * 2)
+    ),
+    carry: override(c, 'carry', carryLoad(c)),
     carried: carried(c),
     techCapacity: (c.skills.technology ?? 0) * 2,
     techUsed: techLevelUsed(c),

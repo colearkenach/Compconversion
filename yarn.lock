@@ -1428,6 +1428,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/crimson-pro@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "@fontsource/crimson-pro@npm:6.0.2"
+  checksum: 10c0/c34d0fcd75eb31e33c33fee87ad9bf0e03e5eb4adcc03729c64b727643dfbc011cbeaa294f1cb7305c0e75da2776406ca44bc50d89d29734ec9c25144f05fce0
+  languageName: node
+  linkType: hard
+
+"@fontsource/girassol@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource/girassol@npm:6.0.0"
+  checksum: 10c0/28a3ba5354d248b50027252c0631992547c98cbf5a6b2f7a88d32ba41fc847c320a1aebbac9408fc74245680ba0f7de265ec266d8504d83b23acb33e10470064
+  languageName: node
+  linkType: hard
+
 "@humanfs/core@npm:^0.19.1":
   version: 0.19.1
   resolution: "@humanfs/core@npm:0.19.1"
@@ -4238,6 +4252,8 @@ __metadata:
   resolution: "inversion-companion@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
+    "@fontsource/crimson-pro": "npm:^6.0.2"
+    "@fontsource/girassol": "npm:^6.0.0"
     "@mdi/font": "npm:7.4.47"
     "@pinia/testing": "npm:1.0.3"
     "@types/node": "npm:22.19.11"

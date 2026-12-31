@@ -3,75 +3,98 @@
   import { RUMORS, RUMOR_RULES } from '@/data'
   import type { Character } from '@/rules/character'
   import { rollDie } from '@/rules/dice'
+  import InfoTip from '@/components/InfoTip.vue'
 
   const props = defineProps<{ character: Character }>()
   const c = computed(() => props.character)
 
   function rollRumor(i: number) {
-    // Rumor i uses table i+1 (three tables of 12).
+    // Rumor i rolls on table i+1 (three tables of 12).
     const table = (i % 3) + 1
-    const n = rollDie(12)
-    const r = RUMORS.find(x => x.table === table && x.roll === n)
+    const r = RUMORS.find(x => x.table === table && x.roll === rollDie(12))
     if (r) c.value.rumors[i].text = r.text
   }
 
-  function setTrue(i: number) {
-    c.value.rumors.forEach((r, j) => (r.isTrue = i === j))
+  function addRumor() {
+    c.value.rumors.push({ text: '', isTrue: false })
   }
 
   function randomTrue() {
-    setTrue(rollDie(c.value.rumors.length) - 1)
+    const n = rollDie(c.value.rumors.length) - 1
+    c.value.rumors.forEach((r, i) => (r.isTrue = i === n))
   }
 </script>
 
 <template>
   <div>
-    <p
-      v-for="t in RUMOR_RULES"
-      :key="t"
-      class="text-body-2 text-medium-emphasis mb-2"
-    >
-      {{ t }}
-    </p>
-    <v-card
+    <div class="d-flex align-center mb-3">
+      <h2 class="text-h6">Rumors</h2>
+      <InfoTip :text="RUMOR_RULES" />
+      <v-spacer />
+      <v-btn
+        variant="text"
+        size="small"
+        prepend-icon="mdi-shuffle-variant"
+        @click="randomTrue"
+      >
+        Pick one true at random
+      </v-btn>
+    </div>
+    <div
       v-for="(r, i) in c.rumors"
       :key="i"
-      class="mb-3"
-      variant="outlined"
+      class="item-row mb-3"
     >
-      <v-card-text class="d-flex align-center gap-2">
-        <v-textarea
-          v-model="r.text"
-          :label="`Rumor ${i + 1}`"
-          rows="1"
-          auto-grow
-        />
+      <div class="item-controls">
         <v-btn
-          icon="mdi-dice-d10-outline"
-          variant="text"
-          :aria-label="`Roll rumor ${i + 1} on table ${(i % 3) + 1}`"
-          :title="`Roll on table ${(i % 3) + 1}`"
-          @click="rollRumor(i)"
+          icon="mdi-minus"
+          size="x-small"
+          variant="tonal"
+          :aria-label="`Remove rumor ${i + 1}`"
+          :disabled="c.rumors.length <= 1"
+          @click="c.rumors.splice(i, 1)"
         />
+      </div>
+      <v-card class="item-body">
+        <v-card-text class="d-flex align-center gap-2">
+          <v-textarea
+            v-model="r.text"
+            :label="`Rumor ${i + 1}`"
+            rows="1"
+            auto-grow
+          />
+          <v-tooltip :text="`Roll on rumor table ${(i % 3) + 1}`">
+            <template #activator="{ props: p }">
+              <v-btn
+                v-bind="p"
+                icon="mdi-dice-d12-outline"
+                variant="text"
+                color="primary"
+                :aria-label="`Roll rumor ${i + 1} on table ${(i % 3) + 1}`"
+                @click="rollRumor(i)"
+              />
+            </template>
+          </v-tooltip>
+          <v-checkbox
+            v-model="r.isTrue"
+            label="True"
+            class="flex-grow-0"
+          />
+        </v-card-text>
+      </v-card>
+    </div>
+    <div class="item-row">
+      <div class="item-controls">
         <v-btn
-          :color="r.isTrue ? 'success' : undefined"
-          :variant="r.isTrue ? 'flat' : 'outlined'"
-          size="small"
-          @click="setTrue(i)"
-        >
-          {{ r.isTrue ? 'True' : 'False' }}
-        </v-btn>
-      </v-card-text>
-    </v-card>
-    <v-btn
-      variant="tonal"
-      prepend-icon="mdi-shuffle-variant"
-      @click="randomTrue"
-    >
-      Pick the true rumor at random
-    </v-btn>
-    <div class="text-caption text-medium-emphasis mt-2">
-      Keep which rumor is true secret from the other players if you like.
+          icon="mdi-plus"
+          size="x-small"
+          color="primary"
+          variant="flat"
+          aria-label="Add a rumor"
+          @click="addRumor"
+        />
+      </div>
+      <div class="item-body text-medium-emphasis pt-2">Add another rumor</div>
     </div>
   </div>
 </template>

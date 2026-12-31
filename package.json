@@ -30,6 +30,8 @@
     ]
   },
   "dependencies": {
+    "@fontsource/crimson-pro": "^6.0.2",
+    "@fontsource/girassol": "^6.0.0",
     "@mdi/font": "7.4.47",
     "localforage": "1.10.0",
     "pinia": "3.0.4",

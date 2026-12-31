@@ -173,7 +173,7 @@
             >
               <v-card
                 :variant="owned(t) ? 'flat' : 'outlined'"
-                :color="owned(t) ? 'surface-variant' : undefined"
+                :class="{ 'selected-card': owned(t) }"
                 height="100%"
               >
                 <v-card-item

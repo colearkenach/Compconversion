@@ -12,12 +12,12 @@
     GUNS,
   } from '@/data'
   import type { SkillId } from '@/data/types'
-  import type { Character } from '@/rules/character'
-  import { derivedStats } from '@/rules/stats'
+  import type { Character, TrackerKey } from '@/rules/character'
+  import { derivedStats, trackerVisible } from '@/rules/stats'
   import { performBonus, skillAbilities, skillBonus } from '@/rules/skills'
   import { checkDie } from '@/rules/dice'
   import { useRoller } from '@/composables/roller'
-  import RichText from '@/components/RichText.vue'
+  import AbilityButton from '@/components/AbilityButton.vue'
 
   const props = defineProps<{ character: Character }>()
   const c = computed(() => props.character)
@@ -25,27 +25,54 @@
   const roller = useRoller()
   const fatigue = computed(() => c.value.current.statuses.Fatigue ?? 0)
 
-  type TrackKey = 'stamina' | 'dodge' | 'armor' | 'mp' | 'ap'
-  const trackers = computed(() => [
-    { key: 'stamina' as TrackKey, label: 'Stamina', max: s.value.stamina.value, color: 'error' },
-    { key: 'dodge' as TrackKey, label: 'Dodge', max: s.value.dodge.value, color: 'secondary' },
-    { key: 'armor' as TrackKey, label: 'Armor', max: s.value.armor.value, color: 'primary' },
-    { key: 'mp' as TrackKey, label: 'MP', max: s.value.mp.value, color: 'accent' },
-    { key: 'ap' as TrackKey, label: 'AP', max: s.value.ap, color: 'success' },
-  ])
+  type TrackKey = 'stamina' | 'armor' | 'mp' | 'ap'
+  const show = (k: TrackerKey) => trackerVisible(c.value, k, s.value)
+  const trackers = computed(() =>
+    [
+      { key: 'stamina' as TrackKey, label: 'Stamina', max: s.value.stamina.value, color: 'error' },
+      { key: 'armor' as TrackKey, label: 'Armor', max: s.value.armor.value, color: 'primary' },
+      show('mp') && {
+        key: 'mp' as TrackKey,
+        label: 'MP',
+        max: s.value.mp.value,
+        color: 'secondary',
+      },
+      show('ap') && { key: 'ap' as TrackKey, label: 'AP', max: s.value.ap.value, color: 'success' },
+    ].filter(t => !!t)
+  )
+
+  const TRACKER_TOGGLES: { key: TrackerKey; label: string }[] = [
+    { key: 'mp', label: 'Mana Points (MP)' },
+    { key: 'ap', label: 'Action Points (AP)' },
+    { key: 'ire', label: 'Ire' },
+    { key: 'dicePool', label: 'Dice Pool' },
+  ]
+  function setShown(k: TrackerKey, v: boolean | null) {
+    c.value.trackers[k] = !!v
+  }
+  function resetShown() {
+    c.value.trackers = {}
+  }
 
   const cur = (k: TrackKey, max: number) => c.value.current[k] ?? max
   function adjust(k: TrackKey, max: number, delta: number) {
-    // Stamina can't go above max; Armor and Dodge may be pushed past max by effects.
+    // Stamina, MP and AP can't go above max; Armor may be pushed past max by effects.
     const next = cur(k, max) + delta
-    c.value.current[k] =
-      k === 'stamina' || k === 'mp' || k === 'ap'
-        ? Math.min(max, Math.max(0, next))
-        : Math.max(k === 'armor' ? -99 : 0, next)
+    c.value.current[k] = k === 'armor' ? Math.max(-99, next) : Math.min(max, Math.max(0, next))
   }
   function setValue(k: TrackKey, v: string) {
     const n = Number(v)
     if (!Number.isNaN(n)) c.value.current[k] = n
+  }
+
+  // Dodge: one pip per point. Click a lit pip to spend one, an empty one to recover one.
+  const dodgeMax = computed(() => Math.max(0, s.value.dodge.value))
+  const dodgeLeft = computed(() =>
+    Math.min(dodgeMax.value, c.value.current.dodge ?? dodgeMax.value)
+  )
+  function clickPip(i: number) {
+    const left = dodgeLeft.value
+    c.value.current.dodge = i < left ? left - 1 : Math.min(dodgeMax.value, left + 1)
   }
 
   function longRest() {
@@ -55,9 +82,11 @@
     cs.dicePool = []
     cs.statuses = {}
   }
+  // End of scene: Armor resets, Ire and the Dice Pool empty, statuses (except Fatigue) end.
+  // Dodge, MP and AP do not come back until a rest.
   function endScene() {
     const cs = c.value.current
-    cs.dodge = cs.armor = cs.ap = null
+    cs.armor = null
     cs.deftIre = cs.brutalIre = 0
     cs.dicePool = []
     for (const k of Object.keys(cs.statuses)) if (k !== 'Fatigue') delete cs.statuses[k]
@@ -74,7 +103,8 @@
   }
 
   function addDie(size: number) {
-    if (c.value.current.dicePool.length < s.value.dicePool) c.value.current.dicePool.push(size)
+    if (c.value.current.dicePool.length < s.value.dicePool.value)
+      c.value.current.dicePool.push(size)
   }
   function rollPool() {
     if (!c.value.current.dicePool.length) return
@@ -187,7 +217,7 @@
       out.push({
         source: a.skill,
         name: a.name,
-        usage: [a.usage, a.range && `Range ${a.range}`].filter(Boolean).join(' · '),
+        usage: [a.usage, a.range && `Range ${a.range}`].filter(Boolean).join(' • '),
         text: a.effect,
       })
     for (const t of c.value.talents) {
@@ -202,6 +232,25 @@
     }
     return out
   })
+
+  const abilityGroups = computed(() => {
+    const groups: { label: string; items: typeof abilities.value }[] = []
+    const label = (src: string) =>
+      src.endsWith('ancestry')
+        ? 'Ancestry'
+        : src.endsWith('talent')
+          ? 'Talents'
+          : src.startsWith('Development')
+            ? 'Developments'
+            : 'Skills'
+    for (const a of abilities.value) {
+      const l = label(a.source)
+      let g = groups.find(x => x.label === l)
+      if (!g) groups.push((g = { label: l, items: [] }))
+      g.items.push(a)
+    }
+    return groups
+  })
 </script>
 
 <template>
@@ -213,14 +262,53 @@
       <v-card class="mb-4">
         <v-card-item title="Trackers">
           <template #append>
-            <v-btn
-              size="small"
-              variant="tonal"
-              class="mr-2"
-              @click="endScene"
+            <v-menu :close-on-content-click="false">
+              <template #activator="{ props: p }">
+                <v-btn
+                  v-bind="p"
+                  size="small"
+                  variant="text"
+                  prepend-icon="mdi-eye-settings-outline"
+                  class="mr-2"
+                >
+                  Show
+                </v-btn>
+              </template>
+              <v-card min-width="240">
+                <v-card-text>
+                  <v-checkbox
+                    v-for="t in TRACKER_TOGGLES"
+                    :key="t.key"
+                    :model-value="show(t.key)"
+                    :label="t.label"
+                    @update:model-value="setShown(t.key, $event)"
+                  />
+                  <v-btn
+                    size="small"
+                    variant="text"
+                    class="mt-2"
+                    @click="resetShown"
+                  >
+                    Automatic
+                  </v-btn>
+                </v-card-text>
+              </v-card>
+            </v-menu>
+            <v-tooltip
+              text="Armor resets; Ire, Dice Pool and statuses (except Fatigue) clear. Dodge, MP and AP stay spent."
             >
-              End scene
-            </v-btn>
+              <template #activator="{ props: p }">
+                <v-btn
+                  v-bind="p"
+                  size="small"
+                  variant="tonal"
+                  class="mr-2"
+                  @click="endScene"
+                >
+                  End scene
+                </v-btn>
+              </template>
+            </v-tooltip>
             <v-btn
               size="small"
               variant="tonal"
@@ -286,9 +374,43 @@
               class="text-subtitle-2"
               style="width: 70px"
             >
+              Dodge
+            </div>
+            <v-btn
+              v-for="i in dodgeMax"
+              :key="i"
+              :icon="i - 1 < dodgeLeft ? 'mdi-shield' : 'mdi-shield-outline'"
+              :color="i - 1 < dodgeLeft ? 'secondary' : undefined"
+              size="small"
+              variant="text"
+              density="comfortable"
+              :aria-label="i - 1 < dodgeLeft ? `Spend Dodge ${i}` : `Recover Dodge ${i}`"
+              @click="clickPip(i - 1)"
+            />
+            <span
+              v-if="!dodgeMax"
+              class="text-caption text-medium-emphasis"
+            >
+              No Dodge
+            </span>
+            <span
+              v-else
+              class="text-caption"
+            >
+              {{ dodgeLeft }}/{{ dodgeMax }}
+            </span>
+          </div>
+          <div
+            v-if="show('ire')"
+            class="d-flex flex-wrap align-center gap-2 mt-3"
+          >
+            <div
+              class="text-subtitle-2"
+              style="width: 70px"
+            >
               Ire
             </div>
-            <v-chip>Deft {{ c.current.deftIre }}/{{ s.deftIre }}</v-chip>
+            <v-chip>Deft {{ c.current.deftIre }}/{{ s.deftIre.value }}</v-chip>
             <v-btn
               icon="mdi-minus"
               size="x-small"
@@ -301,9 +423,9 @@
               size="x-small"
               variant="tonal"
               aria-label="Increase Deft Ire"
-              @click="c.current.deftIre = Math.min(s.deftIre, c.current.deftIre + 1)"
+              @click="c.current.deftIre = Math.min(s.deftIre.value, c.current.deftIre + 1)"
             />
-            <v-chip class="ml-2">Brutal {{ c.current.brutalIre }}/{{ s.brutalIre }}</v-chip>
+            <v-chip class="ml-2">Brutal {{ c.current.brutalIre }}/{{ s.brutalIre.value }}</v-chip>
             <v-btn
               icon="mdi-minus"
               size="x-small"
@@ -316,11 +438,11 @@
               size="x-small"
               variant="tonal"
               aria-label="Increase Brutal Ire"
-              @click="c.current.brutalIre = Math.min(s.brutalIre, c.current.brutalIre + 1)"
+              @click="c.current.brutalIre = Math.min(s.brutalIre.value, c.current.brutalIre + 1)"
             />
           </div>
           <div
-            v-if="s.dicePool"
+            v-if="show('dicePool')"
             class="d-flex flex-wrap align-center gap-2 mt-3"
           >
             <div
@@ -338,14 +460,14 @@
             >
               D{{ d }}
             </v-chip>
-            <span class="text-caption">{{ c.current.dicePool.length }}/{{ s.dicePool }}</span>
+            <span class="text-caption">{{ c.current.dicePool.length }}/{{ s.dicePool.value }}</span>
             <v-menu>
               <template #activator="{ props: p }">
                 <v-btn
                   v-bind="p"
                   size="small"
                   variant="tonal"
-                  :disabled="c.current.dicePool.length >= s.dicePool"
+                  :disabled="c.current.dicePool.length >= s.dicePool.value"
                 >
                   Add die
                 </v-btn>
@@ -497,25 +619,29 @@
         </v-list>
       </v-card>
 
-      <v-card title="Abilities & features">
-        <v-expansion-panels variant="accordion">
-          <v-expansion-panel
-            v-for="(a, i) in abilities"
-            :key="i"
+      <v-card
+        title="Abilities & features"
+        subtitle="Click one to see how it's used."
+      >
+        <v-card-text>
+          <div
+            v-for="group in abilityGroups"
+            :key="group.label"
+            class="mb-3"
           >
-            <v-expansion-panel-title>
-              <div>
-                <div>{{ a.name }}</div>
-                <div class="text-caption text-medium-emphasis">
-                  {{ a.source }}{{ a.usage ? ' · ' + a.usage : '' }}
-                </div>
-              </div>
-            </v-expansion-panel-title>
-            <v-expansion-panel-text><RichText :text="a.text" /></v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-        <v-card-text v-if="!abilities.length">
-          Choose an ancestry to get your first ability.
+            <div class="text-subtitle-2 mb-1">{{ group.label }}</div>
+            <div class="d-flex flex-wrap gap-2">
+              <AbilityButton
+                v-for="(a, i) in group.items"
+                :key="i"
+                :name="a.name"
+                :usage="a.usage"
+                :effect="a.text"
+                :source="a.source"
+              />
+            </div>
+          </div>
+          <div v-if="!abilities.length">Choose an ancestry to get your first ability.</div>
         </v-card-text>
       </v-card>
     </v-col>
