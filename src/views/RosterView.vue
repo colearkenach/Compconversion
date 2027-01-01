@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useRouter } from 'vue-router'
-  import { ANCESTRY_BY_ID, BACKGROUND_BY_ID } from '@/data'
+  import { ANCESTRY_BY_ID } from '@/data'
+  import { backgroundName } from '@/rules/budget'
   import { exportCharacter, importCharacters } from '@/rules/io'
   import type { Character } from '@/rules/character'
   import { useCharacterStore } from '@/stores/characters'
@@ -23,7 +24,7 @@
   const describe = (c: Character) =>
     [
       c.ancestries.map(a => ANCESTRY_BY_ID[a]?.name).join(' / '),
-      c.backgrounds.map(b => BACKGROUND_BY_ID[b]?.name).join(', '),
+      c.backgrounds.map(b => backgroundName(c, b)).join(', '),
     ]
       .filter(Boolean)
       .join(' · ') || 'Not built yet'
@@ -161,10 +162,23 @@
             :subtitle="`Level ${c.level} · ${describe(c)}`"
           >
             <template #prepend>
-              <v-icon
-                icon="mdi-account-circle-outline"
-                size="36"
-              />
+              <v-avatar
+                size="48"
+                rounded="lg"
+                color="surface-light"
+              >
+                <v-img
+                  v-if="c.portrait"
+                  :src="c.portrait"
+                  cover
+                  alt=""
+                />
+                <v-icon
+                  v-else
+                  icon="mdi-account-circle-outline"
+                  color="primary"
+                />
+              </v-avatar>
             </template>
           </v-card-item>
           <v-card-actions>

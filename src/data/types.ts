@@ -70,9 +70,11 @@ export interface Ancestry {
   tagline: string
   summary: string
   size: 'Small' | 'Medium' | 'Large' | 'Varies'
+  /** Speed in spaces (5 ft each); null when set by a choice. */
   speed: number | null
-  stamina: { flat: number; dice: string }
-  /** Dice added to max Stamina per Health rank. */
+  /** Resolve at character creation. */
+  resolve: { flat: number; dice: string }
+  /** Dice added to max Resolve per Health rank. */
   healthDice: string
   languages: string[]
   /** Number of extra languages of the player's choice. */
@@ -125,23 +127,34 @@ export interface CombatAction {
 export interface ArmorItem {
   id: string
   name: string
-  type: 'Cloth' | 'Light' | 'Medium' | 'Heavy' | 'N/A'
-  dodge: number
+  type: 'Cloth' | 'Light' | 'Heavy' | 'N/A'
+  /** Stamina dice the armor gives, e.g. "4D6"; '' for none. */
+  stamina: string
   armor: number
+  /** Speed change in feet. */
   speed: number
   property: string
   cost: number | null
-  stamina?: number
 }
 
 export interface ShieldItem {
   id: string
   name: string
   type: 'Light' | 'Heavy'
-  dodge: number
+  /** Stamina dice added, e.g. "2D6"; "-1 Dice" removes a die; '' for none. */
+  stamina: string
   armor: number
+  /** Speed change in feet. */
   speed: number
   property: string
+  cost: number
+}
+
+export interface Masterwork {
+  id: string
+  name: string
+  material: string
+  effect: string
   cost: number
 }
 
@@ -165,7 +178,8 @@ export interface RangedWeapon {
   type: string
   damage: string
   crit: string
-  range: number
+  /** e.g. "25 ft" */
+  range: string
   property: string
   cost: number
 }
@@ -189,6 +203,12 @@ export interface Ammo {
   cost: number
 }
 
+export interface SpecialAmmo extends Ammo {
+  /** Arrow, Bolt, Stone, Round, Cartridge, Shell or All. */
+  type: string
+  property: string
+}
+
 export interface Property {
   name: string
   text: string
@@ -199,9 +219,11 @@ export interface Consumable {
   name: string
   type: string
   summary: string
+  description: string
   cost: number | null
 }
 
+/** Beta 3 gear kits. Kept for old saves; Beta 4.2 has no kits. */
 export interface GearKit {
   id: string
   name: string
@@ -212,7 +234,10 @@ export interface GearKit {
 export interface AdventuringGear {
   id: string
   name: string
+  category: string
   carry: number
+  summary: string
+  description: string
   cost: number | null
   costText: string
 }
@@ -220,11 +245,14 @@ export interface AdventuringGear {
 export interface Mount {
   id: string
   name: string
+  /** Ride rank needed. */
+  ride: number
+  loyalty: string
   size: string
   carry: number
+  /** Feet. */
   speed: number
-  loyalty: string
-  properties: string
+  description: string
   cost: number | null
 }
 
@@ -257,6 +285,7 @@ export interface TechItem {
 
 export interface TalentAbility {
   name: string
+  usage?: string
   range?: string
   requires?: string
   cost?: string
@@ -267,8 +296,10 @@ export interface Talent {
   id: string
   name: string
   cost: number
-  /** Tier from the talent tree, or null where the book draws it as a graphic. */
+  /** Tier 1 (core), 2, or 3 (needs four Tier 2 talents). */
   tier: number | null
+  /** Skill requirements, or "Four Tier 2 talents." */
+  requires?: string
   links: string
   description: string
   abilities: TalentAbility[]
@@ -292,7 +323,7 @@ export interface StyleRequirement {
   anyOf: RequirementOption[]
 }
 
-export type CombatResource = 'Ire' | 'MP' | 'AP' | 'Dice Pool' | 'Stamina'
+export type CombatResource = 'Ire' | 'MP' | 'FP' | 'Influence' | 'Resolve'
 
 export interface Specialization {
   name: string
@@ -305,7 +336,7 @@ export interface FightingStyleInfo {
   name: string
   tagline: string
   resource: CombatResource
-  /** For Dice Pool styles: which Perform drives the pool. */
+  /** For Influence styles: which Perform drives the pool. */
   resourceNote?: string
   summary: string
   requirements: StyleRequirement[]
@@ -315,7 +346,7 @@ export interface FightingStyleInfo {
 }
 
 export interface FightingStyle extends FightingStyleInfo {
-  /** Tier number -> talent names separated by " | ". Empty where the book draws the tree as art. */
+  /** Tier number -> talent names separated by " | ". */
   tree: Record<string, string>
   talents: Talent[]
 }

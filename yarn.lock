@@ -1428,6 +1428,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/libre-baskerville@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "@fontsource/libre-baskerville@npm:6.0.2"
+  checksum: 10c0/d352de1b3ea5f751b8c6dc3416e8adc4ac05748d06d448b9cc4261de138d55c3240e4d4aaa04ec7b187adf0467759ee16db2914f3e3d9a22d51cd034dbd20f3a
+  languageName: node
+  linkType: hard
+
+"@fontsource/saira@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "@fontsource/saira@npm:6.0.2"
+  checksum: 10c0/46adf67ba0928f24f07ba07618807066271f7c9c00c4651d2360d49ce4ec71054c5a0ce24dfb99d6f993b2ee1dfce3bda69855eb3a6b185ae38a341593b1ebcc
+  languageName: node
+  linkType: hard
+
 "@humanfs/core@npm:^0.19.1":
   version: 0.19.1
   resolution: "@humanfs/core@npm:0.19.1"
@@ -4238,6 +4252,8 @@ __metadata:
   resolution: "inversion-companion@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
+    "@fontsource/libre-baskerville": "npm:^6.0.2"
+    "@fontsource/saira": "npm:^6.0.2"
     "@mdi/font": "npm:7.4.47"
     "@pinia/testing": "npm:1.0.3"
     "@types/node": "npm:22.19.11"

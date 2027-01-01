@@ -2,34 +2,43 @@
   import { ref } from 'vue'
   import {
     ADVENTURING_GEAR,
+    AMMO_PROPERTIES,
+    AMMO_RULES,
     AMMO_TYPES,
     ARMOR,
+    ARMOR_RULES,
     ARMOR_PROPERTIES,
     BASIC_AMMO,
     CLOTHES,
     CONSUMABLES,
-    GEAR_KITS,
     GUN_PROPERTIES,
     GUN_RULES,
     GUN_TYPES,
     GUNS,
+    MASTERWORK_MATERIALS,
+    MASTERWORK_PROPERTIES,
     MASTERWORK_RULES,
+    MASTERWORKS,
     MELEE_DAMAGE_BY_RANK,
     MELEE_PROPERTIES,
     MELEE_TYPES,
     MELEE_WEAPONS,
     MOUNTS,
     RANGED_PROPERTIES,
+    RANGED_RULES,
     RANGED_TYPES,
     RANGED_WEAPONS,
-    SHIELD_PROPERTIES,
     SHIELDS,
+    SPECIAL_AMMO,
+    UNARMED_CRIT_RULE,
   } from '@/data'
+  import RichText from '@/components/RichText.vue'
 
   const tab = ref('armor')
   const q = ref('')
   const match = (...parts: unknown[]) =>
     !q.value || parts.join(' ').toLowerCase().includes(q.value.toLowerCase())
+  const ftChange = (v: number) => (v ? `${v > 0 ? '+' : ''}${v} ft` : '—')
 </script>
 
 <template>
@@ -45,7 +54,7 @@
         <v-chip value="ranged">Ranged</v-chip>
         <v-chip value="guns">Guns & ammo</v-chip>
         <v-chip value="gear">Adventuring gear</v-chip>
-        <v-chip value="kits">Kits</v-chip>
+        <v-chip value="ammo">Ammo</v-chip>
         <v-chip value="consumables">Consumables</v-chip>
         <v-chip value="mounts">Mounts</v-chip>
       </v-chip-group>
@@ -68,8 +77,8 @@
           <tr>
             <th>Armor</th>
             <th>Type</th>
-            <th>DO</th>
-            <th>AR</th>
+            <th>Stamina</th>
+            <th>Armor</th>
             <th>Speed</th>
             <th>Property</th>
             <th>Cost</th>
@@ -82,16 +91,24 @@
           >
             <td>{{ a.name }}</td>
             <td>{{ a.type }}</td>
-            <td>{{ a.dodge }}</td>
-            <td>{{ a.armor }}</td>
-            <td>{{ a.speed }}</td>
+            <td>{{ a.stamina ? '+' + a.stamina : '+0' }}</td>
+            <td>+{{ a.armor }}</td>
+            <td>{{ ftChange(a.speed) }}</td>
             <td>{{ a.property }}</td>
             <td>{{ a.cost ? a.cost + 's' : '—' }}</td>
           </tr>
         </tbody>
       </v-table>
+      <p
+        v-for="r in ARMOR_RULES"
+        :key="r"
+        class="text-body-2 mb-1"
+      >
+        {{ r }}
+      </p>
       <p class="text-body-2 mb-4">
-        Defense rank needed: Cloth 0, Light 1, Medium 3, Heavy 5. {{ MASTERWORK_RULES }}
+        Defense rank needed: Cloth 0, Light armor 1, Light shields 2, Heavy shields 3, Heavy armor
+        4.
       </p>
       <v-table
         density="compact"
@@ -101,8 +118,8 @@
           <tr>
             <th>Shield</th>
             <th>Type</th>
-            <th>DO</th>
-            <th>AR</th>
+            <th>Stamina</th>
+            <th>Armor</th>
             <th>Speed</th>
             <th>Property</th>
             <th>Cost</th>
@@ -115,19 +132,61 @@
           >
             <td>{{ s.name }}</td>
             <td>{{ s.type }}</td>
-            <td>{{ s.dodge }}</td>
-            <td>{{ s.armor }}</td>
-            <td>{{ s.speed }}</td>
+            <td>
+              {{ s.stamina ? (s.stamina.startsWith('-') ? s.stamina : '+' + s.stamina) : '+0' }}
+            </td>
+            <td>{{ s.armor >= 0 ? '+' : '' }}{{ s.armor }}</td>
+            <td>{{ ftChange(s.speed) }}</td>
             <td>{{ s.property }}</td>
             <td>{{ s.cost }}s</td>
           </tr>
         </tbody>
       </v-table>
-      <p class="text-body-2 mb-2">Shields need Defense 2 (Light) or 4 (Heavy).</p>
       <div class="text-subtitle-2 mt-4">Properties</div>
       <dl>
         <template
-          v-for="p in [...ARMOR_PROPERTIES, ...SHIELD_PROPERTIES]"
+          v-for="p in ARMOR_PROPERTIES"
+          :key="p.name"
+        >
+          <dt class="font-weight-bold">{{ p.name }}</dt>
+          <dd class="mb-2">{{ p.text }}</dd>
+        </template>
+      </dl>
+      <div class="text-subtitle-2 mt-4">Masterwork</div>
+      <p
+        v-for="r in MASTERWORK_RULES"
+        :key="r"
+        class="text-body-2 mb-1"
+      >
+        {{ r }}
+      </p>
+      <v-table
+        density="compact"
+        class="mb-4"
+      >
+        <thead>
+          <tr>
+            <th>Masterwork</th>
+            <th>Special material</th>
+            <th>Effect & properties</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="m in MASTERWORKS.filter(x => match(x.name, x.material, x.effect))"
+            :key="m.id"
+          >
+            <td>{{ m.name }}</td>
+            <td>{{ m.material }}</td>
+            <td>{{ m.effect }}</td>
+            <td>+{{ m.cost.toLocaleString() }}s</td>
+          </tr>
+        </tbody>
+      </v-table>
+      <dl>
+        <template
+          v-for="p in [...MASTERWORK_PROPERTIES, ...MASTERWORK_MATERIALS]"
           :key="p.name"
         >
           <dt class="font-weight-bold">{{ p.name }}</dt>
@@ -137,6 +196,7 @@
     </template>
 
     <template v-else-if="tab === 'melee'">
+      <p class="text-body-2 mb-2">{{ UNARMED_CRIT_RULE }}</p>
       <v-table
         density="compact"
         class="mb-4"
@@ -213,6 +273,13 @@
     </template>
 
     <template v-else-if="tab === 'ranged'">
+      <p
+        v-for="r in RANGED_RULES"
+        :key="r"
+        class="text-body-2 mb-1"
+      >
+        {{ r }}
+      </p>
       <v-table
         density="compact"
         class="mb-4"
@@ -328,7 +395,17 @@
           <dd class="mb-2">{{ p.text }}</dd>
         </template>
       </dl>
-      <div class="text-subtitle-2 mt-4">Ammunition</div>
+    </template>
+
+    <template v-else-if="tab === 'ammo'">
+      <p
+        v-for="r in AMMO_RULES"
+        :key="r"
+        class="text-body-2 mb-1"
+      >
+        {{ r }}
+      </p>
+      <div class="text-subtitle-2 mt-4">Basic ammo</div>
       <v-table
         density="compact"
         class="mb-2"
@@ -370,6 +447,43 @@
           </tr>
         </tbody>
       </v-table>
+      <div class="text-subtitle-2 mt-4">Special ammo</div>
+      <v-table
+        density="compact"
+        class="mb-4"
+      >
+        <thead>
+          <tr>
+            <th>Special ammo</th>
+            <th>Type</th>
+            <th>Damage</th>
+            <th>Property</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="a in SPECIAL_AMMO.filter(x => match(x.name, x.type, x.property))"
+            :key="a.id"
+          >
+            <td>{{ a.name }}</td>
+            <td>{{ a.type }}</td>
+            <td>{{ a.damage }}</td>
+            <td>{{ a.property }}</td>
+            <td>{{ a.cost.toLocaleString() }}s</td>
+          </tr>
+        </tbody>
+      </v-table>
+      <div class="text-subtitle-2 mt-4">Ammo properties</div>
+      <dl>
+        <template
+          v-for="p in AMMO_PROPERTIES"
+          :key="p.name"
+        >
+          <dt class="font-weight-bold">{{ p.name }}</dt>
+          <dd class="mb-2">{{ p.text }}</dd>
+        </template>
+      </dl>
     </template>
 
     <template v-else-if="tab === 'gear'">
@@ -380,17 +494,22 @@
         <thead>
           <tr>
             <th>Item</th>
+            <th>Category</th>
             <th>Carry</th>
+            <th>Effect</th>
             <th>Cost</th>
           </tr>
         </thead>
         <tbody>
           <tr
-            v-for="g in ADVENTURING_GEAR.filter(x => match(x.name))"
+            v-for="g in ADVENTURING_GEAR.filter(x => match(x.name, x.category, x.description))"
             :key="g.id"
+            :title="g.description"
           >
             <td>{{ g.name }}</td>
+            <td>{{ g.category }}</td>
             <td>{{ g.carry }}</td>
+            <td>{{ g.summary }}</td>
             <td>{{ g.costText }}</td>
           </tr>
         </tbody>
@@ -410,29 +529,6 @@
     </template>
 
     <v-table
-      v-else-if="tab === 'kits'"
-      density="compact"
-    >
-      <thead>
-        <tr>
-          <th>Kit</th>
-          <th>Effect</th>
-          <th>Cost</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          v-for="k in GEAR_KITS.filter(x => match(x.name, x.summary))"
-          :key="k.id"
-        >
-          <td>{{ k.name }}</td>
-          <td>{{ k.summary }}</td>
-          <td>{{ k.cost ? k.cost + 's' : 'Var.' }}</td>
-        </tr>
-      </tbody>
-    </v-table>
-
-    <v-table
       v-else-if="tab === 'consumables'"
       density="compact"
     >
@@ -446,8 +542,9 @@
       </thead>
       <tbody>
         <tr
-          v-for="k in CONSUMABLES.filter(x => match(x.name, x.type, x.summary))"
+          v-for="k in CONSUMABLES.filter(x => match(x.name, x.type, x.description))"
           :key="k.id"
+          :title="k.description"
         >
           <td>{{ k.name }}</td>
           <td>{{ k.type }}</td>
@@ -457,35 +554,30 @@
       </tbody>
     </v-table>
 
-    <v-table
+    <v-expansion-panels
       v-else-if="tab === 'mounts'"
-      density="compact"
+      variant="accordion"
     >
-      <thead>
-        <tr>
-          <th>Mount</th>
-          <th>Size</th>
-          <th>Carry</th>
-          <th>Speed</th>
-          <th>Loyalty</th>
-          <th>Properties</th>
-          <th>Cost</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          v-for="m in MOUNTS.filter(x => match(x.name, x.properties))"
-          :key="m.id"
-        >
-          <td>{{ m.name }}</td>
-          <td>{{ m.size }}</td>
-          <td>{{ m.carry }}</td>
-          <td>{{ m.speed }}</td>
-          <td>{{ m.loyalty }}</td>
-          <td>{{ m.properties }}</td>
-          <td>{{ m.cost ? m.cost + 's' : 'Var.' }}</td>
-        </tr>
-      </tbody>
-    </v-table>
+      <v-expansion-panel
+        v-for="m in MOUNTS.filter(x => match(x.name, x.description))"
+        :key="m.id"
+      >
+        <v-expansion-panel-title>
+          <div class="d-flex flex-wrap align-center gap-2 w-100">
+            <span class="font-weight-bold">{{ m.name }}</span>
+            <v-chip size="x-small">Ride {{ m.ride }}</v-chip>
+            <v-chip size="x-small">{{ m.size }}</v-chip>
+            <v-chip size="x-small">{{ m.speed }} ft</v-chip>
+            <v-chip size="x-small">Carry {{ m.carry }}</v-chip>
+            <v-chip size="x-small">Loyalty {{ m.loyalty }}</v-chip>
+            <v-spacer />
+            <span class="text-caption">{{ m.cost ? m.cost.toLocaleString() + 's' : 'Var.' }}</span>
+          </div>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
+          <RichText :text="m.description" />
+        </v-expansion-panel-text>
+      </v-expansion-panel>
+    </v-expansion-panels>
   </div>
 </template>

@@ -1,338 +1,482 @@
 [
   {
-    "name": "AE Echo Drive",
-    "type": "Tech",
-    "summary": "Old World storage unit. Stores a small room in extra dimensional space to use at other locations.",
-    "cost": 1200,
-    "id": "ae_echo_drive"
-  },
-  {
-    "name": "AE Mind Breaker",
-    "type": "Tech",
-    "summary": "Disable a computer or Cypher",
-    "cost": 350,
-    "id": "ae_mind_breaker"
-  },
-  {
+    "id": "aged_battle_ale",
     "name": "Aged Battle Ale",
     "type": "Potion",
-    "summary": "Increase maximum Stamina by 15. Lasts 1 day.",
-    "cost": 200,
-    "id": "aged_battle_ale"
+    "summary": "Increase max Resolve by 15 and heal the same amount.",
+    "description": "A drink that’s part of every Dwarf soldier’s basic gear kits.",
+    "cost": 55
   },
   {
-    "name": "Alchemist Weapon Oil",
-    "type": "Other",
-    "summary": "Add a damage type to a weapon or ammo. Lasts 1 hour.",
-    "cost": 100,
-    "id": "alchemist_weapon_oil"
+    "id": "alchemist_brew",
+    "name": "Alchemist Brew",
+    "type": "Potion",
+    "summary": "Heal 10 Resolve, restore 10 MP, and increase 1 Stamina dice by one size (max D12).",
+    "description": "Carefully balanced mixture created to revitalize war wizards.\none of your spent or unspent Stamina dice by one step (D4 > D6 > D8 > D10 > D12).",
+    "cost": 225
   },
   {
-    "name": "Ball Bearings",
-    "type": "Other",
-    "summary": "Fill an area with rolling balls. Knocks people prone.",
-    "cost": 50,
-    "id": "ball_bearings"
+    "id": "antiquarian_solution",
+    "name": "Antiquarian Solution",
+    "type": "Potion",
+    "summary": "Roll an extra time on your next Treasure Roll and take the result of your choice.",
+    "description": "Liquid insight in soft parchment color. Makes valuables stick in the mind and shine more brightly.\nand take the result of your choice. Stacks.\nIf the reward has you roll on another table, roll an additional dice for that table as well and take the result of your choice. Stacks.",
+    "cost": 125
   },
   {
+    "id": "basic_antitoxin",
     "name": "Basic Antitoxin",
     "type": "Potion",
-    "summary": "Counts as 3 successes when trying to treat a poison",
-    "cost": 300,
-    "id": "basic_antitoxin"
+    "summary": "Counts as 3 Medicine successes when trying to treat a poison or toxin. Counts as only 1 if it does not cure the toxin.",
+    "description": "A vial of dark green water with very small leaves and minerals floating within.\nCounts as a 3 success Medicine skill check when consumed for rolls related to treating poisons, toxins, or other ailments.\nIf this does not cure the poison or toxin, then it counts as 1 success instead.",
+    "cost": 90
   },
   {
-    "name": "Berserker Rage",
+    "id": "berserkers_rage",
+    "name": "Berserker's Rage",
     "type": "Potion",
-    "summary": "+2D6 damage. Take 2D4 damage each turn.",
-    "cost": 500,
-    "id": "berserker_rage"
+    "summary": "When Stamina dice are used on a damage roll they are not spent.",
+    "description": "A shaking red potion that’s warm to the touch. Liquids inside bubble violently.\nWhen you use Stamina dice on a damage roll they are not spent.",
+    "cost": 175
   },
   {
-    "name": "Blasting Charge",
-    "type": "Tech",
-    "summary": "Clear rubble and cause very large explosions",
-    "cost": 750,
-    "id": "blasting_charge"
-  },
-  {
-    "name": "Breather",
-    "type": "Tech",
-    "summary": "Breathe underwater and block out toxic smoke",
-    "cost": 400,
-    "id": "breather"
-  },
-  {
-    "name": "Caltrops",
-    "type": "Other",
-    "summary": "Fill an area with spikes. Slows and damages people.",
-    "cost": 100,
-    "id": "caltrops"
-  },
-  {
-    "name": "Code Breaker",
-    "type": "Tech",
-    "summary": "Counts as 3 successes to unlock a piece of technology",
-    "cost": 350,
-    "id": "code_breaker"
-  },
-  {
+    "id": "deep_forest_drink",
     "name": "Deep Forest Drink",
     "type": "Potion",
-    "summary": "Restore 8D6 Stamina",
-    "cost": 800,
-    "id": "deep_forest_drink"
+    "summary": "Heal 8D6 Resolve",
+    "description": "A mixture of dew and sap from the trees and plants in the deep forest. It’s a crystal clear light green liquid.",
+    "cost": 315
   },
   {
-    "name": "Deep Forest Spores",
-    "type": "Other",
-    "summary": "Instantly grow a 10ft wide, 30ft tall tree. Lasts 1 hour.",
-    "cost": 350,
-    "id": "deep_forest_spores"
-  },
-  {
-    "name": "Dwarf Stone Wine",
+    "id": "dwarven_stonewine",
+    "name": "Dwarven Stonewine",
     "type": "Potion",
-    "summary": "Increase maximum Stamina by 30. Lasts 1 day.",
-    "cost": 800,
-    "id": "dwarf_stone_wine"
+    "summary": "Increase max Resolve by 30, and heal the same amount.",
+    "description": "A thick black drink that smells of the mountains and tastes like cherry.",
+    "cost": 315
   },
   {
-    "name": "Dye Pack",
-    "type": "Tech",
-    "summary": "Change the color of hair, clothing, or small items.",
-    "cost": 300,
-    "id": "dye_pack"
-  },
-  {
+    "id": "fey_syrup",
     "name": "Fey Syrup",
     "type": "Potion",
-    "summary": "+20 maximum MP and restore 20 MP",
-    "cost": 800,
-    "id": "fey_syrup"
+    "summary": "Increase max MP by 20 and restore 20 MP.",
+    "description": "A thick sap held inside a thin layer of magical stardust that smells like fairy dreams.\nalready been increased by this.",
+    "cost": 315
   },
   {
+    "id": "gladiator_dose",
+    "name": "Gladiator Dose",
+    "type": "Potion",
+    "summary": "Add 1D12 to your Stamina pool.",
+    "description": "Solar gold drink that fills the mind with the cheers of the crowd.\nAdd 1D12 to your Stamina pool this combat, or at the start of your next combat today.",
+    "cost": 315
+  },
+  {
+    "id": "leyline_tonic",
     "name": "Leyline Tonic",
     "type": "Potion",
-    "summary": "Restore 4D8 MP",
-    "cost": 200,
-    "id": "leyline_tonic"
+    "summary": "Restore 4D8 MP.",
+    "description": "A sliver of leyline mist dances an unknowable elegant ballet in this bottle.",
+    "cost": 55
   },
   {
+    "id": "liquid_time",
     "name": "Liquid Time",
     "type": "Potion",
-    "summary": "Double Speed and Initiative until the end of the scene",
-    "cost": 250,
-    "id": "liquid_time"
+    "summary": "Double your Speed and Initiative successes.",
+    "description": "A thick substance that looks like a clock has been liquified and diluted into a bottle.\nIncreasing your initiative in this way moves you up in turn order, and takes effect at the start of the next round.",
+    "cost": 75
   },
   {
+    "id": "luck_elixir",
     "name": "Luck Elixir",
     "type": "Potion",
     "summary": "Your next skill check gains +1 success. Stacks.",
-    "cost": 300,
-    "id": "luck_elixir"
+    "description": "Saccharine smelling silver starlight that taste like strawberry smoothie.\nYour next skill gains +1 success. Stacks.",
+    "cost": 175
   },
   {
-    "name": "Memory Gem",
-    "type": "Other",
-    "summary": "Stores a single use of any skill or fighting style ability",
-    "cost": 300,
-    "id": "memory_gem"
-  },
-  {
-    "name": "Merchant Nanites",
-    "type": "Tech",
-    "summary": "Converts piles of coins and metal into bars and ingots",
-    "cost": 200,
-    "id": "merchant_nanites"
-  },
-  {
-    "name": "Nature’s Bounty",
+    "id": "natures_bounty",
+    "name": "Nature's Bounty",
     "type": "Potion",
-    "summary": "Restore 4D6 Stamina",
-    "cost": 200,
-    "id": "natures_bounty"
+    "summary": "Heal 4D6 Resolve.",
+    "description": "A thick and brown mixture of crushed herbs, bugs, and tree bark. Despite the appearance, it tastes like candy covered cake.",
+    "cost": 55
   },
   {
-    "name": "Old World Torch",
-    "type": "Tech",
-    "summary": "Powerful beam of fire for cutting through metal",
-    "cost": 400,
-    "id": "old_world_torch"
-  },
-  {
-    "name": "Potion of Intensity",
-    "type": "Potion",
-    "summary": "+1 success to all action skill checks. Lasts 1 hour.",
-    "cost": 300,
-    "id": "potion_of_intensity"
-  },
-  {
-    "name": "Potion of Levitation",
-    "type": "Potion",
-    "summary": "+2 Acrobatics successes and ignore terrain. Lasts 1 hour.",
-    "cost": 250,
-    "id": "potion_of_levitation"
-  },
-  {
-    "name": "Potion of Pain Tolerance",
-    "type": "Potion",
-    "summary": "Until the end of the scene 0 Stamina does not skip your turn. At the start of your turn +1 Fatigue.",
-    "cost": 500,
-    "id": "potion_of_pain_tolerance"
-  },
-  {
-    "name": "Potion of Regret",
-    "type": "Potion",
-    "summary": "Forget the last day completely",
-    "cost": 200,
-    "id": "potion_of_regret"
-  },
-  {
+    "id": "potion_of_resistance",
     "name": "Potion of Resistance",
     "type": "Potion",
-    "summary": "Gain Resistance for 1 damage type. Lasts 1 hour.",
-    "cost": 175,
-    "id": "potion_of_resistance"
+    "summary": "Gain Resistance for 1 damage type.",
+    "description": "A red potion that has sparks coming off its surface and tastes like milk.\nchosen when the potion is created.\n- Chaos Resistance cost +95s (total 150s).\n- Stress Resistance cost +195s (total 250s).",
+    "cost": 55
   },
   {
-    "name": "Runestone [RUNE: Mind]",
-    "type": "Other",
-    "summary": "Minor telepathic link with up to 4 others. Lasts 1 hour.",
-    "cost": 250,
-    "id": "runestone_rune_mind"
+    "id": "rabbit_step_stew",
+    "name": "Rabbit Step Stew",
+    "type": "Potion",
+    "summary": "+2 to Acrobatics checks and ignore Difficult and Deadly terrain.",
+    "description": "A light blue liquid that almost floats within the vial instead of swirling around.\n+2 to Acrobatics checks., and you ignore Difficult and Deadly terrain effects.",
+    "cost": 75
   },
   {
-    "name": "Runestone [RUNE: Rope]",
-    "type": "Other",
-    "summary": "Once tossed sticks to a surface and creates unbreakable magic rope that dissipates after 10 minutes.",
-    "cost": 250,
-    "id": "runestone_rune_rope"
+    "id": "royal_nectar",
+    "name": "Royal Nectar",
+    "type": "Potion",
+    "summary": "+1 success to all action skill checks.",
+    "description": "An orange liquid that tastes like fire with a strong smell of a hearty meal.\n+1 success to all action skill checks.",
+    "cost": 90
   },
   {
-    "name": "Runestone [RUNE: Sight]",
-    "type": "Other",
-    "summary": "When tossed you see and hear everything around it",
-    "cost": 250,
-    "id": "runestone_rune_sight"
+    "id": "sandman_tonic",
+    "name": "Sandman Tonic",
+    "type": "Potion",
+    "summary": "Put someone to sleep, and upgrade the quality of rest by 1 step.",
+    "description": "Sand from Fey shores mixed with magic. Taste like a half forgotten dream.\nPuts someone to Sleep after 12 seconds if they are trying to sleep.\nGrants 1 stack of Slow until the end of the scene, or for one hour (whichever comes first), if they are not trying to sleep.\nIncrease the quality of the rest by one step.",
+    "cost": 225
   },
   {
-    "name": "Scar Stone",
-    "type": "Other",
-    "summary": "Can absorb and transfer scars and bruises. 10 uses.",
-    "cost": 100,
-    "id": "scar_stone"
+    "id": "soldier_nanites",
+    "name": "Soldier Nanites",
+    "type": "Potion",
+    "summary": "Being at 0 Resole does not skip your turn in combat. +1 Fatigue.",
+    "description": "Metal liquid that looks like its made of tiny bugs. A bitter taste that can be felt flowing through the whole body.\nYour turn is not skipped in combat while at\nAfter combat ends you gain an additional",
+    "cost": 175
   },
   {
-    "name": "Scroll of Absolute Sight",
-    "type": "Scroll",
-    "summary": "See through the eyes of another you track. Lasts 1 week.",
-    "cost": 5000,
-    "id": "scroll_of_absolute_sight"
+    "id": "somber_spirits",
+    "name": "Somber Spirits",
+    "type": "Potion",
+    "summary": "Forget the last day completely.",
+    "description": "A fizzy purple liquid that taste like nothing. It leaves an aftertaste of burnt hair and causes severe stomach pains for a few seconds.\nAfter 12 seconds you forget the last day. Everything after you woke up on that day, to the moment you fell asleep, is erased from your memory.\nThe events of that day, anything you heard or did, becomes a vague fog in your mind.",
+    "cost": 55
   },
   {
-    "name": "Scroll of Fey Winds",
-    "type": "Scroll",
-    "summary": "Attune to Fey magic restoring MP more quickly",
-    "cost": 2500,
-    "id": "scroll_of_fey_winds"
-  },
-  {
-    "name": "Scroll of Invisibility",
-    "type": "Scroll",
-    "summary": "Turn yourself or a group invisible. Lasts 1 hour.",
-    "cost": 5000,
-    "id": "scroll_of_invisibility"
-  },
-  {
-    "name": "Scroll of Time Bubble",
-    "type": "Scroll",
-    "summary": "Create an area of slowed or sped up time. Lasts 1 scene.",
-    "cost": 40000,
-    "id": "scroll_of_time_bubble"
-  },
-  {
-    "name": "Scroll of True Fireball",
-    "type": "Scroll",
-    "summary": "Everyone in a large area takes 12D8 Chaos Fire damage",
-    "cost": 5000,
-    "id": "scroll_of_true_fireball"
-  },
-  {
-    "name": "Scroll of Storms",
-    "type": "Scroll",
-    "summary": "Create a powerful storm in a specific area. Lasts 1 hour.",
-    "cost": 12000,
-    "id": "scroll_of_storms"
-  },
-  {
-    "name": "Scroll of Waterlord’s Gift",
-    "type": "Scroll",
-    "summary": "Up to 5 people can walk on and breathe water for 1 day",
-    "cost": 5000,
-    "id": "scroll_of_waterlords_gift"
-  },
-  {
-    "name": "Scroll of World Gateway",
-    "type": "Scroll",
-    "summary": "Create a portal between 2 worlds. Portal lasts 1 week.",
-    "cost": 80000,
-    "id": "scroll_of_world_gateway"
-  },
-  {
-    "name": "Smoke Bomb",
-    "type": "Other",
-    "summary": "Allows you to make Stealth checks during combat",
-    "cost": 100,
-    "id": "smoke_bomb"
-  },
-  {
-    "name": "Speed Loader",
-    "type": "Other",
-    "summary": "Reload a weapon or item as a free action.",
-    "cost": 400,
-    "id": "speed_loader"
-  },
-  {
-    "name": "Stim Shot",
-    "type": "Other",
-    "summary": "+1 Vigor until the end of the scene, and +1 Fatigue.",
-    "cost": 800,
-    "id": "stim_shot"
-  },
-  {
-    "name": "Trap Trigger Fey Stone",
-    "type": "Other",
-    "summary": "Disable most traps by triggering them at a distance",
-    "cost": 250,
-    "id": "trap_trigger_fey_stone"
-  },
-  {
-    "name": "Universal Charger",
-    "type": "Tech",
-    "summary": "Charges 1 piece of tech turning it on for up to 1 hour.",
-    "cost": 500,
-    "id": "universal_charger"
-  },
-  {
+    "id": "unstable_potion",
     "name": "Unstable Potion",
     "type": "Potion",
-    "summary": "When consumed or thrown has a random effect",
-    "cost": 300,
-    "id": "unstable_potion"
+    "summary": "When consumed has a random effect.",
+    "description": "A violently shaking rainbow potion that feels like fireworks in your chest.\nWhen you drink this potion roll on the table below and gain the listed effect.\n- Effect last until the end of the scene unless it says “Once” Become Small size. If already Small become Large size instead. Roll 2D12 and deal that much Chaos damage to everyone within 10 feet (2 spaces). Once. A geyser erupts in the nearest unoccupied 3 5 foot area (1 space), and spouts beer, wine, or water 30 feet into the air for 10 minutes. Set your current Resolve to half your max Resolve. Once. 5 Heal 1D4 Resolve at the start of your turn. 6 Gain +1 Reach on all melee attacks. Gain a magic arm. Allows you have +1 On hand at a time, or have an empty hand. You can perform Swift Attacks using ranged weapons. Standard triggers apply. Refresh and regain the use of all your once per rest abilities. Once. Your hand becomes a double barrel shotgun with Versatile, and infinite +0 ammo. All sand on your person turns into charcoal, and 2 silver coins turn into gold. Once. Become Large size. If already Large become Small size instead.",
+    "cost": 90
   },
   {
+    "id": "scroll_of_absolute_sight",
+    "name": "Scroll of Absolute Sight",
+    "type": "Scroll",
+    "summary": "See the world through the eyes of another and feel what they feel.",
+    "description": "Written on a golden enchanted scroll. A tracking spell designed for kings to keep a watchful eye on nobles.\nTo cast this spell you need some hair, spit, or something precious to the person you wish to track. Object if not living is destroyed on cast.\nOnce cast, you can see through the eyes of the person for one week. When you close your eyes you see, hear, feel, and experience everything they do.\nYou also hear their surface level thoughts and opinions as a voice in their head.",
+    "cost": 1350
+  },
+  {
+    "id": "scroll_of_feathers",
+    "name": "Scroll of Feathers",
+    "type": "Scroll",
+    "summary": "Control gravity itself allowing you to fall and glide gracefully down.",
+    "description": "Written on a scroll that floats gently while not held down. Designed for miners to travel into the deep pits.\nTo cast this spell you need a handful of feathers from an animal that can fly. Feathers are destroyed on cast.\nOnce cast, you and up to 5 other people fall like a feather. It takes you three times as long to fall any distance, and you take no fall damage regardless of distance.\nIf you have something to direct yourself or catch the wind, you can glide at a rate of 15 feet horizontally for every 5 feet down you go. You cannot gain height from this glide. the eyes of another and feel what they feel. 1,350s you to fall and glide gracefully down. 1,350s this world and gain more access to magic. 1,000s to an incredible size. 2,400s completely invisible. 4,000s takes 12D8 Chaos Fire Stone damage. 4,000s create a doorway where none existed. 2,400s over the region, or inside a room. 1,700s or sped up time. 6,000s the ability to walk on and breathe water. 1,700s",
+    "cost": 1350
+  },
+  {
+    "id": "scroll_of_fey_winds",
+    "name": "Scroll of Fey Winds",
+    "type": "Scroll",
+    "summary": "Let the Fey winds into this world and gain more access to magic.",
+    "description": "Written on bark from a Fey tree. A spell designed for Fey who find themselves stuck and nostalgic for home.\nTo cast this spell you need water from the Fey, a Fey Syrup potion, or a drop of blood from any Fey creature (such as a Gnome or Vendris). Object is destroyed on cast.\nOnce cast, winds directly from the Fey flow and follow in the area surrounding you.\nThe winds bring the scent of Fey flower fields with them, and access to pure Fey magic.\nFor the rest of the day you and all allies gain the following:\n- +20 max MP\n- When you or an ally restores MP they\n- You and all allies can spend +5 MP on any attacks and ability to add +1D8 Arcane damage to that attack or ability.\nIn addition, for 1 hour after casting this spell, or until the end of the scene (whichever comes first), everyone and everything in a 200 foot",
+    "cost": 1000
+  },
+  {
+    "id": "scroll_of_giants_mice",
+    "name": "Scroll of Giants & Mice",
+    "type": "Scroll",
+    "summary": "Grow or shrink an individual to an incredible size.",
+    "description": "Written on flexible stone scroll with rune empowered ink. Designed to allow great heroes to fight against greater threats.\nTo cast this spell you need the hair of a giant or of a mouse. The hair is destroyed on cast.\nOnce cast, one willing person within line of sight becomes the size of a giant, or the size of a mouse (your choice). What they're wearing and carrying changes size with them, but reverts to normal size if it leaves their person.\nYou can swap their size between a giant or a mouse with 10 seconds of unbroken eye contact, and snapping your fingers twice (2 Actions in combat).\nWhile the size of a giant they become size Giant (3x3), and about 24 feet tall.\n- Giant creatures may gain Stun to take up a 2x2 space instead of their normal they stop this effect no longer take up a 2x2 space.\nWhile the size of a giant also:\n- Double the base damage, reach, and range of their weapons,\n- Double successes rolled for Acrobatics, Brawn, and combat skill checks.\n- Halve (round down) the successes rolled for Finesse and Stealth checks.\nWhile the size of a mouse they become size Tiny, and about 3 inches tall.\n- Tiny creatures do not occupy spaces in\nWhile the size of a mouse also:\n- Halve (round down) the reach and range of their weapons (less than 5 feet is own space).\n- Triple successes rolled for Acrobatics, Finesse, Perception, and Stealth.\n- Halve (round down) the successes rolled for Brawn, and combat skill checks.",
+    "cost": 2400
+  },
+  {
+    "id": "scroll_of_invisibility",
+    "name": "Scroll of Invisibility",
+    "type": "Scroll",
+    "summary": "Turn yourself or a group completely invisible.",
+    "description": "Written on a transparent scroll with glowing ink. A spell designed for researchers and frontier explorers to stay safe.\nTo cast this spell you need a lit match, torch, or other source of light. The light the object creates is permanently consumed on cast.\nOnce cast, you and up to 5 other people, along with everything they're carrying,",
+    "cost": 4000
+  },
+  {
+    "id": "scroll_of_meteor_swarm",
+    "name": "Scroll of Meteor Swarm",
+    "type": "Scroll",
+    "summary": "Everyone in a large area takes 12D8 Chaos Fire Stone damage.",
+    "description": "Written on a singed black scroll that feels like velvet. Designed to bring ruin and destruction.\nTo cast this spell you need a handful of ash or charcoal. Object is destroyed on cast.\nOnce cast, choose a target person or location. An Abyss tear 120 feet in diameter, and 120 feet above, is created centered on the target.\nEverything under the tear then takes 12D8 Chaos Fire Stone damage.\nAdditionally:\n- Anything wood, or weaker than a stone, is decimated, leaving holes in all roofs, walls, and floors at least 10 feet wide.\n- Anything stone, or weaker than metal, is heavily damaged with cracks on all surfaces, and holes in any roofs or walls about 5 feet wide.\n- Anything metal is damaged, but left standing in good condition. Dents and bends form on all roofs, and anyone inside the structures can tell what's going on outside, but are otherwise stable.\n- Any structures made of old world metals or materials are completely unaffected.\nIf cast indoors, some projectiles will pass through all surfaces to strike and damage everyone and everything in the room the spell was cast in.",
+    "cost": 4000
+  },
+  {
+    "id": "scroll_of_passage",
+    "name": "Scroll of Passage",
+    "type": "Scroll",
+    "summary": "Turn walls to sand and create a doorway where none existed.",
+    "description": "Written on a scroll made of ever shifting sand, and ink stronger than steel. Designed by masons to satisfy the whims of nobles.\nTo cast this spell you need a handful of gravel, a fist sized rock, or a pouch of sand. Object is destroyed on cast.\nOnce cast, create a 10 foot doorway and passage in the walls of any structure within line of sight of you. Whatever materials were in the wall turn to sand.\nPassage can have doors on either end, or none at all. Walls of the passage can be smooth and covered, or uncovered and reveal what was inside the walls.\nThe passage can be up to 40 feet long, and pass through multiple walls creating multiple holes as it reaches its full length, or end the moment it reaches a room.",
+    "cost": 2400
+  },
+  {
+    "id": "scroll_of_storm",
+    "name": "Scroll of Storm",
+    "type": "Scroll",
+    "summary": "Create an intense storm over the region, or inside a room.",
+    "description": "Written on a scroll made of solid clouds with lightning ink. Designed to bring relief to those suffering from drought.\nTo cast this spell you need rainwater, moss, or green leaves. Object is destroyed on cast.\nOnce cast, the weather above instantly changes to a powerful thunderstorm. The storm covers a 24 mile radius area around you, and counts as intense weather. It last for one day and then clears up as instantly.\nWhile in the storm's area, it's constantly raining and storm bolts strike everywhere.\nAnyone not in cover, or protected from weather, takes 1D12 Electric every 5 minutes. If they're carrying anything metal damage instead happens every minute.\nWhile in combat anyone the storm's area rolls 1D12 at the start of their turn. On a 10 or higher they take 1D12 Electric.\nIf cast indoors, this also create a smaller local storm in every room of the building this was cast in. Local storm ends after 1 hour.\nEvery person or object in a local storm that could be dealt damage rolls a 1D6 each minute (every round in combat), on 2 or lower they are struck taking 1D12 Electric to anyone in or adjacent to their space.",
+    "cost": 1700
+  },
+  {
+    "id": "scroll_of_time_bubble",
+    "name": "Scroll of Time Bubble",
+    "type": "Scroll",
+    "summary": "Create an area of slowed or sped up time.",
+    "description": "Written on a scroll filled with moving ticking clocks made of ink. Designed to give scholars time to read and plan.\nTo cast this spell you need a Diamond. The gem is not destroyed on cast.\nOnce cast, you and up to 5 others you choose are ripped out of time. While ripped out of time you do not age. Then choose to either slow time or speed up time.\nIf you choose to slow time create a 120 ft diameter bubble of slowed time. Anyone ripped from time is immune to the effects of the bubble.\nTime, and everything inside the bubble, moves at one fourth its normal speed.\nIn combat everyone in the bubble gains the following until they leave the bubble:\n- Initiative is cut in half (round down min 0).\n- Treated as having Speed 5 feet (1 space).\n- Gains 1 Stun\n- Can't Dodge or Brace Armor Ranged attacks made in the bubble always miss, and their projectiles sit midair 10 feet forward from where the attack was made. Running into those projectiles deals damage as if the attack had hit.\nIf you choose to speed time create a 120 ft bubble of fast time. Anyone ripped from time, and any objects or terrain in the bubble of your choice, are the only ones that benefit from the effects of the bubble.\nTime, and everything inside the bubble, moves at four times its normal speed.\nIn combat those that benefit gain the following until they leave the bubble:\n- Initiative and Speed are doubled\n- Gain 2 Haste.\n- Dodge costs half as many Stamina dice.\n- Adds +2 successes to all attacks they make.",
+    "cost": 6000
+  },
+  {
+    "id": "scroll_of_waterlords_gift",
+    "name": "Scroll of Waterlord's Gift",
+    "type": "Scroll",
+    "summary": "Give a group of people the ability to walk on and breathe water.",
+    "description": "Written on a scroll made of foldable dry water. Designed to allow diplomats to plead their case to underwater kings.\nTo cast this spell you need a living fish. The fish is destroyed on cast.\nOnce cast, you and up to 5 others are given the Waterlord's Gift for 1 week. The gift grants you the following benefits:\n- Able to walk on water\n- Able to breathe water\n- Gain a Swim Speed equal to twice your normal Speed\n- Gain Resist Cold\n- Gain 1 Haste as long as you are underwater and breathing water.\n- Anything you are carrying or using that would be damaged by water becomes immune to water and stays completely dry and untouched.",
+    "cost": 1700
+  },
+  {
+    "id": "blasting_charge",
+    "name": "Blasting Charge",
+    "type": "Tech",
+    "summary": "Clear rubble, destroy terrain, and cause large explosions.",
+    "description": "A handheld rod made of old world materials. It has a red trigger button at one end, and a blinking light on the other.\n10 seconds after this button is pressed (start of your next turn in combat), this explodes. The explosion:\n- Deals 4D8 Fire Sonic damage to everyone in the scene not in Cover, and knocks\n- Destroys, heavily damages, or knocks over a 30 feet diameter area of trees or wooden structures and objects.\n- Destroys, heavily damages, or knocks over a 15 feet diameter area of stone, debris, rocks, or ruins.\n- Blast through 5 feet of doors, walls, or structure made of metal.\n- Scratch, burn, and dent surfaces made of old world metals. and cause large explosions. 300s block out toxic smoke. 130s successes when trying to unlock a piece of 115s it does not solve the problem. clothing, small objects, furniture, or walls. 90s a small room in whisper space to 315s of stuff quietly, safely, and secretly. and/or video messages to another 115s to respond for a few moments. and treasures into metal bars and ingots. 90s combat, or a Cypher. 130s cutting through metal. 130s simple jobs, and performances. 90s or power something on. 130s and ignore its Attune cost temporarily. 175s",
+    "cost": 300
+  },
+  {
+    "id": "breather",
+    "name": "Breather",
+    "type": "Tech",
+    "summary": "Breathe underwater and block out toxic smoke.",
+    "description": "A pocket sized piece of tech made to fit over both mouth and nose.\nWhile active the person wearing this is able to breathe underwater.\nThis device also blocks out any toxins in the air, allowing someone to breathe unharmed in otherwise inhospitable or deadly miasma.",
+    "cost": 130
+  },
+  {
+    "id": "codebreaker",
+    "name": "Codebreaker",
+    "type": "Tech",
+    "summary": "Counts as 3 Technology successes when trying to unlock a piece of tech. Counts as only 1 if it does not solve the problem.",
+    "description": "A small device about the size of a pocket watch with a readout display.\nCounts as a 3 success Technology skill check when used for rolls related to unlocking, activating, figuring out a piece of tech, or for cracking a password or tech based lock.\nIf this does not solve the issue, then it counts as 1 success instead.",
+    "cost": 115
+  },
+  {
+    "id": "dye_pack",
+    "name": "Dye Pack",
+    "type": "Tech",
+    "summary": "Change the color of hair, clothing, small objects, furniture, or walls.",
+    "description": "A small box with laser spray, knob, and trigger. The box changes color as the knob is rolled.\nThis can permanently change the color of hair, clothes, fabrics, materials, or anything 2 item space in size or smaller.\nThe knob can be rolled to set it to any color on the visible spectrum.\nWhen the trigger is held down lasers fire off from the box perfectly changing the color of whatever it was aimed at.",
+    "cost": 90
+  },
+  {
+    "id": "echo_drive",
+    "name": "Echo Drive",
+    "type": "Tech",
+    "summary": "Old world storage unit. Stores a small room in whisper space to easily move a room full of stuff quietly, safely, and secretly.",
+    "description": "A thick cube with glistening crystal walls containing a liquid hard light hologram.\nThis object has 2 charges.\nThis object contains a copy of a small 30 foot cube room suspended in whisper space. Each echo drive is tied to a different unique room, but with the same general capacity.\nThis can be attached to any wall or surface that is big enough to contain a door. Once attached it creates a hard light door that opens into extradimentional whisper space.\n- Creating the door uses up 1 charge.\n- The door and room it leads to last up to 1 hour before disappearing.\n- The door can be locked from the inside, and has a 6 success Finesse lock.\n- Once the cube is removed from the wall, or after an hour, the door disappears.\nThe room can contain 20 item space of objects. Anything alive inside the room is ejected when the door disappears.\n- If the cube is destroyed everything inside the room is ejected.",
+    "cost": 315
+  },
+  {
+    "id": "instant_message",
+    "name": "Instant Message",
+    "type": "Tech",
+    "summary": "Instantly send text, sound, and/or video messages to another person, and allow them to respond for a few moments.",
+    "description": "A handheld rectangular data pad with built in speaker, keyboard, microphone and camera. Screen waits for you to input.\nThis asks you to input a name, and to record any text, voice, or video message.\nMessage can be up to 60 words, 10 seconds of audio, or 5 seconds of video. Then it lights up a send option.\nOnce pressed the device turns into a handful of sand, and the message will be sent to the desired person instantly appearing in a mid air floating display. They have 5 minutes to reply to your message with the same limits.",
+    "cost": 115
+  },
+  {
+    "id": "merchant_nanites",
+    "name": "Merchant Nanites",
+    "type": "Tech",
+    "summary": "Converts coins, valuables, and treasures into metal bars and ingots.",
+    "description": "A small vial of silver goo the size of a human finger made of countless impossibly tiny robots.\nThese nanites will convert a pile of copper, silver, gold, or precious metals into an equal value amount of coins, bars, and ingots. They will do the same for any valuables, gems, or treasures intended to be sold.\nThe nanites are specialized and programmed only to collapse and reshape things of value, and will leave everything else unharmed.\nOne vial can convert up to 100,000 silver worth of valuables. When finished the nanites will turn themselves to sand.",
+    "cost": 90
+  },
+  {
+    "id": "mind_breaker",
+    "name": "Mind Breaker",
+    "type": "Tech",
+    "summary": "Disable a piece of tech, a combat, or a Cypher.",
+    "description": "A small tech drive that shorts out high brain functions in computers, old world AI, Remnant and Cyphers.\nThis item has the same effect as the Disable ability provided by the Technology skill.\nDisable all technology within 15ft to you for 30 seconds (3 rounds in combat).\nWhile disabled the tech can't be used, take any actions, or use any abilities.\nA Cypher or Remnant hit by this ability gains\nthat cost MP or come from magic items, for the duration.",
+    "cost": 130
+  },
+  {
+    "id": "old_world_torch",
+    "name": "Old World Torch",
+    "type": "Tech",
+    "summary": "Powerful beam of fire for cutting through metal.",
+    "description": "A metal canister of stable flux gel with a nozzle at the end of a thin tube.\nThis is a blowtorch. A common tool in the old world, it still has a variety of uses such as:\n- It can cut through wood, stone, or metal. Has enough fire to create a 10 x 10 foot cut into a wall or door up to 5 feet thick.\n- It can be cut open and stirred slightly. This ignites the fuel turning it into a large campfire. Campfire lasts up to 12 hours.\n- It can be used on someone you have in a grapple. Target takes 4D8 Fire.",
+    "cost": 130
+  },
+  {
+    "id": "service_nanites",
+    "name": "Service Nanites",
+    "type": "Tech",
+    "summary": "Handles mundane tasks, simple jobs, and performances.",
+    "description": "A glass orb filled with a grey cloud the size of a human fist. The cloud is made of an army of impossibly tiny robots.\nWhen the orb is crushed the cloud inside is released. The cloud can be given simple commands, and will follow them to the best of their ability.\nThe nanite cloud can perform camp chores, mundane tasks, simple jobs, or anything that would fall under the Perform skill. They are assumed to roll 1 success on all checks.",
+    "cost": 90
+  },
+  {
+    "id": "universal_charger",
+    "name": "Universal Charger",
+    "type": "Tech",
+    "summary": "Charge one piece of tech, or power something on.",
+    "description": "A black flexible glass box. It hums and beats a machine heart rhythm.\nThis recharges Tech consumables, old world relics, or anything else that relies on battery power or energy.\nThis can be inserted or placed on any piece of technology. Once applied this depletes, turning a dull gray and no longer humming.\nWhatever it was placed on will be usable and function for one hour after use.\nIf something is broken it remains broken, but screens may light up, or user interfaces start to respond. TVs go from black to static signal, speakers will loop last played sound, and automated machines will walk through their process a few times before shutting down.\nIf placed on a gun, or other old world weapon that uses ammo, this will generate ammo made of energy for the weapon to use. The ammo does +0 Electric damage and lasts until the end of the scene.\nIf placed on a Tech consumable that did not turn to sand, it will restore it to full charges, or allow you to use the consumable again one more time.",
+    "cost": 130
+  },
+  {
+    "id": "whisper_recording",
+    "name": "Whisper Recording",
+    "type": "Tech",
+    "summary": "Understand a Magic Item and ignore its Attune cost temporarily.",
+    "description": "A small device inscribed with ancient warding runes, sealing spells, barrier talismans, and elemental snare rites. Has a single button on the side to trigger it.\nThis is said to contain a recording of the whispers. It does play something, but every time it's activated nobody can remember or describe what they heard.\nOnce the button is pressed time seems to jump forward suddenly 1 second, and the device turns itself into sand.\nWhoever pressed the button is able to ignore the Attune cost of a magic item and use it for the next hour, or until the end of the scene (whichever comes first).",
+    "cost": 175
+  },
+  {
+    "id": "alchemist_weapon_oil",
+    "name": "Alchemist Weapon Oil",
+    "type": "Utility",
+    "summary": "Add a damage type to a weapon or set of ammo until the end of the day.",
+    "description": "A coating oil with the viscosity of glue, and a single deep color.\nThis can coat one weapon, or all reloads/ scenes of an ammo. Coated items gain one damage type until the end of the day.\nType is chosen when the oil is created. Type cannot be Chaos or Stress.\nballs covered in oils.\nWhen used turn up to 20 feet (4 total spaces) within 15 feet of you into Difficult terrain.\nWhen anyone ends their turn in those spaces, they are knocked Prone.",
+    "cost": 90
+  },
+  {
+    "id": "ball_bearings",
+    "name": "Ball Bearings",
+    "type": "Utility",
+    "summary": "Fill an area with rolling balls. Knocks people Prone.",
+    "description": "",
+    "cost": 55
+  },
+  {
+    "id": "caltrops",
+    "name": "Caltrops",
+    "type": "Utility",
+    "summary": "Fill an area with spikes. Slows and damages people.",
+    "description": "A bag filled with small 4 pronged iron spikes built such that spikes always point up.\nWhen used turn up to 20 feet (4 total spaces) within 15 feet of you into Deadly terrain that deals 3D4 Piercing.",
+    "cost": 55
+  },
+  {
+    "id": "cleaning_pellet",
+    "name": "Cleaning Pellet",
+    "type": "Utility",
+    "summary": "When mixed with water this washes, cleans, and dries a large container worth of clothes or objects.",
+    "description": "A soft squishy ball that smells of flower fields. Explodes out in seconds in water.\nWhen dropped into a container with water, this explodes out into a floating magical ball of light that washes, cleans, fully dries, and warms everything inside itself. This magic consumes the water around what it cleans.\nPellet can only eat enough water as would fit into a large basket. It can wash up to a family of five's clothes for a week, and gives what it cleans a flowery scent.",
+    "cost": 40
+  },
+  {
+    "id": "deep_forest_spores",
+    "name": "Deep Forest Spores",
+    "type": "Utility",
+    "summary": "Instantly grow a 10 feet wide (2x2), 30 feet tall tree.",
+    "description": "Sharp gooey spores four times the size of marbles. Gathered from trees from the deep forest. Without the intense competition with other plants found in the deep forest, these spores are able to grow to their full potential.\nInstantly grow a 10 feet wide (2x2), 30 feet tall tree. Tree last for 1 hour, or until the end of the scene (whichever comes first).\nThe tree provides Cover to all adjacent, can be climbed as easily as a ladder, and blocks line of sight from above in 20 feet diameter area around itself.",
+    "cost": 115
+  },
+  {
+    "id": "handheld_starlight",
+    "name": "Handheld Starlight",
+    "type": "Utility",
+    "summary": "Floating orb that casts sunlight and follows close by.",
+    "description": "A dull ball the color of brass. Once triggered it floats and follows close by.\nOnce activated, this floats up to 40 feet in the air, and fills a 30 foot radius area with sunlight, and 30 foot radius of dim light outside of that.\nIf possible, the orb follows the person who activates it staying above and just behind them. It ducks through doorways, and sits at its maximum height when possible.",
+    "cost": 130
+  },
+  {
+    "id": "memory_gem",
+    "name": "Memory Gem",
+    "type": "Utility",
+    "summary": "Stores a memory, or a single use of any ability.",
+    "description": "An opaque crystal with swirling smoke trapped within. The color of the smoke changes once this records something.\nStores up to 1 hour of a memory to show others. The gem can be squeezed to access the memory, will store its memory for up to 10 years before degrading.\nThe person experiences the memory exactly as it was remembered and from first person.\nAlternatively, this stores a single use of any ability. The gem can be shattered to activate it. Any cost for the ability are paid when the gem is filled with the ability. with a silver rune inscribed inside.\nWhen tossed hard this shatters and sends a machine code message into your mind.\nYou become able to ignore the Tech Level requirements of a tech item and use it for the next hour, or until the end of the scene (whichever comes first).\na blue rune inscribed inside.\nWhen tossed hard this shatters and sends a bolt of energy into everyone nearby.\nYou and up to 5 people gain a telepathic link. The link allows you to communicate with each other telepathically across any distance.\nWhen anyone who's linked together makes a skill check, they get a +1 bonus to the roll for each person who has any ranks in the skill.\na brown rune inscribed inside.\nWhen tossed hard this fuses with the surface of whatever it's tossed into, and then starts to spit out magic rope.\nThe stone will continue to spit out the magic rope at a rate of 1 foot of rope every second for 120 seconds. Rope last for 1 hour, or until the end of the scene (whichever comes first).\nMagic rope can't be cut. If the stone creating the rope is destroyed the rope disappears at the same rate it spawned, starting from the stone's end and working its way down. a white rune inscribed inside.\nWhen tossed hard, or squeezed three times, this begins to emit a candle light glow.\nWhile the stone glows you can see and hear everything around the stone as if you were standing where it's resting.\nYou are able to move your reference frame about 10 feet from the stone in any direction and through any solid objects.",
+    "cost": 90
+  },
+  {
+    "id": "rune_machine",
+    "name": "RUNE: Machine",
+    "type": "Utility",
+    "summary": "Understand a Tech Item and ignore its Tech Level requirements temporarily.",
+    "description": "",
+    "cost": 175
+  },
+  {
+    "id": "rune_mind",
+    "name": "RUNE: Mind",
+    "type": "Utility",
+    "summary": "Minor telepathic link with up to 5 others.",
+    "description": "",
+    "cost": 75
+  },
+  {
+    "id": "rune_rope",
+    "name": "RUNE: Rope",
+    "type": "Utility",
+    "summary": "Once tossed this sticks to a surface and creates a long magic rope.",
+    "description": "",
+    "cost": 90
+  },
+  {
+    "id": "rune_sight",
+    "name": "RUNE: Sight",
+    "type": "Utility",
+    "summary": "When tossed you see and hear everything around it.",
+    "description": "",
+    "cost": 55
+  },
+  {
+    "id": "scar_stone",
+    "name": "Scar Stone",
+    "type": "Utility",
+    "summary": "Can absorb and transfer scars and bruises. 12 uses.",
+    "description": "A rounded smooth stone from the Fey. It's about the size of a gnome's fist, and feels almost like a hand is holding your own.\nThis stone has 12 uses before it becomes unstable, cracks, and starts bleeding sand.\nThis can absorb and transfer blemishes, bruises, scars, and other cosmetic marks from a person to person, or the stone can hold the scar itself.\nWhen the stone is pressed against someone it takes the scar off of them, and it appears on the stone itself.\nIf that part of the stone is then pressed into someone else, the stone will deal 1D6 Chaos Stone damage to them and move the scar from itself onto whoever it's placed on.\nTaking and placing scars or marks each cost one of the stone's uses.\nThis item can remove Vendris deep scars. Vendris deep scars count as 3 uses of the stone to both hold and apply.",
+    "cost": 40
+  },
+  {
+    "id": "smoke_bomb",
+    "name": "Smoke Bomb",
+    "type": "Utility",
+    "summary": "Allows you to make Stealth check in any situation.",
+    "description": "A small gray ball that feels like it's going to burst at any time.\nWhen tossed hard this explodes create a cloud of black smoke. The cloud is 30 feet in diameter centered on where you tossed this.\nEveryone in the cloud has Cover, can make Stealth checks in combat, and if you have the Sneak Attack Streetwise ability you can use it without meeting its requirements.\nSkill checks to interact with anything in the",
+    "cost": 40
+  },
+  {
+    "id": "speed_loader",
+    "name": "Speed Loader",
+    "type": "Utility",
+    "summary": "Reload a weapon or item as a free action.",
+    "description": "A device that reshapes and latches itself to hold any shape, size, and type of ammo.\nReload any gun, weapon, or object with a reload speed of 4 Actions or less.\nIf the item has a 1 Action cost reload already, this consumable becomes a free action, and reduces that reload speed to a Free Action.",
+    "cost": 130
+  },
+  {
+    "id": "stim_shot",
+    "name": "Stim Shot",
+    "type": "Utility",
+    "summary": "+1 Haste until the end of scene. Then +1 Fatigue.",
+    "description": "An injector with trigger that jabs a lightning fast needle filled with old world alchemy directly into someone's body.\nof the scene (whichever comes first).\nIf this is injected into an object, machine, cart, or other non living object this causes the machine to automate and go through its standard intended use for the duration.",
+    "cost": 315
+  },
+  {
+    "id": "trap_trigger_fey_stone",
+    "name": "Trap Trigger Fey Stone",
+    "type": "Utility",
+    "summary": "Disables most traps by triggering them at a distance.",
+    "description": "A stone that giggles like a fairy and shakes while held.\nThis stone weighs almost nothing, but is hard to hold. Once tossed hard this transforms into a glowing blue Fey animal the size of a large dog. It charges forward until it hits a wall or obstruction bigger than a Gnome.\nIf a Human or any medium sized creature walking through that area would trigger a trap or mechanism, then this stone will trigger it, eat the effect, and keep going.",
+    "cost": 90
+  },
+  {
+    "id": "vendris_spices",
     "name": "Vendris Spices",
-    "type": "Other",
-    "summary": "Toxin that kills after 3 days when consumed",
-    "cost": 500,
-    "id": "vendris_spices"
+    "type": "Utility",
+    "summary": "Adds flavor to food, grants rations +1 rest action, and is a toxin that kills 3 days after being consumed if not treated.",
+    "description": "A spice grinder filled with various strange, pulsing, and oozing plants.\nThis has enough materials for 12 uses.\nWhen mixed with food or ground over a ration, it vastly improves the flavor of it. This has a unique texture and flavor that can't be replicated by anything else.\nAny rations this is mixed with grant an additional rest action.\nThese spices are also a toxin that kills anyone who consumes them three days after eating. Curing this toxin requires 3 Medicine successes before three days pass.",
+    "cost": 130
   },
   {
+    "id": "whetstone",
     "name": "Whetstone",
-    "type": "Other",
-    "summary": "Increase Critical Hit Threshold by 1. Lasts 1 scene.",
-    "cost": 250,
-    "id": "whetstone"
+    "type": "Utility",
+    "summary": "Increases Critical Threshold by 1.",
+    "description": "A pair of flat stones with metal plates designed to sharpen and repair weapons.\nWeapons sharpened with this have their Critical Threshold increased by 1 (11+ if no other modifiers).\nThis effect last until the end of your next combat scene, or until the end of the day (whichever comes first).",
+    "cost": 90
   }
 ]

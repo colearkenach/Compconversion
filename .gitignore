@@ -42,3 +42,6 @@ reports
 # Sentry Config File
 .env.sentry-build-plugin
 build-lcp.mjs
+
+# Python
+__pycache__/

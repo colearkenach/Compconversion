@@ -1,9 +1,9 @@
 import { ANCESTRY_BY_ID, ANCESTRY_RULES } from '@/data/ancestries'
-import { BACKGROUND_RULES, LANGUAGE_COST } from '@/data/origins'
+import { BACKGROUND_BY_ID, BACKGROUND_RULES, LANGUAGE_COST } from '@/data/origins'
 import { LEVEL_TABLE } from '@/data/rules'
 import { DEVELOPMENTS, MAGIC_ITEMS } from '@/data'
 import { FIGHTING_STYLE_BY_ID } from '@/data/fightingStyles'
-import type { Character } from './character'
+import type { BudgetLogEntry, Character } from './character'
 import { gunsCost, rankCost } from './skills'
 
 export interface BudgetLine {
@@ -20,6 +20,8 @@ export function freeLanguageSlots(c: Character): number {
   let n = 0
   for (const id of c.ancestries) n += ANCESTRY_BY_ID[id]?.languageChoices ?? 0
   n += c.backgrounds.filter(b => b === 'translator').length * 3
+  // History ranks 3 and 4 each grant a language of your choice.
+  n += Math.max(0, Math.min(4, c.skills.history ?? 0) - 2)
   return n
 }
 
@@ -92,7 +94,6 @@ export function spentSkillPoints(c: Character): BudgetLine[] {
     .filter(m => m.attuned)
     .reduce((s, m) => s + attuneCost(c, MAGIC_ITEMS.find(x => x.id === m.id)?.attune ?? null), 0)
   if (attune) lines.push({ label: 'Magic item attunement', value: attune })
-  if (c.spToSilver) lines.push({ label: 'Converted to silver', value: c.spToSilver })
   return lines
 }
 
@@ -110,4 +111,85 @@ export function skillPointBudget(c: Character): Budget {
   const earned = earnedLines.reduce((s, l) => s + l.value, 0)
   const spent = spentLines.reduce((s, l) => s + l.value, 0)
   return { earned, spent, remaining: earned - spent, earnedLines, spentLines }
+}
+
+/** Every individual Skill Point cost, keyed so two snapshots can be compared. */
+export function costItems(c: Character): Record<string, BudgetLine> {
+  const out: Record<string, BudgetLine> = {}
+  const add = (key: string, label: string, value: number) => {
+    if (value) out[key] = { label, value }
+  }
+  for (const [id, r] of Object.entries(c.skills)) {
+    if (id === 'guns' || id === 'perform') continue
+    add(`skill:${id}`, `${id[0].toUpperCase()}${id.slice(1)} rank ${r}`, rankCost(r))
+  }
+  for (const k of ['pistol', 'rifle', 'shotgun', 'mastery'] as const)
+    if (c.guns[k]) add(`guns:${k}`, `Guns (${k})`, 3)
+  for (const p of c.performs)
+    add(`perform:${p.id}`, `Perform (${p.name || '?'}) rank ${p.rank}`, rankCost(p.rank))
+  c.backgrounds
+    .slice(1)
+    .forEach((b, i) =>
+      add(
+        `bg:${i + 1}`,
+        `Extra background: ${backgroundName(c, b)}`,
+        BACKGROUND_RULES.extraBackgroundCost
+      )
+    )
+  c.ancestries
+    .slice(1)
+    .forEach((a, i) =>
+      add(
+        `anc:${i + 1}`,
+        `Extra ancestry: ${ANCESTRY_BY_ID[a]?.name ?? a}`,
+        ANCESTRY_RULES.extraAncestryCost
+      )
+    )
+  add('languages', `${boughtLanguages(c)} bought language(s)`, boughtLanguages(c) * LANGUAGE_COST)
+  c.developments.forEach((id, i) => {
+    const d = DEVELOPMENTS.find(x => x.id === id)
+    if (d) add(`dev:${id}:${i}`, `Development: ${d.name}`, d.cost)
+  })
+  for (const t of c.talents) {
+    const talent = FIGHTING_STYLE_BY_ID[t.styleId]?.talents.find(x => x.id === t.talentId)
+    if (talent) add(`talent:${t.styleId}:${t.talentId}`, `Talent: ${talent.name}`, talent.cost)
+  }
+  c.magicItems.forEach((m, i) => {
+    const item = MAGIC_ITEMS.find(x => x.id === m.id)
+    if (m.attuned && item)
+      add(`attune:${m.id}:${i}`, `Attuned: ${item.name}`, attuneCost(c, item.attune))
+  })
+  return out
+}
+
+/**
+ * Keep a log of what was bought while over budget, so the player can see where they went over.
+ * Cleared as soon as the budget is back to zero or more.
+ */
+export function updateBudgetLog(
+  log: BudgetLogEntry[],
+  before: Record<string, BudgetLine>,
+  after: Record<string, BudgetLine>,
+  remaining: number,
+  now = Date.now()
+): BudgetLogEntry[] {
+  if (remaining >= 0) return []
+  const next = [...log]
+  for (const [key, line] of Object.entries(after)) {
+    const delta = line.value - (before[key]?.value ?? 0)
+    if (delta > 0) next.push({ at: now, label: line.label, sp: delta })
+  }
+  return next
+}
+
+export function backgroundName(c: Character, id: string): string {
+  if (id.startsWith('custom:'))
+    return c.customBackgrounds.find(b => `custom:${b.id}` === id)?.name || 'Custom background'
+  return BACKGROUND_BY_ID[id]?.name ?? id
+}
+
+export function backgroundText(c: Character, id: string): string {
+  if (id.startsWith('custom:'))
+    return c.customBackgrounds.find(b => `custom:${b.id}` === id)?.text ?? ''
+  return BACKGROUND_BY_ID[id]?.text ?? ''
 }

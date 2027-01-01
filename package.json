@@ -30,6 +30,8 @@
     ]
   },
   "dependencies": {
+    "@fontsource/libre-baskerville": "^6.0.2",
+    "@fontsource/saira": "^6.0.2",
     "@mdi/font": "7.4.47",
     "localforage": "1.10.0",
     "pinia": "3.0.4",

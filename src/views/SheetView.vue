@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
-  import { ANCESTRY_BY_ID, BACKGROUND_BY_ID, MAX_LEVEL } from '@/data'
+  import { ANCESTRY_BY_ID, MAX_LEVEL } from '@/data'
   import BudgetBar from '@/components/build/BudgetBar.vue'
   import SkillEditor from '@/components/build/SkillEditor.vue'
   import GearEditor from '@/components/build/GearEditor.vue'
@@ -9,7 +9,8 @@
   import LanguagePicker from '@/components/build/LanguagePicker.vue'
   import StatsPanel from '@/components/StatsPanel.vue'
   import PlayPanel from '@/components/sheet/PlayPanel.vue'
-  import { knownLanguages } from '@/rules/budget'
+  import { backgroundName, knownLanguages } from '@/rules/budget'
+  import { useBudgetLog } from '@/composables/budgetLog'
   import { useCharacterStore } from '@/stores/characters'
 
   const props = defineProps<{ id: string }>()
@@ -17,6 +18,7 @@
   const route = useRoute()
   const router = useRouter()
   const c = computed(() => store.byId(props.id))
+  useBudgetLog(c)
   const tabs = ['play', 'skills', 'advancement', 'gear', 'notes'] as const
   const tab = ref<(typeof tabs)[number]>(
     tabs.includes(route.query.tab as never) ? (route.query.tab as never) : 'play'
@@ -40,8 +42,7 @@
     return [
       `Level ${ch.level}`,
       ch.ancestries.map(a => ANCESTRY_BY_ID[a]?.name).join(' / '),
-      ch.backgrounds.map(b => BACKGROUND_BY_ID[b]?.name).join(', '),
-      ch.pronouns,
+      ch.backgrounds.map(b => backgroundName(ch, b)).join(', '),
     ]
       .filter(Boolean)
       .join(' · ')
@@ -54,6 +55,17 @@
     style="max-width: 1300px"
   >
     <div class="d-flex flex-wrap align-center gap-2 mb-4">
+      <v-avatar
+        v-if="c.portrait"
+        size="72"
+        rounded="lg"
+      >
+        <v-img
+          :src="c.portrait"
+          cover
+          alt=""
+        />
+      </v-avatar>
       <div class="mr-auto">
         <h1 class="text-h4">{{ c.name || 'Unnamed' }}</h1>
         <div class="text-medium-emphasis">{{ subtitle }}</div>
@@ -89,6 +101,7 @@
 
     <StatsPanel
       :character="c"
+      editable
       class="mb-4"
     />
 

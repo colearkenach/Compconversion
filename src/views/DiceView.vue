@@ -79,7 +79,7 @@
               color="primary"
               variant="flat"
               size="large"
-              prepend-icon="mdi-dice-d10-outline"
+              prepend-icon="mdi-dice-d12-outline"
               @click="rollCheck"
             >
               Roll
